@@ -16,7 +16,7 @@
 /* Schrift Archivo (Lizenz: fonts/OFL.txt), selbst ausgeliefert, damit nichts bei Google geladen wird */
 @font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light;--bg:#fbfcfd;--panel:#eef1f5;--line:#d5dbe3;--ink:#2d3642;--mute:#5d6876;--acc:#c5d5e8;--acc2:#e6edf5;--accs:#6b8bb0;--acct:#44638a;--on:#223044;--warn:#96484d;--ico:#5b7089;--A:#7f9fcb;--B:#b59ac8;--C:#dea983;--chg:#97c9a3;--chgi:#1f5535;--sc:#d78f95;--off:#c2c8d0;--mk:#fff;--end:#4b5768;--z:1}
+:root{color-scheme:light;--bg:#fbfcfd;--panel:#eef1f5;--line:#d5dbe3;--ink:#2d3642;--mute:#5d6876;--acc:#c5d5e8;--acc2:#e6edf5;--accs:#6b8bb0;--acct:#44638a;--on:#223044;--warn:#96484d;--ico:#5b7089;--A:#7f9fcb;--B:#b59ac8;--C:#dea983;--chg:#97c9a3;--chgi:#1f5535;--sc:#d78f95;--off:#c2c8d0;--mk:#fff;--end:#4b5768;--z:.9}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1b1f25;--panel:#272d35;--line:#3c444f;--ink:#e4e8ed;--mute:#a7b0bb;--acc:#a8c0dc;--acc2:#2b3643;--accs:#8fadd0;--acct:#a8c0dc;--warn:#e6a9ac;--ico:#a9bace;--A:#93b2dc;--B:#c5aed6;--C:#e6b793;--chg:#8fc49d;--chgi:#17402a;--sc:#dd9ea3;--off:#5d6671;--mk:#2a3038;--end:#d5dbe3;}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -70,9 +70,11 @@ nav button.on{color:var(--ink);border-bottom-color:var(--accs)}
 .tab{display:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 56px}
 .tab.on{display:block}
 #fuss{flex:none;border-top:1px solid var(--line);padding:0 8px}#fuss button{border:0;background:none;color:var(--mute);font-size:14px;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
-#imp{zoom:var(--z);width:min(680px,calc(92vw/var(--z)));max-height:calc(88vh/var(--z));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}#imp[open]{display:flex;flex-direction:column}#imp::backdrop{background:#0008}
-#imp .kopf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}#imp .kopf h2{margin:0;font-size:20px}#imp .kopf button{min-width:48px;padding:0}
-#imp .text{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px;line-height:1.5}#imp h3{margin:22px 0 6px;font-size:17px}#imp p,#imp ul{margin:6px 0}#imp ul{padding-left:20px}#imp li{margin:4px 0}#imp a{color:var(--acct)}#impbild{display:block;max-width:100%;height:auto}[data-theme=dark] #impbild{filter:invert(1)}
+.fen{zoom:var(--z);width:min(680px,calc(92vw/var(--z)));max-height:calc(88vh/var(--z));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}.fen[open]{display:flex;flex-direction:column}.fen::backdrop{background:#0008}
+.fen .kopf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}.fen .kopf h2{margin:0;font-size:20px}.fen .kopf button{min-width:48px;padding:0}
+.fen .text{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px;line-height:1.5}.fen h3{margin:22px 0 6px;font-size:17px}.fen p,.fen ul{margin:6px 0}.fen ul{padding-left:20px}.fen li{margin:4px 0}.fen a{color:var(--acct)}#impbild{display:block;max-width:100%;height:auto}[data-theme=dark] #impbild{filter:invert(1)}
+.hl{list-style:none;padding:0!important;margin:10px 0!important}.hl li{display:flex;gap:14px;margin:0!important;padding:11px 0;border-top:1px solid var(--line)}.hl li:first-child{border-top:0}.hl .ic{width:28px;height:28px;margin-top:1px;color:var(--accs)}.hl b{display:block;font-size:17px}
+.link{display:inline;border:0;background:none;padding:0;min-height:0;color:var(--acct);text-decoration:underline;text-underline-offset:3px;user-select:auto}.fen .fussz{flex:none;padding:12px 20px 16px;border-top:1px solid var(--line)}.fen .fussz button{width:100%}
 .tab::-webkit-scrollbar{width:10px;height:10px}
 .tab::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
 h2{font-size:18px;margin:26px 0 10px;font-weight:800}
@@ -87,13 +89,6 @@ h2{font-size:18px;margin:26px 0 10px;font-weight:800}
 .fld .ac{position:absolute;left:0;right:0;top:100%;z-index:1000;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0005;display:none;overflow:hidden}
 .ac div{padding:12px 14px;min-height:50px;cursor:pointer;font-size:17px;border-bottom:1px solid var(--line)}.ac div:last-child{border:0}.ac div:active{background:var(--panel)}
 #calc{width:100%;min-height:56px;font-size:18px}
-details.set{border:1px solid var(--line);border-radius:12px;margin-top:16px}
-details.set>summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;cursor:pointer;list-style:none;touch-action:manipulation}
-details.set>summary::-webkit-details-marker{display:none}
-details.set>summary::after{content:"";flex:none;width:10px;height:10px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
-details.set[open]>summary::after{transform:rotate(225deg);margin-top:6px}
-details.set>summary b{display:block;font-size:17px}
-.setb{padding:4px 14px 14px}
 .num-f{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
 .stp{display:flex;flex:none}
 .stp button{width:50px;min-height:48px;padding:0;font-size:24px;line-height:1}
@@ -136,11 +131,11 @@ details.set>summary b{display:block;font-size:17px}
 .chip .c{opacity:.75;margin-left:-1px;font-size:14px}
 .sw{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink);margin:4px 0;min-height:48px;cursor:pointer}
 .sw input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--accs)}
-#legend{position:absolute;left:10px;bottom:28px;z-index:500;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;gap:4px 14px;flex-wrap:wrap;max-width:calc(100% - 20px);pointer-events:none}
-#maptools{position:absolute;right:10px;top:10px;z-index:600;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-right:62px;max-width:calc(100% - 144px);pointer-events:none}
-#landbox{position:absolute;right:10px;top:72px;z-index:650;width:min(380px,calc(100% - 20px));max-height:calc(100% - 100px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 6px 24px #0005}#landbox[hidden]{display:none}#maptools button[hidden]{display:none}#landbtn.on,#hervbtn[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--accs)}
-#maptools button{pointer-events:auto;box-shadow:0 2px 10px #0004}
-#ort{min-width:52px;padding:0;display:grid;place-items:center}#ort .ic{width:26px;height:26px}
+#legend{position:absolute;left:10px;bottom:28px;z-index:500;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;display:flex;gap:4px 13px;flex-wrap:wrap;max-width:calc(100% - 20px);pointer-events:none}
+#maptools{position:absolute;right:10px;top:10px;z-index:600;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px;margin-right:56px;max-width:calc(100% - 132px);pointer-events:none}
+#landbox{position:absolute;right:10px;top:72px;z-index:650;width:min(380px,calc(100% - 20px));max-height:calc(100% - 100px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 6px 24px #0005;zoom:.9}#landbox[hidden]{display:none}#maptools button[hidden]{display:none}#landbtn.on,#hervbtn[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--accs)}
+#maptools button{pointer-events:auto;min-height:43px;padding:7px 14px;font-size:14.5px;box-shadow:0 2px 10px #0004}
+#ort{min-width:47px;padding:0!important;display:grid;place-items:center}#ort .ic{width:23px;height:23px}
 #ort[aria-pressed=true]{border-color:var(--ort)}#ort[aria-pressed=true] .ic{color:var(--ortt)}#ort.folgt{background:var(--ort)}#ort.folgt .ic{color:#fff!important}
 #ort.sucht .ic{animation:ort 1s ease-in-out infinite alternate}@keyframes ort{to{opacity:.3}}
 :root{--ort:#2f6fd0;--ortt:#2f6fd0}:root[data-theme=dark]{--ortt:#8db8f5}
@@ -161,11 +156,11 @@ details.set>summary b{display:block;font-size:17px}
 [data-theme=dark] #map.k-hell{background:#d3d8df}
 #map.k-dunkel{background:#3a434e}
 .leaflet-container .leaflet-control-attribution{background:var(--bg);color:var(--mute);font-size:11px}
-.leaflet-container .leaflet-bar a{width:48px;height:48px;line-height:46px;font-size:26px;border-color:var(--line)}
-.leaflet-container .leaflet-control-layers-toggle{width:48px;height:48px}
+.leaflet-container .leaflet-bar a{width:43px;height:43px;line-height:41px;font-size:23px;border-color:var(--line)}
+.leaflet-container .leaflet-control-layers-toggle{width:43px;height:43px}
 :root[data-theme=dark] .leaflet-control-layers-toggle{filter:invert(1)}:root[data-theme=dark] .leaflet-control-layers:not(.leaflet-control-layers-expanded){background:#eee!important}
 .leaflet-control-layers-expanded{padding:6px 14px!important}
-.leaflet-control-layers label{font-size:16px;color:var(--ink);display:flex;align-items:center;min-height:46px}
+.leaflet-control-layers label{font-size:14.5px;color:var(--ink);display:flex;align-items:center;min-height:42px}
 .leaflet-control-layers label>span{display:flex;align-items:center;gap:8px}
 .leaflet-control-layers input{width:22px;height:22px;accent-color:var(--accs)}
 .leaflet-container a.leaflet-popup-close-button{color:var(--mute);width:44px;height:44px;font-size:26px;line-height:44px}
@@ -221,18 +216,19 @@ details.set>summary b{display:block;font-size:17px}
  #side header,#side nav,#info .kopf{touch-action:none}
  .tab{overflow:visible;padding:12px 10px 20px}#side header{padding-left:12px}#side nav{padding:0 2px}#infot{padding:0 12px 14px}
  .rc{margin-inline:-10px;padding:12px 10px;border-inline:0;border-radius:0}.rc.act{box-shadow:none}.rt{gap:4px;margin-inline:-10px;padding-inline:4px}
- .stop{column-gap:8px}.stop>.alts:last-child{margin-inline:-4px;padding:8px}.setb{padding:4px 10px 12px}.halt{padding:10px}.fahrt{padding:10px}#fuss{padding:0}
+ .stop{column-gap:8px}.stop>.alts:last-child{margin-inline:-4px;padding:8px}.halt{padding:10px}.fahrt{padding:10px}#fuss{padding:0}
 .fld,.halt{scroll-margin-top:calc(var(--kopf) + 54px)}
  #griff{display:grid;place-items:center;position:absolute;left:0;right:0;bottom:calc(var(--ph) - 22px);z-index:1502;height:22px;min-height:0;padding:0;border:0;background:none;touch-action:none}
  #griff::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.55}#griff:active{background:none}#griff:focus-visible{outline-offset:-3px;border-radius:16px}
  #legend{bottom:calc(var(--ph) - var(--kh) + 40px)}.leaflet-bottom{bottom:calc(var(--ph) - var(--kh) + 12px)}
  #legend{padding:4px 10px;font-size:12px;gap:2px 10px}#legend .lb{display:none}#legend .dot{width:10px;height:10px;margin-right:5px}#legend .ic{width:16px;height:16px;padding:2px}
  #toast{position:fixed;top:12px;bottom:auto}
+ #hilfe{width:calc(94vw/var(--z));max-width:none;max-height:calc(94vh/var(--z));max-height:calc(94dvh/var(--z))}#hilfe .kopf{padding:6px 6px 6px 14px}#hilfe .kopf h2{font-size:18px}#hilfe .text{padding:0 14px 10px;font-size:15px;line-height:1.4}.hl{margin:4px 0!important}.hl li{padding:9px 0;gap:11px}.hl .ic{width:24px;height:24px}.hl b{font-size:16px}#hilfe .fussz{padding:10px 14px 12px}
  .stop-ic{position:relative;border-width:2px;border-radius:8px;font-size:12px}.stop-ic .ic{width:12px;height:12px}.stop-ic.kl{border-width:1.5px;border-radius:6px;font-size:10px}.stop-ic.kl .ic{width:9px;height:9px}
  .stop-ic::after{content:"";position:absolute;inset:-9px}.stop-ic.kl::after{inset:-5px}.num-ic{font-size:11px;border-width:1.5px}.ring{border-width:3px}
  .band-m{left:12px;top:-9px;font-size:10px;line-height:14px;padding:0 5px;border-width:1.5px}.band-m.li{left:auto;right:12px}
- .leaflet-container .leaflet-bar a{width:40px;height:40px;line-height:38px;font-size:22px}.leaflet-container .leaflet-control-layers-toggle{width:40px;height:40px;background-size:22px}
- #maptools{gap:6px;margin-right:48px;max-width:calc(100% - 112px)}#maptools button{min-height:42px;padding:4px 10px;font-size:14px}#ort{min-width:42px;padding:0!important}#ort .ic{width:22px;height:22px}
+ .leaflet-container .leaflet-bar a{width:36px;height:36px;line-height:34px;font-size:20px}.leaflet-container .leaflet-control-layers-toggle{width:36px;height:36px;background-size:20px}
+ #maptools{gap:6px;margin-right:44px;max-width:calc(100% - 104px)}#maptools button{min-height:38px;padding:4px 9px;font-size:13px}#ort{min-width:38px}#ort .ic{width:20px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -240,12 +236,12 @@ details.set>summary b{display:block;font-size:17px}
 <body>
 <script>
 // Anzeige früh setzen, damit nichts aufblitzt
-{let t='auto',z=1;try{t=JSON.parse(localStorage.getItem('scrp.theme'))||'auto';z=JSON.parse(localStorage.getItem('scrp.zoom'))||1}catch(e){}
+{let t='auto',z=.9;try{t=JSON.parse(localStorage.getItem('scrp.theme'))||'auto';z=JSON.parse(localStorage.getItem('scrp.zoom'))||.9}catch(e){}
 document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.style.setProperty('--z',z)}
 </script>
 <div id="app">
 <aside id="side">
- <header><h1>Stromstop-Planer</h1><button id="zm" aria-label="Schrift kleiner">A−</button><button id="zp" aria-label="Schrift größer">A+</button><button id="thm" aria-label="Hell oder dunkel">Nacht</button></header>
+ <header><h1>Stromstop-Planer</h1><button id="hlp" aria-label="Hilfe" title="Hilfe">?</button><button id="zm" aria-label="Schrift kleiner">A−</button><button id="zp" aria-label="Schrift größer">A+</button><button id="thm" aria-label="Hell oder dunkel">Nacht</button></header>
  <nav>
   <button data-t="route" class="on">Route</button>
   <button data-t="filter">Präferenzen</button>
@@ -261,21 +257,7 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <button class="pri" id="calc">Routen berechnen</button>
   <div class="note">Tipp: Lange auf die Karte drücken (am Computer: Rechtsklick) setzt Start, Ziel oder Zwischenziel.</div>
 
-  <details class="set" id="carset"><summary><span><b>Fahrzeug &amp; Laden</b><span class="mut" id="carsum"></span></span></summary><div class="setb">
-   <div style="margin-top:8px"><span class="lbl" id="gapl">Abstand zwischen Stopps: <b id="gapv"></b> km</span><div class="dual" id="dual" role="group" aria-labelledby="gapl"><input type="range" id="gapmin" min="50" max="400" step="10" aria-label="Mindestabstand in km"><input type="range" id="gapmax" min="50" max="400" step="10" aria-label="Höchstabstand in km"></div></div>
-   <div><label for="corr">Charger höchstens <b id="corrv"></b> km neben der Route</label><input type="range" id="corr" min="0.5" max="15" step="0.5" value="4"></div>
-   <label class="sw"><input type="checkbox" id="akku" aria-controls="akkuf"> Akku und Verbrauch mitrechnen</label>
-   <div id="akkuf" hidden>
-   <div class="num-f"><label for="cons">Verbrauch (kWh/100 km)</label><div class="stp"><button type="button" data-n="cons" data-d="-0.5" aria-label="Verbrauch (kWh/100 km) verringern">−</button><input type="number" inputmode="decimal" id="cons" placeholder="?" min="10" max="35" step="any"><button type="button" data-n="cons" data-d="0.5" aria-label="Verbrauch (kWh/100 km) erhöhen">+</button></div></div>
-   <div class="note" id="consfehlt">Trag deinen Verbrauch ein. Bis dahin plant der Planer nur nach Kilometern.</div>
-   <div class="num-f"><label for="bat">Akku netto (kWh)</label><div class="stp"><button type="button" data-n="bat" data-d="-1" aria-label="Akku netto (kWh) verringern">−</button><input type="number" inputmode="decimal" id="bat" value="75" min="40" max="130" step="any"><button type="button" data-n="bat" data-d="1" aria-label="Akku netto (kWh) erhöhen">+</button></div></div>
-   <div class="num-f"><label for="pmax">Max. Ladeleistung (kW)</label><div class="stp"><button type="button" data-n="pmax" data-d="-10" aria-label="Max. Ladeleistung (kW) verringern">−</button><input type="number" inputmode="decimal" id="pmax" value="250" min="50" max="350" step="any"><button type="button" data-n="pmax" data-d="10" aria-label="Max. Ladeleistung (kW) erhöhen">+</button></div></div>
-   <div class="num-f"><label for="soc0">Akku beim Start (%)</label><div class="stp"><button type="button" data-n="soc0" data-d="-5" aria-label="Akku beim Start (%) verringern">−</button><input type="number" inputmode="decimal" id="soc0" value="90" min="10" max="100" step="any"><button type="button" data-n="soc0" data-d="5" aria-label="Akku beim Start (%) erhöhen">+</button></div></div>
-   <div class="num-f"><label for="socmin">Mindestens bei Ankunft (%)</label><div class="stp"><button type="button" data-n="socmin" data-d="-1" aria-label="Mindestens bei Ankunft (%) verringern">−</button><input type="number" inputmode="decimal" id="socmin" value="12" min="3" max="50" step="any"><button type="button" data-n="socmin" data-d="1" aria-label="Mindestens bei Ankunft (%) erhöhen">+</button></div></div>
-   <div class="num-f"><label for="socmax">Laden bis (%)</label><div class="stp"><button type="button" data-n="socmax" data-d="-5" aria-label="Laden bis (%) verringern">−</button><input type="number" inputmode="decimal" id="socmax" value="80" min="40" max="100" step="any"><button type="button" data-n="socmax" data-d="5" aria-label="Laden bis (%) erhöhen">+</button></div></div>
-   </div>
-   <div class="note" id="planinfo"></div>
-  </div></details>
+  <div class="note"><span id="carsum"></span> · <button type="button" class="link" id="carlink">Ändern</button></div>
 
   <h2>Routen</h2>
   <div id="routes"><div class="mut">Ziel eingeben (ohne Start gilt dein aktueller Standort), dann „Routen berechnen“.</div></div>
@@ -297,7 +279,23 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
  </section>
 
  <section class="tab" id="t-opt">
-  <h2 id="netzt">Ladenetz</h2>
+  <div id="carset">
+   <h2>Fahrzeug &amp; Laden</h2>
+   <div><span class="lbl" id="gapl">Abstand zwischen Stopps: <b id="gapv"></b> km</span><div class="dual" id="dual" role="group" aria-labelledby="gapl"><input type="range" id="gapmin" min="50" max="400" step="10" aria-label="Mindestabstand in km"><input type="range" id="gapmax" min="50" max="400" step="10" aria-label="Höchstabstand in km"></div></div>
+   <div><label for="corr">Charger höchstens <b id="corrv"></b> km neben der Route</label><input type="range" id="corr" min="0.5" max="15" step="0.5" value="4"></div>
+   <label class="sw"><input type="checkbox" id="akku" aria-controls="akkuf"> Akku und Verbrauch mitrechnen</label>
+   <div id="akkuf" hidden>
+   <div class="num-f"><label for="cons">Verbrauch (kWh/100 km)</label><div class="stp"><button type="button" data-n="cons" data-d="-0.5" aria-label="Verbrauch (kWh/100 km) verringern">−</button><input type="number" inputmode="decimal" id="cons" placeholder="?" min="10" max="35" step="any"><button type="button" data-n="cons" data-d="0.5" aria-label="Verbrauch (kWh/100 km) erhöhen">+</button></div></div>
+   <div class="note" id="consfehlt">Trag deinen Verbrauch ein. Bis dahin plant der Planer nur nach Kilometern.</div>
+   <div class="num-f"><label for="bat">Akku netto (kWh)</label><div class="stp"><button type="button" data-n="bat" data-d="-1" aria-label="Akku netto (kWh) verringern">−</button><input type="number" inputmode="decimal" id="bat" value="75" min="40" max="130" step="any"><button type="button" data-n="bat" data-d="1" aria-label="Akku netto (kWh) erhöhen">+</button></div></div>
+   <div class="num-f"><label for="pmax">Max. Ladeleistung (kW)</label><div class="stp"><button type="button" data-n="pmax" data-d="-10" aria-label="Max. Ladeleistung (kW) verringern">−</button><input type="number" inputmode="decimal" id="pmax" value="250" min="50" max="350" step="any"><button type="button" data-n="pmax" data-d="10" aria-label="Max. Ladeleistung (kW) erhöhen">+</button></div></div>
+   <div class="num-f"><label for="soc0">Akku beim Start (%)</label><div class="stp"><button type="button" data-n="soc0" data-d="-5" aria-label="Akku beim Start (%) verringern">−</button><input type="number" inputmode="decimal" id="soc0" value="90" min="10" max="100" step="any"><button type="button" data-n="soc0" data-d="5" aria-label="Akku beim Start (%) erhöhen">+</button></div></div>
+   <div class="num-f"><label for="socmin">Mindestens bei Ankunft (%)</label><div class="stp"><button type="button" data-n="socmin" data-d="-1" aria-label="Mindestens bei Ankunft (%) verringern">−</button><input type="number" inputmode="decimal" id="socmin" value="12" min="3" max="50" step="any"><button type="button" data-n="socmin" data-d="1" aria-label="Mindestens bei Ankunft (%) erhöhen">+</button></div></div>
+   <div class="num-f"><label for="socmax">Laden bis (%)</label><div class="stp"><button type="button" data-n="socmax" data-d="-5" aria-label="Laden bis (%) verringern">−</button><input type="number" inputmode="decimal" id="socmax" value="80" min="40" max="100" step="any"><button type="button" data-n="socmax" data-d="5" aria-label="Laden bis (%) erhöhen">+</button></div></div>
+   </div>
+   <div class="note" id="planinfo"></div>
+  </div>
+  <h2 id="netzt" style="margin-top:28px">Ladenetz</h2>
   <div class="note" style="margin-top:0">Von diesen Netzen zeigt die Karte Ladestationen und plant der Planer Stopps. Mindestens eines bleibt eingeschaltet.</div>
   <div class="chips" id="netz" style="margin-top:12px" role="group" aria-labelledby="netzt"></div>
   <div data-dienst="tomtom" hidden>
@@ -313,7 +311,7 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
  </section>
  <footer id="fuss"><button type="button" id="impbtn">Impressum &amp; Datenschutz</button></footer>
 </aside>
-<dialog id="imp" aria-labelledby="impt">
+<dialog id="imp" class="fen" aria-labelledby="impt">
  <div class="kopf"><h2 id="impt">Impressum &amp; Datenschutz</h2><button type="button" id="impzu" aria-label="Schließen">✕</button></div>
  <div class="text" tabindex="0">
   <h3>Angaben gemäß § 5 DDG</h3>
@@ -361,6 +359,21 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <h3>Deine Rechte</h3>
   <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
  </div>
+</dialog>
+
+<dialog id="hilfe" class="fen" aria-labelledby="hilfet">
+ <div class="kopf"><h2 id="hilfet">Willkommen beim <span style="white-space:nowrap">Stromstop-Planer</span></h2><button type="button" data-zu aria-label="Schließen">✕</button></div>
+ <div class="text">
+  <ul class="hl">
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l9-12.5h-6.500z"/></svg><div><b>Nur Tesla Supercharger</b>Andere Ladesäulen kommen im Planer nicht vor.</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.300 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><div><b>Routen nach deinen Präferenzen</b>Was soll es am Ladestopp geben, zum Beispiel Restaurant, Café oder WC? Das stellst du unter <button type="button" class="link" data-zu="filter">Präferenzen</button> ein.</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a8.500 8.500 0 1 1 16 0M12 15l4-5M12 15h.01"/></svg><div><b>Nach Kilometern oder Verbrauch</b>Du gibst vor, nach wie vielen Kilometern du laden willst, oder lässt Akku und Verbrauch mitrechnen. Beides steht unter Einstellungen bei <button type="button" class="link" data-zu="opt">Fahrzeug &amp; Laden</button>.</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></svg><div><b>Stopps tauschen, Infos ansehen</b>Zu jedem Ladestopp findest du in der Route Alternativen. Tippe auf der Karte auf einen Supercharger, um Preise und Angebote in der Nähe zu sehen.</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500h.01M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19z"/></svg><div><b>Hilfe</b>Mit „?“ oben rufst du diese Seite jederzeit wieder auf.</div></li>
+  </ul>
+  <p class="note">Hamburg–München ist nur ein Beispiel. Trag einfach deinen eigenen Start und dein Ziel ein.</p>
+ </div>
+ <div class="fussz"><button type="button" class="pri" data-zu autofocus>Los geht’s</button></div>
 </dialog>
 
 <div id="mapwrap">
@@ -450,7 +463,8 @@ function amIcons(c) {
 const ST = [['v4','V4-Stalls'],['sol','Solardach'],['trl','Anhängerfreundlich'],['acc','Barrierefreier Stall'],['h24','Rund um die Uhr'],['tesla','Nur Tesla']];
 
 /* ---------- Zustand ---------- */
-const S = Object.assign({vmax: 130, from: null, to: {q: 'München', la: 48.1374, lo: 11.5755}, vias: [],
+// Hamburg–München ist die Beispielroute beim ersten Aufruf, danach gilt der gespeicherte Stand
+const S = Object.assign({vmax: 130, from: {q: 'Hamburg', la: 53.5503, lo: 9.9920}, to: {q: 'München', la: 48.1374, lo: 11.5755}, vias: [],
  akku: false, bat: 75, cons: null, pmax: 250, soc0: 90, socmin: 12, socmax: 80, ab: null, gapmin: 150, gapmax: 300, corr: 4,
  rad: 300, fam: [], fsort: 'n', netz: ['tesla'], karte: [], herv: true, mode: 'all', minst: 0, fst: []}, LS.get('state', {}));
 // Reste der entfernten Bewertungsfunktion aufräumen
@@ -977,17 +991,19 @@ async function osrm(coords, alt) {
  const j = await r.json(); if (j.code !== 'Ok') throw new Error(j.message || j.code);
  return j.routes.map(x => ({dist: x.distance / 1000, dur: x.duration / 60, teile: x.legs.map(g => g.distance / 1000), pts: x.geometry.coordinates.map(p => [p[1], p[0]])}));
 }
+const MEHR = 1.2; // Alternativen dürfen höchstens 20 % länger dauern als die schnellste Route: Der Dienst liefert auch große Umwege, Hauptsache anders
+const ohneUmwege = l => {const s = [...l].sort((a, b) => a.dur - b.dur); return s.filter(r => r.dur <= s[0].dur * MEHR).slice(0, 3)};
 async function calc() {
  $('#busy').style.display = 'grid'; if (panel.stufe === 'voll') panel.auf('mitte'); // Karte zeigen
  try {
   for (const f of [geo.from, ...vias.map(v => v.feld), geo.to]) await f.resolve();
   if (!S.to) throw new Error('Bitte ein Ziel eingeben.');
   if ((!S.from || S.from.ort) && !await startHier()) return;
-  const zw = S.vias.map(v => ({...v})), rs = (await routen([S.from, ...zw, S.to], true)).slice(0, 3); // alle Routen führen über alle Zwischenziele
+  const zw = S.vias.map(v => ({...v})), rs = ohneUmwege(await routen([S.from, ...zw, S.to], true)); // alle Routen führen über alle Zwischenziele
   abJetzt = uhrJetzt(); upd();
   rs.forEach((r, i) => {r.nr = i; r.name = i === 0 ? 'Schnellste' : 'Alternative'; let km = 0; r.ziele = zw.map((v, k) => ({...v, nr: k + 1, km: km += r.teile[k], dm: 0})); corridor(r)});
   routes = rs; active = 0; halt = {}; altAuf.clear(); if (fahrt) Object.assign(fahrt, {log: [], halt: null}); // neue Strecke, neue Stopps
-  if (routes.length === 1 && !zw.length) toast('Der Routing-Dienst liefert für diese Strecke keine Alternative. Mit einem Zwischenziel kannst du selbst eine andere vorgeben.', 5000);
+  if (routes.length === 1) toast(`Keine sinnvolle Alternative gefunden. Mit einem ${zw.length ? 'weiteren ' : ''}Zwischenziel kannst du selbst eine andere Strecke vorgeben.`, 5000);
   replan(true); fitRoutes(); panel.routen(); measure();
  } catch (e) {toast(e.message === 'Failed to fetch' ? 'Keine Verbindung zum Routing-Dienst.' : e.message, 6000)}
  finally {$('#busy').style.display = 'none'}
@@ -1029,7 +1045,7 @@ function renderBand() {
  rt.stops.forEach((s, j) => {
   const a = s.von + S.gapmin, max = s.von + S.gapmax, b = Math.min(max, s.reach, rt.dist); if (b <= a) return;
   const A = kmPoint(rt, a), B = kmPoint(rt, b), nr = j + logVon(rt).length, wo = nr ? 'Stopp ' + nr : 'Start';
-  L.polyline([A.p, ...rt.pts.slice(A.i, B.i), B.p], {renderer: bandR, pane: 'band', interactive: false, color: RC[active], weight: 34 * gr(), opacity: 1, lineCap: 'butt', lineJoin: 'round'}).addTo(bandLayer);
+  L.polyline([A.p, ...rt.pts.slice(A.i, B.i), B.p], {renderer: bandR, pane: 'band', interactive: false, color: RC[active], weight: 20 * gr(), opacity: 1, lineCap: 'butt', lineJoin: 'round'}).addTo(bandLayer);
   mark(A.p, `ab ${S.gapmin} km`, `Mindestabstand ab ${wo}`);
   if (b < rt.dist) mark(B.p, b < max ? `bis ${Math.round(b - s.von)} km (Akku)` : `bis ${S.gapmax} km`, b < max ? `Reichweite ab ${wo}` : `Höchstabstand ab ${wo}`);
  });
@@ -1538,6 +1554,14 @@ function upd() {
 $('#impbtn').onclick = () => {gStand(); $('#imp').showModal(); $('#imp .text').scrollTop = 0};
 $('#impzu').onclick = () => $('#imp').close();
 $('#imp').onclick = e => {if (e.target === $('#imp')) $('#imp').close()}; // Tippen neben das Fenster
+const hilfe = () => {$('#hilfe').showModal(); $('#hilfe .text').scrollTop = 0};
+$('#hlp').onclick = hilfe; $('#carlink').onclick = () => {tab('opt'); $('#t-opt').scrollTop = 0};
+$('#hilfe').onclose = () => LS.set('hilfe', 1); // beim nächsten Besuch nicht mehr von selbst zeigen
+$('#hilfe').onclick = e => {
+ const b = e.target.closest('[data-zu]'), z = b?.dataset.zu; if (!b && e.target !== $('#hilfe')) return;
+ $('#hilfe').close(); if (!z) return;
+ tab(z); $('#t-' + z).scrollTop = 0; if (panel.stufe === 'klein') panel.auf('mitte');
+};
 function tab(t) {$$('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $$('.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t)); panel.reiter()}
 $('nav').onclick = e => {const b = e.target.closest('button'); if (b) tab(b.dataset.t)};
 function setTheme(t) {
@@ -1546,11 +1570,12 @@ function setTheme(t) {
 }
 $('#thm').onclick = () => {const t = isDark() ? 'light' : 'dark'; LS.set('theme', t); LS.set('karte', ''); setTheme(t)};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {if (LS.get('theme', 'auto') === 'auto') {LS.set('karte', ''); setTheme('auto')}});
-const ZS = [.8, .9, 1, 1.12, 1.25, 1.4];
-const zoomUI = d => {const z = LS.get('zoom', 1), i = Math.min(ZS.length - 1, Math.max(0, ZS.indexOf(z) + d)); LS.set('zoom', ZS[i]); document.documentElement.style.setProperty('--z', ZS[i]); panel.auf(panel.stufe)};
+const ZS = [.7, .8, .9, 1, 1.12, 1.25, 1.4], Z0 = .9; // Z0 = Vorgabe
+const zoomUI = d => {const z = LS.get('zoom', Z0), i = Math.min(ZS.length - 1, Math.max(0, ZS.indexOf(z) + d)); LS.set('zoom', ZS[i]); document.documentElement.style.setProperty('--z', ZS[i]); panel.auf(panel.stufe)};
 $('#zm').onclick = () => zoomUI(-1); $('#zp').onclick = () => zoomUI(1);
 new ResizeObserver(() => map.invalidateSize({pan: false})).observe($('#map'));
 upd(); buildFilterUI(); setTheme(LS.get('theme', 'auto'));
+if (!LS.get('hilfe', 0)) hilfe();
 if (S.to) calc();
 }
 </script>
