@@ -1,6 +1,6 @@
 {
- "name": "Supercharger-Routenplaner",
- "short_name": "Supercharger",
+ "name": "Stromstop-Planer",
+ "short_name": "Stromstop",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

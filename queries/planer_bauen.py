@@ -20,6 +20,8 @@ def main():
     with open(ZIEL + '.tmp', 'w', encoding='utf-8') as f:
         f.write(h)
     os.replace(ZIEL + '.tmp', ZIEL)
+    if '[Vorname Nachname]' in h or '[E-Mail-Adresse]' in h:
+        print('ACHTUNG: Im Impressum fehlen noch Name, Anschrift und E-Mail (template.html, Suche nach „[Vorname“). So nicht veröffentlichen.')
     print(f'{len(d["charger"])} Charger, Datenstand {stand}: {ZIEL}')
 
 

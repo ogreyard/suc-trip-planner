@@ -44,9 +44,19 @@ python3 umgebung.py --land DE,AT --max-alter 1
 - **Neues Land:** in `gemeinsam.py` bei `LAND` und in `template.html` bei `const LAND` ergänzen, dann alles aktualisieren.
 - **Aussehen und Bedienung:** `template.html`. Die fertige HTML-Datei nicht von Hand ändern, sie wird jedes Mal überschrieben.
 
+## Routendienst: OSRM oder TomTom
+
+Ohne Schlüssel nutzt der Planer den öffentlichen OSRM-Server. Der ist für gewerbliche Angebote dieser Art nicht erlaubt und für alle Besucher zusammen auf 10 Anfragen pro Minute begrenzt. Für TomTom:
+
+1. Im [TomTom-Portal](https://developer.tomtom.com/) ein Konto und einen Schlüssel anlegen.
+2. Beim Schlüssel die erlaubten Domains eintragen (`stromstop.de, www.stromstop.de`) und nur die Routing API freigeben.
+3. Den Schlüssel in `config.js` zwischen die Anführungszeichen setzen. Neu bauen ist nicht nötig. Quellen und Datenschutztext stellen sich selbst um. In den Einstellungen erscheint dann auch die Höchstgeschwindigkeit, die OSRM nicht kennt.
+
+Zum Testen am eigenen Rechner einen zweiten Schlüssel in `config.lokal.js` eintragen (siehe `config.js`). Diese Datei kommt nicht ins Repo.
+
 ## Gut zu wissen
 
 - Die Preise gelten für Laden ohne Mitgliedschaft. Preise für Tesla-Fahrer veröffentlicht Tesla nicht als offene Daten.
 - Overpass ist ein kostenloser öffentlicher Dienst und bremst bei vielen Anfragen. Meldungen wie `429` oder `504` sind normal, das Skript wartet und versucht es erneut.
-- Routen, Ortssuche und Kartenbilder sind nicht dabei. Die holt der Planer beim Benutzen live (OSRM, Photon, Esri).
+- Routen, Ortssuche und Kartenbilder sind nicht dabei. Die holt der Planer beim Benutzen live (OSRM oder TomTom, Photon, OpenFreeMap).
 - Wenn du die Daten weitergibst: Orte stammen von © OpenStreetMap-Mitwirkenden (ODbL), Standorte von supercharge.info.
