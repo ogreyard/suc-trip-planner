@@ -271,7 +271,7 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <div class="fld suche"><label for="famq">Suchen</label><input type="text" id="famq" placeholder="z. B. Starbucks oder Bäckerei" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="famx" aria-label="Suche leeren" title="Suche leeren" hidden>×</button></div>
   <div class="row sortier" role="group" aria-label="Sortieren nach"><span>Sortieren nach</span><button class="sm" data-sort="n">Häufigkeit</button><button class="sm" data-sort="a">Name</button></div>
   <div id="fam"></div>
-  <div class="row" style="margin-top:8px"><label class="sw" style="margin:0"><input type="radio" name="mode" value="all" checked> möglichst alle</label><label class="sw" style="margin:0"><input type="radio" name="mode" value="any"> eins davon reicht</label></div>
+  <div class="row" style="margin-top:8px"><label class="sw" style="margin:0"><input type="radio" name="mode" value="any" checked> eins davon reicht</label><label class="sw" style="margin:0"><input type="radio" name="mode" value="all"> möglichst alle</label></div>
   <h2>Station</h2>
   <div><label for="minst">Mindestens <b id="minstv"></b> Stalls</label><input type="range" id="minst" min="0" max="24" step="2" value="0"></div>
   <div class="chips" id="fst"></div>
@@ -340,7 +340,7 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <h3>Was auf deinem Gerät bleibt</h3>
   <p>Start, Ziel, Präferenzen, gewählte und ausgeschlossene Stopps, eigene Preise, Anzeige-Einstellungen und eine Zustimmung zu Google Maps speichert dein Browser lokal (Local Storage), damit sie beim nächsten Besuch noch da sind. Die Seitendateien werden für die Offline-Nutzung zwischengespeichert. Das ist für die gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles über die Website-Daten deines Browsers.</p>
   <h3>Standort</h3>
-  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“ oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Erfasste Ladestopps (Position, Akkustand, Uhrzeit) bleiben nur im geöffneten Fenster und verschwinden mit „Fahrt beenden“ oder beim Neuladen. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
+  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“, beim Fortsetzen einer gespeicherten Fahrt oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Erfasste Ladestopps (Position, Akkustand, Uhrzeit) speichert dein Browser zusammen mit der Strecke lokal (Local Storage), damit die Fahrt nach dem Neuladen weitergeht. „Fahrt beenden“ löscht sie. Sonst werden sie gelöscht, wenn du die Seite später als 24 Stunden nach dem letzten erfassten Stopp wieder öffnest. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
   <h3>Externe Dienste</h3>
   <ul>
    <li><b>GitHub Pages</b> (GitHub, USA) liefert die Seite aus und protokolliert Zugriffe samt IP-Adresse aus Sicherheitsgründen.</li>
@@ -466,13 +466,14 @@ const ST = [['v4','V4-Stalls'],['sol','Solardach'],['trl','Anhängerfreundlich']
 // Hamburg–München ist die Beispielroute beim ersten Aufruf, danach gilt der gespeicherte Stand
 const S = Object.assign({vmax: 130, from: {q: 'Hamburg', la: 53.5503, lo: 9.9920}, to: {q: 'München', la: 48.1374, lo: 11.5755}, vias: [],
  akku: false, bat: 75, cons: null, pmax: 250, soc0: 90, socmin: 12, socmax: 80, ab: null, gapmin: 150, gapmax: 300, corr: 4,
- rad: 300, fam: [], fsort: 'n', netz: ['tesla'], karte: [], herv: true, mode: 'all', minst: 0, fst: []}, LS.get('state', {}));
+ rad: 300, fam: [], fsort: 'n', netz: ['tesla'], karte: [], herv: true, mode: 'any', minst: 0, fst: []}, LS.get('state', {}));
 // Reste der entfernten Bewertungsfunktion aufräumen
 for (const k of ['minrat', 'onlyrated', 'ftop']) delete S[k];
 if (S.gap) {S.gapmin = Math.max(50, S.gap - 50); S.gapmax = Math.min(400, S.gap + 100); delete S.gap} // früherer Einzelwert
 if (!('akku' in LS.get('state', {})) && S.cons === 19) S.cons = null; // frühere Vorgabe, nie selbst eingegeben
 if (S.dep && S.dep !== '09:00') S.ab = S.dep; // früher war 09:00 vorgegeben
 delete S.dep; delete S.planfilter; delete S.land;
+if (!S.fam.length) S.mode = 'any'; // frühere Vorgabe war „möglichst alle“; ohne Auswahl ohne Wirkung
 if (S.via) S.vias = [S.via]; delete S.via; // früher ein einzelnes Feld „Eigene Variante über …“
 delete S.lsort; localStorage.removeItem('scrp.cmp');
 if (S.from && S.from.la === 53.5511 && S.from.lo === 9.9937) S.from = null; // früherer Beispielstart, nie selbst eingegeben
@@ -612,7 +613,7 @@ $('#fst').onclick = e => {const b = e.target.closest('.chip'); if (!b) return; c
 
 $$('input[name=mode]').forEach(i => i.onchange = () => {S.mode = i.value; changed()});
 for (const id of ['rad', 'minst']) $('#' + id).oninput = e => {S[id] = +e.target.value; $('#' + id + 'v').textContent = S[id]; changedSoon()};
-$('#freset').onclick = () => {Object.assign(S, {rad: 300, fam: [], mode: 'all', minst: 0, fst: []}); $('#famq').value = ''; changed()};
+$('#freset').onclick = () => {Object.assign(S, {rad: 300, fam: [], mode: 'any', minst: 0, fst: []}); $('#famq').value = ''; changed()};
 
 /* ---------- Geocoding (Photon / OSM) ---------- */
 async function lookup(q) {
@@ -1002,7 +1003,7 @@ async function calc() {
   const zw = S.vias.map(v => ({...v})), rs = ohneUmwege(await routen([S.from, ...zw, S.to], true)); // alle Routen führen über alle Zwischenziele
   abJetzt = uhrJetzt(); upd();
   rs.forEach((r, i) => {r.nr = i; r.name = i === 0 ? 'Schnellste' : 'Alternative'; let km = 0; r.ziele = zw.map((v, k) => ({...v, nr: k + 1, km: km += r.teile[k], dm: 0})); corridor(r)});
-  routes = rs; active = 0; halt = {}; altAuf.clear(); if (fahrt) Object.assign(fahrt, {log: [], halt: null}); // neue Strecke, neue Stopps
+  routes = rs; active = 0; halt = {}; altAuf.clear(); if (fahrt) Object.assign(fahrt, {log: [], halt: null}); fahrtSichern(); // neue Strecke, neue Stopps
   if (routes.length === 1) toast(`Keine sinnvolle Alternative gefunden. Mit einem ${zw.length ? 'weiteren ' : ''}Zwischenziel kannst du selbst eine andere Strecke vorgeben.`, 5000);
   replan(true); fitRoutes(); panel.routen(); measure();
  } catch (e) {toast(e.message === 'Failed to fetch' ? 'Keine Verbindung zum Routing-Dienst.' : e.message, 6000)}
@@ -1321,7 +1322,7 @@ $('#landbox').onclick = e => {
 document.addEventListener('pointerdown', e => {if (!$('#landbox').hidden && !e.target.closest('#landbox,#landbtn')) landAuf(false)});
 landUI();
 
-/* ---------- Eigener Standort (bleibt im Browser, wird nirgends gespeichert oder gesendet) ---------- */
+/* ---------- Eigener Standort (bleibt im Browser; gespeichert werden nur erfasste Ladestopps, siehe fahrtSichern) ---------- */
 map.createPane('ort'); Object.assign(map.getPane('ort').style, {zIndex: 640, pointerEvents: 'none'});
 const ort = {id: null, pos: null, punkt: null, kreis: null, folgt: false, zeig: null, genau: 0};
 function ortFolgen(an) {ort.folgt = an && ort.id != null; $('#ort').classList.toggle('folgt', ort.folgt)} // Karte wandert mit
@@ -1330,7 +1331,7 @@ function ortAus() {
  if (ort.id != null) navigator.geolocation.clearWatch(ort.id);
  ort.punkt?.remove(); ort.kreis?.remove(); Object.assign(ort, {id: null, pos: null, punkt: null, kreis: null, zeig: null});
  $('#ort').setAttribute('aria-pressed', 'false'); $('#ort').classList.remove('sucht'); ortFolgen(false);
- if (fahrt) {const n = fahrt.log.length; fahrt = null; n ? replan() : renderRoutes()} // ohne Standort kein Fahrzeug
+ if (fahrt) {if (!fahrt.log.length) fahrt = null; renderRoutes()} // ohne Standort kein Fahrzeug; erfasste Stopps bleiben aber
 }
 const ortZeigen = () => map.setView(ort.zeig, Math.max(map.getZoom(), 11), {animate: false});
 function ortNeu(p) {
@@ -1348,6 +1349,7 @@ function ortNeu(p) {
 function ortSetzen() {ort.punkt.setLatLng(ort.zeig); ort.kreis.setLatLng(ort.zeig).setRadius(ort.genau)}
 function ortFehler(e) {
  if (ort.pos && e.code !== 1) {ort.punkt.getElement().firstChild.classList.add('alt'); fahrtZeigen(); return} // Signal weg: letzte Position grau stehen lassen
+ if (fahrt?.log.length && e.code !== 1) return; // Tunnel oder Garage nach dem Neuladen: weiter suchen
  ortAus();
  toast(ortText(e).replace(' oder den Start eintippen', ''), 6000);
 }
@@ -1362,7 +1364,7 @@ function ortAn() {
  if (!ortGeht()) {toast('Dieser Browser gibt hier keinen Standort frei.', 6000); return false}
  $('#ort').setAttribute('aria-pressed', 'true'); $('#ort').classList.add('sucht');
  ort.id = navigator.geolocation.watchPosition(ortNeu, ortFehler, {enableHighAccuracy: true, maximumAge: 1000, timeout: 20000});
- ortFolgen(true); return true;
+ ortFolgen(true); fahrtZeigen(); return true;
 }
 $('#routes').oninput = e => {if (fahrt?.halt && /^h[xy]$/.test(e.target.id)) fahrt.halt[e.target.id[1]] = e.target.value}; // übersteht ein Neuzeichnen
 $('#routes').onkeydown = e => {
@@ -1414,7 +1416,7 @@ function haltKnopf(a) {
   const cons = y0 != null && y0 - x >= 5 && km >= 20 ? Math.round((y0 - x) * S.bat / km * 10) / 10 : null;
   fahrt.log.push({la: h.la, lo: h.lo, id: h.id, km: h.km, back: h.back, dm: h.dm, uhr: h.uhr, x, y, t: h.alt ? h.t : uhrJetzt(), cons}); fahrt.pts = r.pts;
  }
- fahrt.halt = null; halt = {}; document.activeElement?.blur(); replan();
+ fahrt.halt = null; halt = {}; document.activeElement?.blur(); replan(); fahrtSichern();
  if (panel.stufe === 'voll') panel.auf('mitte', true);
  const n = routes[active].stops[0], ab = abOf(routes[active]);
  toast(routes[active].warn.length ? 'Neu geplant, aber der Akku reicht so nicht. Bitte den Hinweis bei der Route beachten.' : n ? `Neu geplant. Nächster Stopp: ${byId.get(n.id).n} in ${Math.round(n.km - (ab?.km || 0))} km.` : 'Neu geplant. Bis zum Ziel ist kein Stopp mehr nötig.', 5000);
@@ -1426,6 +1428,30 @@ function logRow(l, j, r) {
   <div class="lad pau">${ic('bolt')}${Math.round(l.x)} % → ${Math.round(l.y)} % erfasst</div>
   <div class="mut">km ${Math.round(l.km)} · Weiterfahrt ${fmtT(l.t)}${l.cons ? ` · zuletzt ≈ ${k(l.cons)} kWh/100 km` : ''}</div>
   ${letzter && !fahrt.halt ? `<div class="acts"><button class="sm" data-halt="alt">Ändern</button>${passt && (!akkuAn() || Math.abs(l.cons - S.cons) >= .5) ? `<button class="sm" data-halt="cons">Mit ${k(l.cons)} kWh rechnen</button>` : ''}</div>` : ''}</div></div>`;
+}
+/* Laufende Fahrt auf dem Gerät merken, sobald ein Ladestopp erfasst ist: Strecke, Umwege und Stopps, damit Neuladen auch ohne Netz weitergeht */
+const FALT = 24 * 3600e3; // älter: nicht mehr wiederherstellen
+function fahrtSichern() {
+ const r = fahrt?.log.length && routes.find(x => !x.pflicht && x.pts === fahrt.pts);
+ if (!r) {try {localStorage.removeItem('scrp.fahrt')} catch (e) {} return}
+ LS.set('fahrt', {zeit: Date.now(), log: fahrt.log, ab: abJetzt, von: S.from, pf: !!routes[active].pflicht,
+  rt: {nr: r.nr, name: r.name, dist: r.dist, dur: r.dur, teile: r.teile, zeit: r.zeit, ziele: r.ziele, pts: r.pts.map(p => p.map(v => +v.toFixed(5)))},
+  um: r.all.filter(x => x.dk != null).map(x => [x.k, +x.dk.toFixed(2), +x.dm.toFixed(2)])});
+}
+function fahrtLaden() { // true = Fahrt wiederhergestellt, dann keine neue Berechnung
+ const f = LS.get('fahrt', null); if (!f) return false;
+ try {
+  if (!(Date.now() - f.zeit < FALT) || !f.log.length) throw 0;
+  const r = f.rt, um = new Map(f.um.map(x => [x[0], x])); corridor(r);
+  for (const x of r.all) {const m = um.get(x.k); if (m) [, x.dk, x.dm] = m}
+  for (const l of f.log) if (l.id && !byId.has(l.id)) l.id = null;
+  abJetzt = f.ab; if (!S.from && f.von) geo.from.set(f.von);
+  routes = [r]; active = 0; fahrt = {eigen: true, rt: null, km: null, log: f.log, pts: r.pts, halt: null};
+  upd(); replan(true); if (!f.pf && routes[0].pflicht) {active = platz(r.nr); renderAll()}
+ } catch (e) {fahrt = null; routes = []; active = 0; try {localStorage.removeItem('scrp.fahrt')} catch (e) {} return false}
+ fitRoutes(); if (handy.matches) panel.routen(); else $('#routes').scrollIntoView({block: 'start'}); measure(); ortAn();
+ toast(`Deine Fahrt geht weiter: ${f.log.length === 1 ? '1 erfasster Ladestopp' : f.log.length + ' erfasste Ladestopps'} wiederhergestellt.`, 5000);
+ return true;
 }
 /* ---------- Unterwegs: Fahrzeug als Punkt auf der gewählten Route ---------- */
 function aufRoute(rt, [la, lo], nah) { // nächster Punkt der Strecke; nah = zuletzt erreichter km, damit doppelt befahrene Stücke nicht springen
@@ -1445,14 +1471,14 @@ function fahrtStart() {
  ortFolgen(true); if (ort.pos) ortZeigen();
 }
 function fahrtEnde() {
- const {eigen, log} = fahrt; fahrt = null; if (log.length) replan(); // wieder die ganze Route und alle Alternativen
+ const {eigen, log} = fahrt; fahrt = null; fahrtSichern(); if (log.length) replan(); // wieder die ganze Route und alle Alternativen
  if (eigen) ortAus(); else if (ort.pos) {ort.zeig = ort.pos; ort.punkt.getElement().firstChild.classList.remove('auto'); ortSetzen()}
  renderRoutes();
 }
 function fahrtZeigen() { // Punkt auf Karte und Balken, dazu die Statuszeile; läuft bei jeder neuen Position und nach jedem Neuzeichnen
  const r = routes[active], box = $('#fahrt'); $$('.tl-p').forEach(x => x.remove());
  if (!fahrt || !r?.cum || !box) return;
- if (!ort.pos) {box.innerHTML = '<b>Standort wird gesucht …</b>'; return}
+ if (!ort.pos) {box.innerHTML = ort.id == null ? '<b>Standort ist aus</b>Zum Einschalten auf das Standort-Symbol auf der Karte tippen.' : '<b>Standort wird gesucht …</b>'; return}
  if (fahrt.rt !== r.pts) {fahrt.rt = r.pts; fahrt.km = null}
  const x = aufRoute(r, ort.pos, fahrt.km ?? abOf(r)?.km ?? 0), drauf = x.off <= Math.min(1, Math.max(.25, ort.genau / 1000)), punkt = ort.punkt.getElement().firstChild, alt = punkt.classList.contains('alt');
  if (drauf) fahrt.km = x.km;
@@ -1576,7 +1602,7 @@ $('#zm').onclick = () => zoomUI(-1); $('#zp').onclick = () => zoomUI(1);
 new ResizeObserver(() => map.invalidateSize({pan: false})).observe($('#map'));
 upd(); buildFilterUI(); setTheme(LS.get('theme', 'auto'));
 if (!LS.get('hilfe', 0)) hilfe();
-if (S.to) calc();
+if (!fahrtLaden() && S.to) calc();
 }
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
