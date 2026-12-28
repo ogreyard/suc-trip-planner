@@ -82,6 +82,7 @@ h2{font-size:18px;margin:26px 0 10px;font-weight:800}
 .fld{position:relative;margin-bottom:12px;scroll-margin-top:10px}
 .fld.mit{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}.fld.mit label{grid-column:1/-1}
 .fld.abf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px}.fld.abf label,.fld.abf .note{grid-column:1/-1}.fld.abf .note{margin:4px 0 0}#jetzt{border-radius:10px;min-height:50px;padding:8px 20px}#dep.auto{color:var(--mute)}
+#viaplus{margin-bottom:12px;color:var(--acct);border-style:dashed}.fld.via{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}.fld.via label{grid-column:1/-1}.fld.via input{grid-column:1}.fld.via button{width:46px;min-height:50px;padding:0;font-size:22px;line-height:1}.fld.via:first-child .hoch{display:none}
 #fromort{width:52px;min-height:50px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}#fromort .ic{width:24px;height:24px;color:var(--ortt)}#fromort.sucht .ic{animation:orts 1s infinite alternate}@keyframes orts{to{opacity:.25}}
 .fld .ac{position:absolute;left:0;right:0;top:100%;z-index:1000;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0005;display:none;overflow:hidden}
 .ac div{padding:12px 14px;min-height:50px;cursor:pointer;font-size:17px;border-bottom:1px solid var(--line)}.ac div:last-child{border:0}.ac div:active{background:var(--panel)}
@@ -101,6 +102,9 @@ details.set>summary b{display:block;font-size:17px}
 .stp input::-webkit-inner-spin-button{display:none}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:middle}
 .rc{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--bg)}
+.rt{display:flex;gap:6px;margin-top:12px;container-type:inline-size}.rt button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0;padding:8px 2px 9px;border-radius:12px 12px 0 0;border-top:4px solid var(--rc);border-bottom:0;background:var(--panel);color:var(--mute);font-size:min(14px,4.7cqi);line-height:1.35;white-space:nowrap;position:relative}
+.rt .rl{font-size:15px;margin-bottom:3px}.rt .z{font-variant-numeric:tabular-nums}.rt .warn{position:absolute;right:8px;top:6px}.rt button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600;border-color:var(--ink);border-top-color:var(--rc);margin-bottom:-1px;padding-bottom:10px;z-index:1}
+.rc.mit{margin-top:0;border-top-left-radius:0;border-top-right-radius:0;box-shadow:none!important}
 .rc.act{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .rc h3{margin:0 0 8px;font-size:17px}
 .kv{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
@@ -144,6 +148,8 @@ details.set>summary b{display:block;font-size:17px}
 .ort-p.auto{width:36px;height:36px;margin:-6px;display:grid;place-items:center}.ort-p .ic{display:none}.ort-p.auto .ic{display:block;width:22px;height:22px;color:#fff}
 .tl i:not(.chg){position:relative}.tl-p{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ort);border:3px solid #fff;box-shadow:0 0 0 1px #0006;z-index:1}.tl-p.alt{background:#7d8794}
 .fahrt{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--panel);border-left:4px solid var(--ort)}.fahrt b{display:block}
+.halt{margin:8px 0 12px;padding:12px;border:1px solid var(--accs);border-radius:12px}.halt .acts button{flex:1 1 40%}.halt .acts .pri{flex-basis:100%}.halt .num-f{flex-wrap:nowrap}.halt .stp button{width:44px}.halt .stp input[type=number]{width:60px}
+.tl .chg.pau{font-size:13px;font-style:normal;font-weight:700}
 .bar{height:10px;background:var(--panel);border-radius:5px;margin-top:5px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accs);border-radius:5px}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-layers,.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important}
@@ -173,6 +179,7 @@ details.set>summary b{display:block;font-size:17px}
 .stop>.alts:last-child{grid-column:1/-1;margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--panel)}.alts>.mut{font-size:14px;margin-bottom:2px}.alts .row{margin-top:8px}.alts .row:empty{display:none}
 .alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;width:100%;min-height:50px;padding:8px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:400;line-height:1.3}.alt.sel{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 4px;color:var(--mute);font-size:14px}.alt.sel b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--on)}.alt.sel .an1{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alt.sel .km{flex:none;margin-left:auto}.an1{font-weight:600;font-size:16px}.an2{font-size:15px;white-space:nowrap}.an3{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .num-ic{width:100%;height:100%;border-radius:50%;background:var(--end);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center;border:2px solid var(--mk);box-shadow:0 1px 4px #0004}
+.zw{background:var(--bg)!important;color:var(--end)!important;border:2px solid var(--end)!important}
 .stop-ic{display:flex;align-items:center;justify-content:center;gap:1px;height:100%;border-radius:12px;background:var(--chg);color:var(--chgi);border:3px solid;font-weight:800;font-size:16px;box-shadow:0 1px 5px #0005}
 .stop-ic .ic{width:17px;height:17px}.stop-ic.kl{border-width:2px;font-size:13px;opacity:.85}.stop-ic.kl .ic{width:13px;height:13px}
 .tl .pau,.stop-ic.pau,.lad.pau .ic{background:var(--line);color:var(--ink)}.pau .ic{color:var(--ink)}
@@ -212,7 +219,10 @@ details.set>summary b{display:block;font-size:17px}
  #side header{position:sticky;top:0;z-index:1100;height:var(--kopf);padding-top:calc(22px/var(--z));padding-bottom:2px;background:var(--bg)}#side header button{min-height:42px}
  #side nav{position:sticky;top:var(--kopf);z-index:1100;background:var(--bg)}#side nav button{min-height:44px;padding:4px 2px}
  #side header,#side nav,#info .kopf{touch-action:none}
- .tab{overflow:visible;padding-bottom:20px}.fld{scroll-margin-top:calc(var(--kopf) + 54px)}
+ .tab{overflow:visible;padding:12px 10px 20px}#side header{padding-left:12px}#side nav{padding:0 2px}#infot{padding:0 12px 14px}
+ .rc{margin-inline:-10px;padding:12px 10px;border-inline:0;border-radius:0}.rc.act{box-shadow:none}.rt{gap:4px;margin-inline:-10px;padding-inline:4px}
+ .stop{column-gap:8px}.stop>.alts:last-child{margin-inline:-4px;padding:8px}.setb{padding:4px 10px 12px}.halt{padding:10px}.fahrt{padding:10px}#fuss{padding:0}
+.fld,.halt{scroll-margin-top:calc(var(--kopf) + 54px)}
  #griff{display:grid;place-items:center;position:absolute;left:0;right:0;bottom:calc(var(--ph) - 22px);z-index:1502;height:22px;min-height:0;padding:0;border:0;background:none;touch-action:none}
  #griff::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.55}#griff:active{background:none}#griff:focus-visible{outline-offset:-3px;border-radius:16px}
  #legend{bottom:calc(var(--ph) - var(--kh) + 40px)}.leaflet-bottom{bottom:calc(var(--ph) - var(--kh) + 12px)}
@@ -244,8 +254,9 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
 
  <section class="tab on" id="t-route">
   <div class="fld mit"><label for="from">Start</label><input type="text" id="from" autocomplete="off" placeholder="Aktueller Standort"><div class="ac"></div><button type="button" id="fromort" aria-label="Aktuellen Standort als Start eintragen" title="Aktueller Standort"></button></div>
+  <div id="vias"></div>
+  <button type="button" class="sm" id="viaplus">+ Zwischenziel</button>
   <div class="fld"><label for="to">Ziel</label><input type="text" id="to" autocomplete="off" placeholder="Ort oder Adresse"><div class="ac"></div></div>
-  <div class="fld"><label for="via">Eigene Variante über … (optional)</label><input type="text" id="via" autocomplete="off" placeholder="z. B. Kassel"><div class="ac"></div></div>
   <div class="fld abf"><label for="dep">Abfahrt</label><button type="button" id="jetzt" class="chip" aria-pressed="true">Jetzt</button><input type="time" id="dep" aria-label="Andere Abfahrtszeit"><div class="note" id="depinfo"></div></div>
   <button class="pri" id="calc">Routen berechnen</button>
   <div class="note">Tipp: Lange auf die Karte drücken (am Computer: Rechtsklick) setzt Start, Ziel oder Zwischenziel.</div>
@@ -331,7 +342,7 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <h3>Was auf deinem Gerät bleibt</h3>
   <p>Start, Ziel, Präferenzen, gewählte und ausgeschlossene Stopps, eigene Preise, Anzeige-Einstellungen und eine Zustimmung zu Google Maps speichert dein Browser lokal (Local Storage), damit sie beim nächsten Besuch noch da sind. Die Seitendateien werden für die Offline-Nutzung zwischengespeichert. Das ist für die gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles über die Website-Daten deines Browsers.</p>
   <h3>Standort</h3>
-  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“ oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
+  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“ oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Erfasste Ladestopps (Position, Akkustand, Uhrzeit) bleiben nur im geöffneten Fenster und verschwinden mit „Fahrt beenden“ oder beim Neuladen. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
   <h3>Externe Dienste</h3>
   <ul>
    <li><b>GitHub Pages</b> (GitHub, USA) liefert die Seite aus und protokolliert Zugriffe samt IP-Adresse aus Sicherheitsgründen.</li>
@@ -439,7 +450,7 @@ function amIcons(c) {
 const ST = [['v4','V4-Stalls'],['sol','Solardach'],['trl','Anhängerfreundlich'],['acc','Barrierefreier Stall'],['h24','Rund um die Uhr'],['tesla','Nur Tesla']];
 
 /* ---------- Zustand ---------- */
-const S = Object.assign({vmax: 130, from: null, to: {q: 'München', la: 48.1374, lo: 11.5755}, via: null,
+const S = Object.assign({vmax: 130, from: null, to: {q: 'München', la: 48.1374, lo: 11.5755}, vias: [],
  akku: false, bat: 75, cons: null, pmax: 250, soc0: 90, socmin: 12, socmax: 80, ab: null, gapmin: 150, gapmax: 300, corr: 4,
  rad: 300, fam: [], fsort: 'n', netz: ['tesla'], karte: [], herv: true, mode: 'all', minst: 0, fst: []}, LS.get('state', {}));
 // Reste der entfernten Bewertungsfunktion aufräumen
@@ -448,10 +459,14 @@ if (S.gap) {S.gapmin = Math.max(50, S.gap - 50); S.gapmax = Math.min(400, S.gap 
 if (!('akku' in LS.get('state', {})) && S.cons === 19) S.cons = null; // frühere Vorgabe, nie selbst eingegeben
 if (S.dep && S.dep !== '09:00') S.ab = S.dep; // früher war 09:00 vorgegeben
 delete S.dep; delete S.planfilter; delete S.land;
+if (S.via) S.vias = [S.via]; delete S.via; // früher ein einzelnes Feld „Eigene Variante über …“
 delete S.lsort; localStorage.removeItem('scrp.cmp');
 if (S.from && S.from.la === 53.5511 && S.from.lo === 9.9937) S.from = null; // früherer Beispielstart, nie selbst eingegeben
 try {for (const k of ['reviews', 'gkey', 'base']) localStorage.removeItem('scrp.' + k)} catch (e) {}
-let fahrt = null; // nach „Route starten“: {eigen: Ortung selbst eingeschaltet, rt, km}
+let fahrt = null; // nach „Route starten“: {eigen: Ortung selbst eingeschaltet, rt, km, log: erfasste Ladestopps, pts: Strecke dazu, halt: offene Eingabe}
+const logVon = rt => fahrt?.log.length && fahrt.pts === rt.pts ? fahrt.log : [];
+const abOf = rt => logVon(rt).at(-1) || null; // letzter erfasster Stopp {km, x, y, t, back, dm …}: ab hier wird geplant
+const weg = rt => !!fahrt?.log.length && fahrt.pts !== rt.pts; // andere Strecken sind nach dem ersten erfassten Stopp ausgeblendet
 let routes = [], active = 0, pins = LS.get('pins', {}), excl = new Set(LS.get('excl', []));
 const save = () => {LS.set('state', S.from?.ort ? {...S, from: null} : S); LS.set('pins', pins); LS.set('excl', [...excl])};
 const cv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -515,7 +530,7 @@ for (const c of SC) {
 }
 $('#cnt').textContent = SC.length;
 function renderLegend() {
- $('#legend').innerHTML = (hervAn() ? `<span><i class="dot" style="background:var(--hi);box-shadow:0 0 0 2px var(--hir),0 0 0 3px #0003"></i>erfüllt alles</span>` + (prefs(SC[0]).length > 1 ? `<span><i class="dot" style="background:var(--hit)"></i>teilweise</span>` : '') + `<span class="lx"><i class="dot" style="background:var(--off)"></i>andere</span>` : `<span class="lx"><i class="dot" style="background:var(--sc)"></i>Supercharger</span>`) + routes.map((r, i) => `<span><i class="dot" style="background:${RC[i]}"></i>Route ${RN[i]}</span>`).join('') + (routes.length ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt dot-l" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Ladestopp</span>${routes.some(r => r.stops.some(s => unvoll(byId.get(s.id)))) ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt dot-l gelb" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Stopp erfüllt nicht alles</span>` : ''}<span class="lb"><i class="dot band-l" style="background:${RC[active]}"></i>Bereich für Stopps (${S.gapmin}–${S.gapmax} km)</span>` : '');
+ $('#legend').innerHTML = (hervAn() ? `<span><i class="dot" style="background:var(--hi);box-shadow:0 0 0 2px var(--hir),0 0 0 3px #0003"></i>erfüllt alles</span>` + (prefs(SC[0]).length > 1 ? `<span><i class="dot" style="background:var(--hit)"></i>teilweise</span>` : '') + `<span class="lx"><i class="dot" style="background:var(--off)"></i>andere</span>` : `<span class="lx"><i class="dot" style="background:var(--sc)"></i>Supercharger</span>`) + routes.map((r, i) => weg(r) ? '' : `<span><i class="dot" style="background:${RC[i]}"></i>Route ${RN[i]}</span>`).join('') + (routes.length ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt dot-l" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Ladestopp</span>${routes.some(r => r.stops.some(s => unvoll(byId.get(s.id)))) ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt dot-l gelb" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Stopp erfüllt nicht alles</span>` : ''}<span class="lb"><i class="dot band-l" style="background:${RC[active]}"></i>Bereich für Stopps (${S.gapmin}–${S.gapmax} km)</span>` : '');
  $('#legend').style.display = routes.length || innerWidth > 1000 ? '' : 'none';
 }
 
@@ -591,24 +606,23 @@ async function lookup(q) {
  const seen = new Set();
  return (await r.json()).features.map(f => {const p = f.properties; return {q: [p.name, p.street && p.housenumber ? p.street + ' ' + p.housenumber : p.street, p.postcode, p.city && p.city !== p.name ? p.city : '', p.country !== 'Deutschland' ? p.country : ''].filter(Boolean).join(', '), la: f.geometry.coordinates[1], lo: f.geometry.coordinates[0]}}).filter(x => !seen.has(x.q) && seen.add(x.q));
 }
-const geo = {};
-function geoField(id, key) {
- const inp = $('#' + id), ac = inp.nextElementSibling; let items = [], t, dirty = false, run = 0;
- if (S[key]) inp.value = S[key].q;
+function geoField(inp, get, set) {
+ const ac = inp.nextElementSibling; let items = [], t, dirty = false, run = 0;
+ if (get()) inp.value = get().q;
  const show = () => {ac.innerHTML = items.map((it, i) => `<div data-i="${i}">${esc(it.q)}</div>`).join(''); ac.style.display = items.length ? 'block' : 'none'};
- const pick = i => {S[key] = items[i]; inp.value = items[i].q; dirty = false; run++; items = []; show(); save()};
+ const pick = i => {set(items[i]); inp.value = items[i].q; dirty = false; run++; items = []; show(); save()};
  inp.oninput = () => {
   clearTimeout(t); dirty = true; const n = ++run;
-  if (!inp.value.trim()) {S[key] = null; dirty = false; items = []; show(); save(); return}
+  if (!inp.value.trim()) {set(null); dirty = false; items = []; show(); save(); return}
   t = setTimeout(async () => {try {const l = await lookup(inp.value); if (n === run) {items = l; show()}} catch (e) {toast('Ortssuche nicht erreichbar')}}, 280);
  };
  inp.onfocus = () => {inp.select(); inp.parentElement.scrollIntoView({block: 'start', behavior: 'smooth'})};
- inp.onkeydown = e => {if (e.key === 'Enter') {inp.blur(); if (key !== 'via' || S.to) calc()}};
+ inp.onkeydown = e => {if (e.key === 'Enter') {inp.blur(); calc()}};
  ac.onmousedown = e => e.preventDefault();
  ac.onclick = e => {const d = e.target.closest('[data-i]'); if (d) {pick(+d.dataset.i); inp.blur()}};
  inp.onblur = () => {setTimeout(() => {ac.style.display = 'none'}, 200)};
- geo[key] = {
-  set: v => {S[key] = v; inp.value = v.q; dirty = false; run++; items = []; show()},
+ return {
+  set: v => {set(v); inp.value = v.q; dirty = false; run++; items = []; show()},
   resolve: async () => { // getippt, aber keinen Vorschlag gewählt -> besten Treffer nehmen
    if (!dirty) return; clearTimeout(t); run++;
    const q = inp.value.trim(), l = await lookup(q);
@@ -616,7 +630,28 @@ function geoField(id, key) {
    items = l; pick(0);
   }};
 }
-geoField('from', 'from'); geoField('to', 'to'); geoField('via', 'via');
+const geo = {from: geoField($('#from'), () => S.from, v => {S.from = v}), to: geoField($('#to'), () => S.to, v => {S.to = v})};
+/* Zwischenziele: beliebig viele Felder zwischen Start und Ziel, in Fahrtrichtung */
+const VIAMAX = 10; let vias = [], viaNr = 0; // {el, wert, feld}
+function viaStand() { // Reihenfolge und Werte aus den Feldern übernehmen; leere zählen nicht
+ vias = [...$('#vias').children].map(el => vias.find(v => v.el === el)); S.vias = vias.map(v => v.wert).filter(Boolean);
+ vias.forEach((v, i) => {
+  const n = vias.length > 1 ? `Zwischenziel ${i + 1}` : 'Zwischenziel'; v.el.querySelector('label').textContent = n;
+  v.el.querySelector('.hoch').setAttribute('aria-label', n + ' nach oben'); v.el.querySelector('.x').setAttribute('aria-label', n + ' entfernen');
+ });
+ $('#viaplus').hidden = vias.length >= VIAMAX;
+}
+function viaNeu(wert = null) {
+ const el = document.createElement('div'), id = 'via' + ++viaNr, v = {el, wert}; el.className = 'fld via';
+ el.innerHTML = `<label for="${id}"></label><input type="text" id="${id}" autocomplete="off" placeholder="Ort oder Adresse"><div class="ac"></div><button type="button" class="hoch" title="Nach oben">↑</button><button type="button" class="x" title="Entfernen">×</button>`;
+ $('#vias').append(el); vias.push(v);
+ v.feld = geoField(el.querySelector('input'), () => v.wert, w => {v.wert = w; viaStand()});
+ el.querySelector('.x').onclick = () => {el.remove(); viaStand(); save()};
+ el.querySelector('.hoch').onclick = () => {el.previousElementSibling?.before(el); viaStand(); save()};
+ viaStand(); return el;
+}
+S.vias.slice(0, VIAMAX).map(v => ({...v})).forEach(v => viaNeu(v));
+$('#viaplus').onclick = () => viaNeu().querySelector('input').focus();
 /* Start = aktueller Standort: per Knopf oder automatisch, wenn das Startfeld leer ist */
 const ortGeht = () => !!navigator.geolocation && isSecureContext;
 const ortText = e => e.code === 1 ? 'Der Browser gibt den Standort nicht frei. Bitte in den Browser-Einstellungen erlauben oder den Start eintippen.' : 'Standort nicht gefunden. Bitte später noch einmal versuchen oder den Start eintippen.';
@@ -632,8 +667,9 @@ $('#fromort').innerHTML = ic('ort');
 $('#fromort').onclick = () => startHier().catch(e => toast(e.message, 6000));
 map.on('contextmenu', e => {
  const ll = e.latlng, q = `${ll.lat.toFixed(4)}, ${ll.lng.toFixed(4)}`;
- const p = L.popup({minWidth: 250}).setLatLng(ll).setContent(`<div class="pop"><h4>Punkt setzen</h4><div class="row"><button class="sm" data-s="from">Start</button><button class="sm" data-s="via">Via</button><button class="sm" data-s="to">Ziel</button></div></div>`).openOn(map);
- p.getElement().onclick = ev => {const b = ev.target.closest('[data-s]'); if (!b) return; geo[b.dataset.s].set({q, la: ll.lat, lo: ll.lng}); save(); map.closePopup(); if (S.to) calc()};
+ const p = L.popup({minWidth: 270}).setLatLng(ll).setContent(`<div class="pop"><h4>Punkt setzen</h4><div class="row"><button class="sm" data-s="from">Start</button>${vias.length < VIAMAX || vias.some(v => !v.wert) ? '<button class="sm" data-s="via">Zwischenziel</button>' : ''}<button class="sm" data-s="to">Ziel</button></div></div>`).openOn(map);
+ p.getElement().onclick = ev => {const b = ev.target.closest('[data-s]'); if (!b) return; const o = {q, la: ll.lat, lo: ll.lng}, frei = vias.find(v => !v.wert); // leeres Feld zuerst füllen
+  if (b.dataset.s !== 'via') geo[b.dataset.s].set(o); else if (frei) frei.feld.set(o); else viaNeu(o); save(); map.closePopup(); if (S.to) calc()};
 });
 
 /* ---------- Geometrie ---------- */
@@ -645,24 +681,26 @@ function corridor(rt) {
  const ky = 110.57;
  let mnLa = 90, mxLa = -90, mnLo = 180, mxLo = -180;
  for (const p of pts) {mnLa = Math.min(mnLa, p[0]); mxLa = Math.max(mxLa, p[0]); mnLo = Math.min(mnLo, p[1]); mxLo = Math.max(mxLo, p[1])}
- const pad = 0.25, out = [];
+ const pad = 0.25, out = [], teil = (rt.ziele || []).map(z => z.km / scale); // Grenzen der Teilstrecken
  for (const c of SC) {
   if (c.la < mnLa - pad || c.la > mxLa + pad || c.lo < mnLo - pad * 1.6 || c.lo > mxLo + pad * 1.6) continue;
-  const kx = 111.32 * Math.cos(c.la * Math.PI / 180), cx = c.lo * kx, cy = c.la * ky; let best = 1e9, bk = 0;
+  const kx = 111.32 * Math.cos(c.la * Math.PI / 180), cx = c.lo * kx, cy = c.la * ky; let best = 1e9, bk = 0, g = 0; const nah = []; // je Teilstrecke der nächste Punkt: Wer hin und zurück fährt, kommt zweimal vorbei
+  const ende = () => {const x = {id: c.id, km: bk * scale, off: Math.sqrt(best)}, v = nah.at(-1); if (x.off <= 15) {if (!v || x.km - v.km >= 15) nah.push(x); else if (x.off < v.off) nah[nah.length - 1] = x} best = 1e9};
   for (let i = 1; i < n; i++) {
+   if (cum[i - 1] >= teil[g]) {ende(); g++}
    const ax = pts[i - 1][1] * kx, ay = pts[i - 1][0] * ky, bx = pts[i][1] * kx, by = pts[i][0] * ky;
    const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
    let t = l2 ? ((cx - ax) * dx + (cy - ay) * dy) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
    const px = ax + t * dx - cx, py = ay + t * dy - cy, d2 = px * px + py * py;
    if (d2 < best) {best = d2; bk = cum[i - 1] + t * (cum[i] - cum[i - 1])}
   }
-  const off = Math.sqrt(best);
-  if (off <= 15) out.push({id: c.id, km: bk * scale, off});
+  ende(); nah.forEach((x, i) => out.push({...x, k: i ? `${c.id}#${i + 1}` : c.id})); // k unterscheidet die Vorbeifahrten
  }
  rt.cum = cum; rt.scale = scale;
  rt.all = out.sort((a, b) => a.km - b.km);
 }
-const inCorr = rt => {if (rt._k !== S.corr) {rt._k = S.corr; rt._c = rt.all.filter(x => x.off <= S.corr || rt.pflicht && matches(byId.get(x.id))); rt._m = new Map(rt._c.map(x => [x.id, x]))} return rt._c};
+const inCorr = rt => {if (rt._k !== S.corr) {rt._k = S.corr; rt._c = rt.all.filter(x => x.off <= S.corr || rt.pflicht && matches(byId.get(x.id))); rt._m = new Map([...rt._c].reverse().map(x => [x.id, x]))} return rt._c};
+const idVon = k => parseInt(k); // Vorbeifahrt „123#2“ -> Charger 123
 const corrOf = (rt, id) => (inCorr(rt), rt._m.get(id));
 const estKm = off => off * 2 * 1.35; // nur bis zur Messung bzw. als Ersatz
 const dkm = x => x.dk ?? estKm(x.off), dmin = x => x.dm ?? estKm(x.off);
@@ -780,8 +818,8 @@ const immer = c => c.pr?.length === 1 && eigen[c.id] == null ? ' · 24/7' : ''; 
 const fmtSpan = c => {const s = priceSpan(c); return s ? (s[0] === s[1] ? fmtE(s[0]) : fmtE(s[0]).replace(' €', '') + '–' + fmtE(s[1])) + '/kWh' + (eigen[c.id] != null ? ' (eigener Wert)' : '') : ''};
 // Ankunft in Minuten seit Mitternacht des Abfahrtstags: Fahrzeit, Umwege und Ladezeiten davor
 function eta(rt, x) {
- let t = depMin() + rt.dur * x.km / rt.dist + dmin(x) / 2;
- for (const s of rt.stops || []) if (s.id !== x.id && s.km < x.km) t += s.dm + s.min;
+ const ab = abOf(rt); let t = (ab ? ab.t + ab.dm : depMin()) + rt.dur * (x.km - (ab?.km || 0)) / rt.dist + dmin(x) / 2;
+ for (const s of rt.stops || []) if (s.k !== (x.k ?? 0) && s.km < x.km) t += s.dm + s.min;
  return t;
 }
 
@@ -809,17 +847,17 @@ function stoppWert(x, pos, ziel, w = .1) { // w: Gewicht der Präferenzen; bei n
 let halt = {}; // Stopps vor einer selbst gewählten Alternative bleiben, wie sie sind
 /* Route „Nur Präferenzen“: günstigste Kette aus Chargern, die alle Präferenzen erfüllen. Andere kommen nur hinein, wo es in der Spanne sonst nicht weitergeht. */
 function pflichtKette(rt) {
- const A = akkuAn(), muss = new Set([...(pins.P || []), ...(halt.P || [])]);
- const n = inCorr(rt).filter(x => !excl.has(x.id) && (muss.has(x.id) || !wrongSide(x) && x.km > 15 && rt.dist - x.km > 15));
- const fest = n.filter(x => muss.has(x.id)).map(x => x.km), halb = x => A && x ? dkm(x) / 2 : 0;
+ const A = akkuAn(), ab = abOf(rt), p0 = ab?.km || 0, muss = new Set([...(pins.P || []), ...(halt.P || [])]);
+ const n = inCorr(rt).filter(x => !excl.has(x.id) && (muss.has(x.k) || !wrongSide(x) && x.km > p0 + 15 && rt.dist - x.km > 15) && x.km > p0 + (ab ? .5 : -1));
+ const fest = n.filter(x => muss.has(x.k)).map(x => x.km), halb = x => A && x ? dkm(x) / 2 : 0;
  const etappe = (a, b) => { // Kosten von a nach b; a = null: Start, b = null: Ziel
-  const von = a ? a.km : 0, bis = b ? b.km : rt.dist, d = bis - von;
+  const von = a ? a.km : p0, bis = b ? b.km : rt.dist, d = bis - von;
   if (fest.some(k => k > von && k < bis)) return Infinity;
-  if (a && b && d < 15 && !(muss.has(a.id) && muss.has(b.id))) return Infinity;
-  const weit = A ? Math.min(S.gapmax, ((a ? S.socmax : S.soc0) - S.socmin) * kmPerPct() - halb(a) - halb(b)) : S.gapmax;
+  if (a && b && d < 15 && !(muss.has(a.k) && muss.has(b.k))) return Infinity;
+  const weit = A ? Math.min(S.gapmax, ((a ? S.socmax : ab ? ab.y : S.soc0) - S.socmin) * kmPerPct() - (a ? halb(a) : ab?.back || 0) - halb(b)) : S.gapmax;
   return (d > weit ? 500 + d - weit : 0) + (b ? 8 * Math.max(0, 1 - d / S.gapmin) : d < 40 ? 6 : 0);
  };
- const halt1 = n.map(x => {const c = byId.get(x.id), q = pref(c); return muss.has(x.id) ? 0 : 3 + dmin(x) / 4 - 2 * quality(c) + (q < 1 ? 60 + 60 * (1 - q) : 0)});
+ const halt1 = n.map(x => {const c = byId.get(x.id), q = pref(c); return muss.has(x.k) ? 0 : 3 + dmin(x) / 4 - 2 * quality(c) + (q < 1 ? 60 + 60 * (1 - q) : 0)});
  const best = [], vor = [];
  n.forEach((x, j) => {
   best[j] = etappe(null, x); vor[j] = -1;
@@ -827,7 +865,7 @@ function pflichtKette(rt) {
   best[j] += halt1[j];
  });
  let z = etappe(null, null), e = -1; n.forEach((x, j) => {const k = best[j] + etappe(x, null); if (k < z) {z = k; e = j}});
- const kette = []; for (; e >= 0; e = vor[e]) kette.push(n[e].id);
+ const kette = []; for (; e >= 0; e = vor[e]) kette.push(n[e].k);
  return kette;
 }
 function pflichtRoute(basis, alt) {
@@ -837,17 +875,18 @@ function pflichtRoute(basis, alt) {
   plan(rt, 'P', pflichtKette(rt));
   if (!offen(rt)) rt.meas = inCorr(rt).some(x => x.fail) ? 'fehlt' : 'ok';
   rt.ohne = rt.stops.map((s, j) => pref(byId.get(s.id)) < 1 ? j + 1 : 0).filter(Boolean); // Stopps, die nicht alles erfüllen
-  rt.verpasst = muss.filter(id => !rt.stops.some(s => s.id === id)).length;
+  rt.verpasst = muss.filter(id => !rt.stops.some(s => s.k === id)).length;
   return rt;
  });
  return l.sort((a, b) => a.verpasst - b.verpasst || a.ohne.length - b.ohne.length || !!a.hint - !!b.hint || a.total - b.total)[0];
 }
 function plan(rt, ri, kette = []) {
  const fix = new Set(pins[ri] || []), P = new Set([...fix, ...(halt[ri] || []), ...kette]);
- const cands = inCorr(rt).filter(x => !excl.has(x.id) && (P.has(x.id) || !wrongSide(x)));
- const pinList = cands.filter(x => P.has(x.id));
+ const cands = inCorr(rt).filter(x => !excl.has(x.id) && (P.has(x.k) || !wrongSide(x)));
+ const pinList = cands.filter(x => P.has(x.k));
  const A = akkuAn(), halb = x => A ? dkm(x) / 2 : 0; // ohne Akkurechnung zählt allein der Abstand entlang der Route
- const stops = [], warn = []; let pos = 0, soc = S.soc0, guard = 0, back = 0; // back: Rückweg vom letzten Charger zur Route
+ const ab = abOf(rt), p0 = ab?.km || 0, n0 = logVon(rt).length;
+ const stops = [], warn = []; let pos = p0, soc = ab ? ab.y : S.soc0, guard = 0, back = ab?.back || 0; // back: Rückweg vom letzten Charger zur Route
  while (guard++ < 30) {
   const reach = A ? pos + (soc - S.socmin) * kmPerPct() - back : pos + S.gapmax;
   const nextPin = pinList.find(x => x.km > pos + 0.5);
@@ -866,7 +905,7 @@ function plan(rt, ri, kette = []) {
      const weiter = inCorr(rt).filter(x => !excl.has(x.id) && x.km > reach && x.km <= ziel), n = weiter.find(x => !wrongSide(x)) || weiter[0];
      if (n && (n === nextPin || rt.dist - n.km >= 40)) any = [n]; else break;
     }
-    if (!any.length) {warn.push(`Ab km ${Math.round(pos)} ist innerhalb der Reichweite (${Math.round(reach - pos)} km) kein erfasster Supercharger im Korridor. Korridor vergrößern oder Start-SoC erhöhen. Führt die Strecke durch ein Nachbarland wie Spanien, Slowenien, die Slowakei oder Schweden, gibt es dort Supercharger, die hier nicht erfasst sind.`); break}
+    if (!any.length) {warn.push(`Ab km ${Math.round(pos)} ist innerhalb der Reichweite (${Math.round(reach - pos)} km) kein erfasster Supercharger im Korridor. Korridor vergrößern oder ${ab ? 'vor der Weiterfahrt mehr laden' : 'Start-SoC erhöhen'}. Führt die Strecke durch ein Nachbarland wie Spanien, Slowenien, die Slowakei oder Schweden, gibt es dort Supercharger, die hier nicht erfasst sind.`); break}
     win.push(...any);
    }
    // Erst Charger in der Spanne; gibt es dort keinen, den, der ihr am nächsten kommt
@@ -879,7 +918,7 @@ function plan(rt, ri, kette = []) {
   }
   const c = byId.get(pick.id), dk = dkm(pick);
   if (!A) {
-   stops.push({von: pos, reach, id: pick.id, km: pick.km, off: pick.off, dk, dm: dmin(pick), mess: pick.dk != null, arr: null, to: null, min: null, pinned: fix.has(pick.id)});
+   stops.push({von: pos, reach, id: pick.id, k: pick.k, km: pick.km, off: pick.off, dk, dm: dmin(pick), mess: pick.dk != null, arr: null, to: null, min: null, pinned: fix.has(pick.k)});
    pos = pick.km; continue;
   }
   const arr = soc - (back + pick.km - pos + dk / 2) / kmPerPct();
@@ -888,26 +927,25 @@ function plan(rt, ri, kette = []) {
   const laterPin = pinList.some(x => x.km > pick.km + 0.5);
   const to = Math.max(arr, laterPin ? S.socmax : arr >= need - 3 ? 0 : Math.min(S.socmax, Math.ceil(need)));
   const min = chargeMin(arr, to, c);
-  stops.push({von: pos, reach, id: pick.id, km: pick.km, off: pick.off, dk, dm: dmin(pick), mess: pick.dk != null, arr, to, min, pinned: fix.has(pick.id)});
+  stops.push({von: pos, reach, id: pick.id, k: pick.k, km: pick.km, off: pick.off, dk, dm: dmin(pick), mess: pick.dk != null, arr, to, min, pinned: fix.has(pick.k)});
   pos = pick.km; soc = to; back = dk / 2;
   if (arr < S.socmin - 0.5) warn.push(`Ankunft an ${c.n} mit nur ${Math.round(arr)} %.`);
  }
- const last = stops.at(-1);
- const arrEnd = !A ? null : soc - (rt.dist - pos + (last ? last.dk / 2 : 0)) / kmPerPct();
+ const arrEnd = !A ? null : soc - (rt.dist - pos + back) / kmPerPct();
  if (A && arrEnd < S.socmin - 0.5 && !warn.length) warn.push(`Ankunft am Ziel mit nur ${Math.round(arrEnd)} %.`);
  const chg = stops.reduce((s, x) => s + x.min, 0), det = stops.reduce((s, x) => s + x.dm, 0);
  // Etappen, die nicht in die Spanne passen (die letzte darf kürzer sein)
- const legs = [...stops.map(x => x.km), rt.dist].map((k, i, a) => [i, Math.round(k - (i ? a[i - 1] : 0))]);
+ const legs = [...stops.map(x => x.km), rt.dist].map((k, i, a) => [i, Math.round(k - (i ? a[i - 1] : p0))]);
  const off = legs.filter(([i, d]) => d > S.gapmax || d < S.gapmin && i < stops.length && !stops[i].pinned);
- const hint = off.length ? `Nicht in deiner Spanne: ${off.map(([i, d]) => `${i ? 'Stopp ' + i : 'Start'} → ${i < stops.length ? 'Stopp ' + (i + 1) : 'Ziel'} (${d} km)`).join(', ')}` : '';
- let t0 = depMin();
+ const hint = off.length ? `Nicht in deiner Spanne: ${off.map(([i, d]) => `${i + n0 ? 'Stopp ' + (i + n0) : 'Start'} → ${i < stops.length ? 'Stopp ' + (i + n0 + 1) : 'Ziel'} (${d} km)`).join(', ')}` : '';
+ let t0 = ab ? ab.t + ab.dm : depMin();
  for (const s of stops) {
-  s.at = t0 + rt.dur * s.km / rt.dist + s.dm / 2; s.kwh = A ? (s.to - s.arr) / 100 * S.bat : null;
+  s.at = t0 + rt.dur * (s.km - p0) / rt.dist + s.dm / 2; s.kwh = A ? (s.to - s.arr) / 100 * S.bat : null;
   s.preis = priceAt(byId.get(s.id), s.at); t0 += s.dm + s.min;
  }
  const lade = stops.filter(s => s.min >= 1), mit = lade.filter(s => s.preis != null);
  const kost = {eur: mit.reduce((a, s) => a + s.kwh * s.preis, 0), n: lade.length, mit: mit.length};
- Object.assign(rt, {akku: A, etappe: Math.max(...legs.map(x => x[1])), stops, warn, hint, kost, arrEnd, chg, total: rt.dur + det + chg});
+ Object.assign(rt, {akku: A, etappe: Math.max(...legs.map(x => x[1])), stops, warn, hint, kost, arrEnd, chg, rest: rt.dur * (1 - p0 / rt.dist), total: rt.dur * (1 - p0 / rt.dist) + (ab?.dm || 0) + det + chg}); // nach erfassten Stopps: nur noch der Rest
 }
 
 /* ---------- Routing (TomTom oder OSRM) ---------- */
@@ -921,7 +959,7 @@ async function tomtom(punkte, mehr) {
 }
 async function ttRouten(coords, alt) {
  return (await tomtom(coords, `maxAlternatives=${alt ? 2 : 0}&extendedRouteRepresentation=distance&extendedRouteRepresentation=travelTime`)).map(x => ({
-  dist: x.summary.lengthInMeters / 1000, dur: x.summary.travelTimeInSeconds / 60, pts: x.legs.flatMap(g => g.points.map(p => [p.latitude, p.longitude])), zeit: x.progress.map(p => [p.pointIndex, p.travelTimeInSeconds])}));
+  dist: x.summary.lengthInMeters / 1000, dur: x.summary.travelTimeInSeconds / 60, teile: x.legs.map(g => g.summary.lengthInMeters / 1000), pts: x.legs.flatMap(g => g.points.map(p => [p.latitude, p.longitude])), zeit: x.progress.map(p => [p.pointIndex, p.travelTimeInSeconds])}));
 }
 // Höchstgeschwindigkeit in km/h; ganz rechts = ohne Limit (0), denn darüber ändert TomTom nichts mehr
 {
@@ -934,39 +972,34 @@ async function ttRouten(coords, alt) {
 }
 const routen = (coords, alt) => TT ? ttRouten(coords, alt) : osrm(coords, alt);
 async function osrm(coords, alt) {
- const u = `https://router.project-osrm.org/route/v1/driving/${coords.map(c => c.lo.toFixed(5) + ',' + c.la.toFixed(5)).join(';')}?overview=full&geometries=geojson&alternatives=${alt ? 3 : 'false'}`;
+ const u = `https://router.project-osrm.org/route/v1/driving/${coords.map(c => c.lo.toFixed(5) + ',' + c.la.toFixed(5)).join(';')}?overview=full&geometries=geojson&alternatives=${alt && coords.length === 2 ? 3 : 'false'}`;
  const r = await fetch(u); if (!r.ok) throw new Error('Routing-Server antwortet nicht (' + r.status + ')');
  const j = await r.json(); if (j.code !== 'Ok') throw new Error(j.message || j.code);
- return j.routes.map(x => ({dist: x.distance / 1000, dur: x.duration / 60, pts: x.geometry.coordinates.map(p => [p[1], p[0]])}));
+ return j.routes.map(x => ({dist: x.distance / 1000, dur: x.duration / 60, teile: x.legs.map(g => g.distance / 1000), pts: x.geometry.coordinates.map(p => [p[1], p[0]])}));
 }
 async function calc() {
  $('#busy').style.display = 'grid'; if (panel.stufe === 'voll') panel.auf('mitte'); // Karte zeigen
  try {
-  for (const k of ['from', 'to', 'via']) await geo[k].resolve();
+  for (const f of [geo.from, ...vias.map(v => v.feld), geo.to]) await f.resolve();
   if (!S.to) throw new Error('Bitte ein Ziel eingeben.');
   if ((!S.from || S.from.ort) && !await startHier()) return;
-  let rs = await routen([S.from, S.to], true);
-  rs = rs.slice(0, 3);
-  if (S.via && $('#via').value.trim()) {
-   const v = (await routen([S.from, S.via, S.to], false))[0]; v.via = S.via.q;
-   if (rs.length >= 3) rs[2] = v; else rs.push(v);
-  }
+  const zw = S.vias.map(v => ({...v})), rs = (await routen([S.from, ...zw, S.to], true)).slice(0, 3); // alle Routen führen über alle Zwischenziele
   abJetzt = uhrJetzt(); upd();
-  rs.forEach((r, i) => {r.nr = i; r.name = r.via ? 'über ' + r.via : i === 0 ? 'Schnellste' : 'Alternative'; corridor(r)});
-  routes = rs; active = 0; halt = {}; altAuf.clear();
-  if (routes.length === 1) toast('Der Routing-Dienst liefert für diese Strecke keine Alternative – gib eine Via-Variante ein.', 5000);
+  rs.forEach((r, i) => {r.nr = i; r.name = i === 0 ? 'Schnellste' : 'Alternative'; let km = 0; r.ziele = zw.map((v, k) => ({...v, nr: k + 1, km: km += r.teile[k], dm: 0})); corridor(r)});
+  routes = rs; active = 0; halt = {}; altAuf.clear(); if (fahrt) Object.assign(fahrt, {log: [], halt: null}); // neue Strecke, neue Stopps
+  if (routes.length === 1 && !zw.length) toast('Der Routing-Dienst liefert für diese Strecke keine Alternative. Mit einem Zwischenziel kannst du selbst eine andere vorgeben.', 5000);
   replan(true); fitRoutes(); panel.routen(); measure();
  } catch (e) {toast(e.message === 'Failed to fetch' ? 'Keine Verbindung zum Routing-Dienst.' : e.message, 6000)}
  finally {$('#busy').style.display = 'none'}
 }
 $('#calc').onclick = calc;
-const fitRoutes = () => {ortFolgen(false); if (routes.length) map.fitBounds(L.latLngBounds(routes.flatMap(r => [r.pts[0], r.pts.at(-1), ...r.pts.filter((_, i) => i % 50 === 0)])), {paddingTopLeft: [40, 76], paddingBottomRight: [40, Math.max(100, $('#legend').offsetHeight + 64)]})};
+const fitRoutes = () => {ortFolgen(false); if (routes.length) map.fitBounds(L.latLngBounds(routes.filter(r => !weg(r)).flatMap(r => [r.pts[0], r.pts.at(-1), ...r.pts.filter((_, i) => i % 50 === 0)])), {paddingTopLeft: [40, 76], paddingBottomRight: [40, Math.max(100, $('#legend').offsetHeight + 64)]})};
 
 /* ---------- Rendern ---------- */
 function replan(neu) { // neu = frisch berechnet: Route A zeigen; sonst bleibt die gewählte Route gewählt
  const akt = routes[active], alt = routes.find(r => r.pflicht), basis = routes.filter(r => !r.pflicht); routes = basis;
  basis.forEach(r => plan(r, r.nr));
- if (basis.length && filterAn()) routes = [pflichtRoute(basis, alt), ...basis]; // „Nur Präferenzen“ ist immer Route A, die schnellste dann B
+ if (basis.length && filterAn()) routes = [pflichtRoute(basis.filter(r => !weg(r)), alt), ...basis]; // „Nur Präferenzen“ ist immer Route A, die schnellste dann B
  if (!!alt !== !!routes[0]?.pflicht) altAuf.clear();
  active = neu || !akt ? 0 : akt.pflicht ? (routes[0]?.pflicht ? 0 : platz(akt.wie)) : platz(akt.nr);
  renderAll();
@@ -995,7 +1028,7 @@ function renderBand() {
  };
  rt.stops.forEach((s, j) => {
   const a = s.von + S.gapmin, max = s.von + S.gapmax, b = Math.min(max, s.reach, rt.dist); if (b <= a) return;
-  const A = kmPoint(rt, a), B = kmPoint(rt, b), wo = j ? 'Stopp ' + j : 'Start';
+  const A = kmPoint(rt, a), B = kmPoint(rt, b), nr = j + logVon(rt).length, wo = nr ? 'Stopp ' + nr : 'Start';
   L.polyline([A.p, ...rt.pts.slice(A.i, B.i), B.p], {renderer: bandR, pane: 'band', interactive: false, color: RC[active], weight: 34 * gr(), opacity: 1, lineCap: 'butt', lineJoin: 'round'}).addTo(bandLayer);
   mark(A.p, `ab ${S.gapmin} km`, `Mindestabstand ab ${wo}`);
   if (b < rt.dist) mark(B.p, b < max ? `bis ${Math.round(b - s.von)} km (Akku)` : `bis ${S.gapmax} km`, b < max ? `Reichweite ab ${wo}` : `Höchstabstand ab ${wo}`);
@@ -1008,10 +1041,10 @@ function renderMap() {
  $('#hervbtn').hidden = !filterAn(); $('#hervbtn').setAttribute('aria-pressed', String(S.herv));
  renderLegend(); $('#fit').style.display = routes.length ? '' : 'none';
  routeLayer.clearLayers(); stopLayer.clearLayers(); endLayer.clearLayers();
- routes.forEach((r, i) => {if (i !== active) L.polyline(r.pts, {color: RC[i], weight: 5 * g, opacity: .6}).on('click', () => {active = i; renderAll()}).addTo(routeLayer)});
+ routes.forEach((r, i) => {if (i !== active && !weg(r)) L.polyline(r.pts, {color: RC[i], weight: 5 * g, opacity: .6}).on('click', () => {active = i; renderAll()}).addTo(routeLayer)});
  if (routes[active]) L.polyline(routes[active].pts, {color: RC[active], weight: 7 * g, opacity: 1}).addTo(routeLayer);
  renderBand();
- const corrIds = new Set(routes.flatMap(r => inCorr(r).map(x => x.id)));
+ const corrIds = new Set(routes.filter(r => !weg(r)).flatMap(r => inCorr(r).map(x => x.id)));
  let n = 0;
  for (const c of SC) {
   const m = markers.get(c.id), voll = matches(c), ok = voll || !fil, inc = corrIds.has(c.id);
@@ -1029,58 +1062,67 @@ function renderMap() {
  }
  vorn.forEach(m => m.bringToFront());
  $('#fcount').textContent = `${n} von ${SC.length} erfüllen alles`;
- routes.forEach((r, i) => r.stops.forEach((s, j) => {
-  const c = byId.get(s.id), big = i === active;
+ if (fahrt) fahrt.log.forEach((l, j) => L.marker([l.la, l.lo], {icon: L.divIcon({className: '', html: `<div class="stop-ic kl pau" style="border-color:${RC[active]}">✓${j + 1}</div>`, iconSize: handy.matches ? [25, 17] : [34, 24]}), zIndexOffset: 400}).bindTooltip(`Erfasst: ${haltOrt(l)}`).addTo(stopLayer));
+ routes.forEach((r, i) => weg(r) || r.stops.forEach((s, j) => {
+  const c = byId.get(s.id), nr = j + 1 + logVon(r).length, big = i === active;
   const kl = handy.matches, w = big ? (kl ? 32 : 46) : kl ? 25 : 34, h = big ? (kl ? 22 : 32) : kl ? 17 : 24;
-  L.marker([c.la, c.lo], {icon: L.divIcon({className: '', html: `<div class="stop-ic${big ? '' : ' kl'}${isPause(s) ? ' pau' : ''}${unvoll(c) ? ' gelb' : ''}" style="border-color:${RC[i]}">${ic(isPause(s) ? 'coffee' : 'bolt')}${j + 1}</div>`, iconSize: [w, h]}), zIndexOffset: big ? 1000 : 500})
-   .on('click', () => openCharger(c.id)).bindTooltip(`${RN[i]}${j + 1} · ${c.n}`).addTo(stopLayer);
+  L.marker([c.la, c.lo], {icon: L.divIcon({className: '', html: `<div class="stop-ic${big ? '' : ' kl'}${isPause(s) ? ' pau' : ''}${unvoll(c) ? ' gelb' : ''}" style="border-color:${RC[i]}">${ic(isPause(s) ? 'coffee' : 'bolt')}${nr}</div>`, iconSize: [w, h]}), zIndexOffset: big ? 1000 : 500})
+   .on('click', () => openCharger(c.id)).bindTooltip(`${RN[i]}${nr} · ${c.n}`).addTo(stopLayer);
  }));
+ (routes[active]?.ziele || S.vias).forEach((z, k) => L.marker([z.la, z.lo], {icon: L.divIcon({className: '', html: '<div class="num-ic zw">◆</div>', iconSize: Array(2).fill(handy.matches ? 20 : 28)})}).bindTooltip(`Zwischenziel ${k + 1}: ${esc(z.q)}`).addTo(endLayer));
  if (S.from) L.marker([S.from.la, S.from.lo], {icon: L.divIcon({className: '', html: '<div class="num-ic">S</div>', iconSize: Array(2).fill(handy.matches ? 22 : 32)})}).addTo(endLayer);
  if (S.to) L.marker([S.to.la, S.to.lo], {icon: L.divIcon({className: '', html: '<div class="num-ic">Z</div>', iconSize: Array(2).fill(handy.matches ? 22 : 32)})}).addTo(endLayer);
 
 }
 /* Zeitunterschied zur schnellsten Route, mit denselben gerundeten Zeiten wie in der Anzeige */
 function langsamer(r) {
- const i = platz(0), b = routes[i]; if (!b || r.warn.length || b.warn.length) return ''; // unvollständige Planung ist nicht vergleichbar
+ const i = platz(0), b = routes[i]; if (!b || r.warn.length || b.warn.length || weg(b)) return ''; // unvollständige Planung ist nicht vergleichbar
  const d = Math.round(r.total) - Math.round(b.total), n = r.stops.length - b.stops.length;
  return (d > 0 ? `${fmtMin(d)} langsamer als die schnellste Route (${RN[i]})` : d < 0 ? `${fmtMin(-d)} schneller als Route ${RN[i]}` : `Genauso schnell wie die schnellste Route (${RN[i]})`) + (n ? ` · ${Math.abs(n)} ${Math.abs(n) === 1 ? 'Stopp' : 'Stopps'} ${n > 0 ? 'mehr' : 'weniger'}` : '');
 }
+function routenReiter(r, i) { // A, B, C mit km, Dauer und Stopps
+ const an = i === active, km = Math.round(r.dist - (abOf(r)?.km || 0)), n = r.stops.length, st = `${n} ${n === 1 ? 'Stopp' : 'Stopps'}`;
+ return `<button type="button" role="tab" id="rt${i}" data-act="${i}" aria-selected="${an}" tabindex="${an ? 0 : -1}" style="--rc:${RC[i]}" title="${esc(r.name)}" aria-label="Route ${RN[i]}, ${esc(r.name)}: ${km} km, ${fmtMin(r.total)}${r.akku ? '' : ' ohne Laden'}, ${st}${r.warn.length ? ', mit Warnung' : ''}"><b class="rl" style="background:var(--rc)">${RN[i]}</b>${r.warn.length ? '<span class="warn">!</span>' : ''}<span class="z">${km} km</span><span class="z">${fmtMin(r.total)}</span><span class="z">${st}</span></button>`;
+}
 function renderRoutes() {
  if (!routes.length) return;
- const maxT = Math.max(...routes.map(r => r.total));
- $('#routes').innerHTML = routes.map((r, i) => `
- <div class="rc${i === active ? ' act' : ''}" data-r="${i}">
+ const da = routes.map((r, i) => [r, i]).filter(([r]) => !weg(r)), viele = da.length > 1; // Reiter erst ab zwei Routen
+ $('#routes').innerHTML = (viele ? `<div class="rt" role="tablist" aria-label="Routen">${da.map(([r, i]) => routenReiter(r, i)).join('')}</div>` : '') + da.filter(([, i]) => i === active).map(([r, i]) => `
+ <div class="rc act${viele ? ' mit' : ''}" data-r="${i}"${viele ? ' role="tabpanel" aria-labelledby="rt' + i + '"' : ''} style="--rc:${RC[i]}">
   <h3><span><i class="dot" style="background:${RC[i]}"></i>Route ${RN[i]} · ${esc(r.name)}</span></h3>
   ${r.pflicht && langsamer(r) ? `<div class="diff">${langsamer(r)}</div>` : ''}
-  <div class="kv"><span><b>${Math.round(r.dist)} km</b>Strecke</span><span><b>${fmtMin(r.total)}</b>${r.akku ? 'gesamt' : 'ohne Laden'}</span><span><b>${r.stops.length}</b>Stopps</span>${r.akku ? `<span><b>${fmtMin(r.chg)}</b>Laden</span>` : `<span><b>${r.etappe} km</b>längste Etappe</span>`}${r.kost.mit ? `<span><b>${r.kost.mit < r.kost.n ? 'ab ' : '≈ '}${fmtE(r.kost.eur, 0)}</b>Kosten</span>` : ''}${r.akku ? `<span><b${r.arrEnd < 0 ? ' class="warn"' : ''}>${r.arrEnd < 0 ? 'reicht nicht' : Math.round(r.arrEnd) + ' %'}</b>am Ziel</span>` : ''}</div>
-  <div class="tl" style="width:${(r.total / maxT * 100).toFixed(1)}%">${timeline(r, i)}</div>
+  <div class="kv">${viele ? '' : `<span><b>${Math.round(r.dist - (abOf(r)?.km || 0))} km</b>${abOf(r) ? 'noch' : 'Strecke'}</span><span><b>${fmtMin(r.total)}</b>${abOf(r) ? (r.akku ? 'Restzeit' : 'Rest ohne Laden') : r.akku ? 'gesamt' : 'ohne Laden'}</span><span><b>${r.stops.length}</b>${abOf(r) ? (r.stops.length === 1 ? 'Stopp offen' : 'Stopps offen') : r.stops.length === 1 ? 'Stopp' : 'Stopps'}</span>`}${r.akku ? `<span><b>${fmtMin(r.chg)}</b>Laden</span>` : `<span><b>${r.etappe} km</b>längste Etappe</span>`}${r.kost.mit ? `<span><b>${r.kost.mit < r.kost.n ? 'ab ' : '≈ '}${fmtE(r.kost.eur, 0)}</b>Kosten</span>` : ''}${r.akku ? `<span><b${r.arrEnd < 0 ? ' class="warn"' : ''}>${r.arrEnd < 0 ? 'reicht nicht' : Math.round(r.arrEnd) + ' %'}</b>am Ziel</span>` : ''}</div>
+  <div class="tl">${timeline(r, i)}</div>
   ${i === active && fahrt ? '<div class="fahrt" id="fahrt"></div>' : ''}
-  ${i === active ? `<div class="acts" style="margin-bottom:10px"><button class="${fahrt ? '' : 'pri'}" data-fahrt="1">${fahrt ? 'Fahrt beenden' : 'Route starten'}</button></div>` : ''}
-  <div class="note">Fahrzeit ${fmtMin(r.dur)}${r.stops.length ? ' + ' + Math.round(r.stops.reduce((s, x) => s + x.dk, 0)) + ' km Umwege (' + fmtMin(r.stops.reduce((s, x) => s + x.dm, 0)) + ')' : ''} · ${inCorr(r).length} Supercharger im Korridor${r.meas === 'läuft' ? ' · Umwege werden gemessen …' : r.meas === 'fehlt' ? ' · Umwege teils nur geschätzt' : ''}</div>
+  ${i !== active ? '' : fahrt?.halt ? haltForm() : `<div class="acts" style="margin-bottom:10px">${fahrt ? '<button class="pri" data-halt="neu">Ladestopp erfassen</button>' : ''}<button class="${fahrt ? '' : 'pri'}" data-fahrt="1">${fahrt ? (fahrt.ende ? 'Wirklich beenden?' : 'Fahrt beenden') : 'Route starten'}</button></div>`}
+  <div class="note">${abOf(r) ? 'Restliche Fahrzeit' : 'Fahrzeit'} ${fmtMin(r.rest)}${r.akku ? '' : ' ohne Laden'}${r.stops.length ? ' + ' + Math.round(r.stops.reduce((s, x) => s + x.dk, 0)) + ' km Umwege (' + fmtMin(r.stops.reduce((s, x) => s + x.dm, 0)) + ')' : ''} · ${new Set(inCorr(r).map(x => x.id)).size} Supercharger im Korridor${r.meas === 'läuft' ? ' · Umwege werden gemessen …' : r.meas === 'fehlt' ? ' · Umwege teils nur geschätzt' : ''}</div>
   ${r.kost.mit < r.kost.n ? `<div class="note">Preis bekannt für ${r.kost.mit} von ${r.kost.n} Ladestopps. Fehlende kannst du eintragen, wenn du den Stopp antippst.</div>` : ''}
   ${r.pflicht ? (r.ohne.length ? `<div class="warn">${ohneText(r)}</div>` : `<div class="gut">${r.stops.length ? 'Jeder Stopp erfüllt alle deine Präferenzen.' : 'Kein Stopp nötig.'}</div>`) + `<div class="note">Strecke wie Route ${RN[platz(r.wie)]}. Passende Charger zählen hier bis 15 km neben der Route.</div>` : ''}
   ${r.hint ? `<div class="note">${r.hint}</div>` : ''}
   ${r.warn.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
-  ${i === active ? r.stops.map((s, j) => stopRow(r, i, s, j)).join('') : ''}
-  ${i === active ? '' : `<div class="acts"><button class="sm" data-act="${i}">Route anzeigen</button></div>`}
- </div>`).join('') + (filterAn() ? '' : '<div class="note">Sobald du unter „Präferenzen“ etwas auswählst, kommt hier „Nur Präferenzen“ als Route A dazu.</div>');
+  ${i === active ? logVon(r).map((l, j) => logRow(l, j, r)).join('') : ''}${i === active ? [...r.stops.map((s, j) => [s.km, stopRow(r, i, s, j)]), ...zieleOffen(r).map(z => [z.km, zielRow(r, z)])].sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') : ''}
+ </div>`).join('') + (routes.some(weg) ? '<div class="note">Die anderen Routen sind ausgeblendet, weil du auf dieser Strecke Ladestopps erfasst hast.</div>' : '') + (filterAn() ? '' : '<div class="note">Sobald du unter „Präferenzen“ etwas auswählst, kommt hier „Nur Präferenzen“ als Route A dazu.</div>');
  fahrtZeigen();
 }
+const zieleOffen = r => (r.ziele || []).filter(z => z.km > (abOf(r)?.km ?? -1)); // Zwischenziele, die noch vor dir liegen
+const zielRow = (r, z) => {const an = eta(r, z); return `<div class="stop"><div class="num zw">◆</div><div><div class="t" style="cursor:default;text-decoration:none">${esc(z.q)}</div><div class="mut">Zwischenziel${r.ziele.length > 1 ? ' ' + z.nr : ''} · km ${Math.round(z.km)} · an ${fmtT(an)}${an >= 1440 ? ' (+1 Tag)' : ''}</div></div></div>`};
 function ohneText(r) { // selbst gewählte Stopps nicht mit fehlenden Chargern begründen
  const satz = (l, grund) => l.length ? `${l.length === 1 ? 'Stopp ' + l[0] + ' erfüllt' : 'Die Stopps ' + l.join(', ') + ' erfüllen'} nicht alles: ${grund}` : '', selbst = j => r.stops[j - 1].pinned;
- return [satz(r.ohne.filter(j => !selbst(j)), 'In deiner Kilometerspanne gibt es dort keinen passenden Charger.'), satz(r.ohne.filter(selbst), 'von dir selbst gewählt.')].filter(Boolean).join(' ');
+ const nr = l => l.map(j => j + logVon(r).length);
+ return [satz(nr(r.ohne.filter(j => !selbst(j))), 'In deiner Kilometerspanne gibt es dort keinen passenden Charger.'), satz(nr(r.ohne.filter(selbst)), 'von dir selbst gewählt.')].filter(Boolean).join(' ');
 }
 const isPause = s => s.min != null && s.min < 1; // Stopp nur wegen des Höchstabstands, Akku reicht
 function timeline(r, i) {
  let h = '', pos = 0;
  const seg = km => r.dur * km / r.dist;
+ for (const l of logVon(r)) {h += `<i style="flex:${seg(Math.max(0, l.km - pos))};background:color-mix(in srgb,${RC[i]} 45%,var(--panel))"></i><i class="chg pau" title="Erfasst: ${esc(haltOrt(l))}">✓</i>`; pos = l.km}
  for (const s of r.stops) {const f = fehlt(byId.get(s.id)); h += `<i style="flex:${seg(s.km - pos)};background:${RC[i]}"></i><i class="chg${isPause(s) ? ' pau' : ''}${f ? ' gelb' : ''}" style="flex-grow:${s.min || 0}" title="${isPause(s) ? 'Pause' : s.min == null ? 'Ladestopp' : 'Laden ' + fmtMin(s.min)}${f ? ' · fehlt: ' + esc(f) : ''}">${ic(isPause(s) ? 'coffee' : 'bolt')}</i>`; pos = s.km}
  return h + `<i style="flex:${seg(r.dist - pos)};background:${RC[i]}"></i>`;
 }
 function stopRow(r, i, s, j) {
  const c = byId.get(s.id);
  const f = fehlt(c);
- return `<div class="stop"><div class="num" style="background:${RC[i]}">${j + 1}</div>
+ return `<div class="stop"><div class="num" style="background:${RC[i]}">${j + 1 + logVon(r).length}</div>
   <div><div class="t" data-open="${c.id}">${esc(c.n)}${s.pinned ? ' <span class="mut">(fixiert)</span>' : ''}</div>${r.pflicht && f ? `<div class="mut">Fehlt: ${esc(f)}</div>` : ''}
   <div class="mut">km ${Math.round(s.km)} · ${umweg({...s, dk: s.mess ? s.dk : null})} · ${c.l} · ${stallT(c)}</div>
   <div class="lad${isPause(s) ? ' pau' : ''}">${isPause(s) ? `${ic('coffee')}Pause · ${Math.round(s.arr)} % reichen, Laden nicht nötig` : s.min == null ? `${ic('bolt')}Laden nach ${Math.round(s.km - s.von)} km` : `${ic('bolt')}${Math.round(s.arr)} % → ${Math.round(s.to)} % · ca. ${fmtMin(s.min)} laden`}</div>
@@ -1096,36 +1138,41 @@ const gruen = (t, ja) => ja ? `<span class="ja">${t}</span>` : t;
 const stallT = c => gruen(c.st + ' Stalls', S.minst > 0 && c.st >= S.minst) + (c.v4 ? ' · ' + gruen('V4', S.fst.includes('v4')) : '');
 function altListe(r, i, s, j) {
  const next = r.stops[j + 1]?.km ?? r.dist, bis = r.akku ? s.reach : Math.max(s.reach, s.km);
- const l = inCorr(r).filter(x => x.id !== s.id && !excl.has(x.id) && !wrongSide(x) && x.km > s.von + 15 && x.km < next - 15 && x.km + (r.akku ? dkm(x) / 2 : 0) <= bis)
+ const l = inCorr(r).filter(x => x.k !== s.k && !excl.has(x.id) && !wrongSide(x) && x.km > s.von + 15 && x.km < next - 15 && x.km + (r.akku ? dkm(x) / 2 : 0) <= bis)
   .map(x => [x, stoppWert(x, s.von, r.dist, 1.5)]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]); // die 8 besten; angezeigt nach Route-km
  const auto = s.pinned ? `<button class="sm" data-auto="${i}:${j}">Wieder automatisch wählen</button>` : '';
  if (!l.length) return `<div class="alts"><div class="mut">Keine Alternative in Reichweite.</div>${auto}</div>`;
  const k = i + ':' + j, auf = altAuf.has(k);
  return `<div class="alts"><div class="mut">Alternativen (antippen zum Tauschen)</div>${[...(auf ? l : l.slice(0, 3)), s].sort((a, b) => a.km - b.km).map(x => {
-  if (x === s) return `<div class="alt sel"><b style="background:${RC[i]}">${j + 1}</b><span class="an1">${esc(byId.get(s.id).n)}</span><span class="km">km ${Math.round(s.km)} · gewählt</span></div>`; // nur zur Einordnung, Details stehen darüber
+  if (x === s) return `<div class="alt sel"><b style="background:${RC[i]}">${j + 1 + logVon(r).length}</b><span class="an1">${esc(byId.get(s.id).n)}</span><span class="km">km ${Math.round(s.km)} · gewählt</span></div>`; // nur zur Einordnung, Details stehen darüber
   const c = byId.get(x.id), p = priceAt(c, eta(r, x)), nah = Object.keys(c.a).filter(k => AMK[k] && c.a[k] <= S.rad).sort((a, b) => c.a[a] - c.a[b]), nm = k => esc(AMK[k][1].replace(/ \(.*/, ''));
   const ja = nah.filter(k => S.fam.includes(k)), rest = nah.filter(k => !S.fam.includes(k) && FOOD.includes(k) && !isCat(k)), frei = Math.max(0, 2 - ja.length);
   const z3 = [...ja.map(k => gruen(nm(k), true)), ...rest.slice(0, frei).map(nm)].join(', ') + (rest.length > frei ? ' +' + (rest.length - frei) : '');
-  return `<button type="button" class="alt" data-alt="${k}:${c.id}"><span class="an1">${esc(c.n)}</span><span class="an2">${p == null ? '' : fmtE(p)}</span><span class="an3">km ${Math.round(x.km)} · ${dkm(x) < .6 ? 'am Weg' : '+' + dkm(x).toFixed(1).replace('.', ',') + ' km'} · ${stallT(c)}${z3 ? '<br>' + z3 : ''}</span></button>`}).join('')}
+  return `<button type="button" class="alt" data-alt="${k}:${x.k}"><span class="an1">${esc(c.n)}</span><span class="an2">${p == null ? '' : fmtE(p)}</span><span class="an3">km ${Math.round(x.km)} · ${dkm(x) < .6 ? 'am Weg' : '+' + dkm(x).toFixed(1).replace('.', ',') + ' km'} · ${stallT(c)}${z3 ? '<br>' + z3 : ''}</span></button>`}).join('')}
   <div class="row">${l.length > 3 ? `<button class="sm" data-mehr="${k}">${auf ? 'Weniger zeigen' : `${l.length - 3} weitere`}</button>` : ''}${auto}</div></div>`;
 }
 function stoppTausch(i, j, neu) { // neu = Charger-Id oder null für automatisch
- const r = routes[i], alt = r.stops[j].id, l = (pins[pk(i)] || []).filter(x => x !== alt);
- halt[pk(i)] = r.stops.slice(0, j).map(s => s.id); pins[pk(i)] = neu ? [...l, neu] : l;
+ const r = routes[i], alt = r.stops[j].k, l = (pins[pk(i)] || []).filter(x => x !== alt);
+ halt[pk(i)] = r.stops.slice(0, j).map(s => s.k); pins[pk(i)] = neu ? [...l, neu] : l;
  save(); replan();
 }
+function routeWahl(i) {if (i !== active) {active = i; renderAll()} $('#rt' + i)?.focus({preventScroll: true})}
 $('#routes').onclick = e => {
  const t = e.target;
  if (t.dataset.open) return openCharger(+t.dataset.open);
- if (t.dataset.fahrt) return fahrt ? fahrtEnde() : fahrtStart();
- if (t.dataset.act) {active = +t.dataset.act; renderAll(); return}
+ if (t.dataset.fahrt) {
+  if (fahrt?.log.length && !fahrt.ende) {fahrt.ende = true; renderRoutes(); toast('Noch einmal tippen: Die erfassten Ladestopps gehen dann verloren.'); setTimeout(() => {if (fahrt?.ende) {fahrt.ende = false; renderRoutes()}}, 5000); return}
+  return fahrt ? fahrtEnde() : fahrtStart();
+ }
+ if (t.dataset.halt) return haltKnopf(t.dataset.halt);
+ if (t.dataset.h) {const e = $('#h' + t.dataset.h), v = parseFloat(e.value); e.value = Math.min(100, Math.max(0, (Number.isFinite(v) ? v : t.dataset.h === 'x' ? 20 : S.socmax) + +t.dataset.d)); fahrt.halt[t.dataset.h] = e.value; return}
+ const ra = t.closest('[data-act]'); if (ra) {routeWahl(+ra.dataset.act); return}
  if (t.dataset.mehr) {altAuf.has(t.dataset.mehr) ? altAuf.delete(t.dataset.mehr) : altAuf.add(t.dataset.mehr); renderRoutes(); return}
  if (t.dataset.auto) {const [i, j] = t.dataset.auto.split(':').map(Number); return stoppTausch(i, j, null)}
- const al = t.closest('[data-alt]'); if (al) {const [i, j, id] = al.dataset.alt.split(':').map(Number); stoppTausch(i, j, id); return openCharger(id)}
- const rc = t.closest('.rc'); if (rc && !t.closest('button') && +rc.dataset.r !== active) {active = +rc.dataset.r; renderAll()}
+ const al = t.closest('[data-alt]'); if (al) {const [i, j, k] = al.dataset.alt.split(':'); stoppTausch(+i, +j, k.includes('#') ? k : +k); return openCharger(idVon(k))}
 };
 
-function routePos(id) {return routes.map((r, i) => {const x = corrOf(r, id); return x ? [i, x] : null}).filter(Boolean)}
+function routePos(id) {return routes.map((r, i) => {const x = !weg(r) && corrOf(r, id); return x ? [i, x] : null}).filter(Boolean)}
 /* ---------- Ausgewählter Charger: Leiste unter der Karte ---------- */
 let curDetail = null;
 const ringLayer = L.layerGroup().addTo(map);
@@ -1214,7 +1261,7 @@ function showDetail(id) {
  <div><h3>Preis pro kWh</h3>${preisBlock(c)}</div></div>
  <div class="spalten"><div>
  ${rp.length ? `<div class="note">${[...rp.reduce((m, [i, x]) => {const t = `km ${Math.round(x.km)}, ${umweg(x)}`; return m.set(t, [...(m.get(t) || []), RN[i]])}, new Map())].map(([t, l]) => `Route ${l.join(' + ')}: ${t}`).join('<br>')}</div>` : ''}
- ${routes.length ? `<div class="row fest"><span>Als Stopp</span>${routes.map((r, i) => {const an = (pins[pk(i)] || []).includes(id); return `<button class="sm" data-p="pin" data-r="${i}" aria-pressed="${an}" aria-label="${an ? 'Als fester Stopp in Route ' + RN[i] + ' lösen' : 'Als Stopp in Route ' + RN[i] + ' festlegen'}">${RN[i]}</button>`}).join('')}<button class="sm" data-p="ex" aria-pressed="${excl.has(id)}">${excl.has(id) ? 'Wieder zulassen' : 'Ausschließen'}</button></div>` : ''}
+ ${routes.length ? `<div class="row fest"><span>Als Stopp</span>${routes.map((r, i) => {if (weg(r)) return ''; const an = (pins[pk(i)] || []).some(k => idVon(k) === id); return `<button class="sm" data-p="pin" data-r="${i}" aria-pressed="${an}" aria-label="${an ? 'Als fester Stopp in Route ' + RN[i] + ' lösen' : 'Als Stopp in Route ' + RN[i] + ' festlegen'}">${RN[i]}</button>`}).join('')}<button class="sm" data-p="ex" aria-pressed="${excl.has(id)}">${excl.has(id) ? 'Wieder zulassen' : 'Ausschließen'}</button></div>` : ''}
  <div class="note">${[c.f && 'Standort: ' + esc(c.f), c.o && 'eröffnet ' + esc(c.o.split('-').reverse().join('.')), c.oth ? 'auch für andere E-Autos' : 'nur Tesla', c.sol && 'Solardach', c.trl && c.trl + ' Anhänger-Stalls', c.acc && 'barrierefreier Stall', c.h && 'Öffnungszeiten: ' + esc(c.h), c.exp && 'wird erweitert'].filter(Boolean).join(' · ')}</div></div>
  <div>${preisUnten(c)}</div></div>
  <div class="row" style="margin-top:10px"><a class="sm" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google Maps</a>
@@ -1230,8 +1277,8 @@ $('#info').onclick = e => {
  const b = e.target.closest('[data-p]'), id = curDetail; if (!b || !id) return;
  const a = b.dataset.p;
  if (a === 'zu') return abwaehlen();
- if (a === 'pin') {const i = +b.dataset.r, l = pins[pk(i)] ||= []; pins[pk(i)] = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; excl.delete(id); if (!inCorr(routes[i]).some(x => x.id === id)) toast('Liegt außerhalb des Korridors – Korridor vergrößern.')}
- if (a === 'ex') {excl.has(id) ? excl.delete(id) : excl.add(id); for (const k in pins) pins[k] = pins[k].filter(x => x !== id)}
+ if (a === 'pin') {const i = +b.dataset.r, l = pins[pk(i)] ||= []; pins[pk(i)] = l.some(k => idVon(k) === id) ? l.filter(k => idVon(k) !== id) : [...l, corrOf(routes[i], id)?.k ?? id]; excl.delete(id); if (!inCorr(routes[i]).some(x => x.id === id)) toast('Liegt außerhalb des Korridors – Korridor vergrößern.')}
+ if (a === 'ex') {excl.has(id) ? excl.delete(id) : excl.add(id); for (const k in pins) pins[k] = pins[k].filter(x => idVon(x) !== id)}
  halt = {}; save(); replan();
 };
 
@@ -1267,7 +1314,7 @@ function ortAus() {
  if (ort.id != null) navigator.geolocation.clearWatch(ort.id);
  ort.punkt?.remove(); ort.kreis?.remove(); Object.assign(ort, {id: null, pos: null, punkt: null, kreis: null, zeig: null});
  $('#ort').setAttribute('aria-pressed', 'false'); $('#ort').classList.remove('sucht'); ortFolgen(false);
- if (fahrt) {fahrt = null; renderRoutes()} // ohne Standort kein Fahrzeug
+ if (fahrt) {const n = fahrt.log.length; fahrt = null; n ? replan() : renderRoutes()} // ohne Standort kein Fahrzeug
 }
 const ortZeigen = () => map.setView(ort.zeig, Math.max(map.getZoom(), 11), {animate: false});
 function ortNeu(p) {
@@ -1301,6 +1348,69 @@ function ortAn() {
  ort.id = navigator.geolocation.watchPosition(ortNeu, ortFehler, {enableHighAccuracy: true, maximumAge: 1000, timeout: 20000});
  ortFolgen(true); return true;
 }
+$('#routes').oninput = e => {if (fahrt?.halt && /^h[xy]$/.test(e.target.id)) fahrt.halt[e.target.id[1]] = e.target.value}; // übersteht ein Neuzeichnen
+$('#routes').onkeydown = e => {
+ const ra = e.target.closest('[role=tab]'), d = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+ if (ra && d) {const l = $$('#routes [role=tab]'); e.preventDefault(); routeWahl(+l[(l.indexOf(ra) + d + l.length) % l.length].dataset.act)}
+ if (e.key === 'Enter' && /^h[xy]$/.test(e.target.id)) haltKnopf('ok');
+};
+/* ---------- Unterwegs: Ladestopps erfassen und ab dort neu planen ---------- */
+const haltOrt = l => l.id ? byId.get(l.id).n : `Ladestopp bei km ${Math.round(l.km)}`;
+function akkuEtwa(r, km) { // erwarteter Akkustand bei Routen-km, sonst null
+ if (!akkuAn()) return null; const ab = abOf(r);
+ return Math.min(100, (ab ? ab.y : S.soc0) - (km - (ab?.km || 0) + (ab?.back || 0)) / kmPerPct());
+}
+function haltNeu() { // Position beim Antippen festhalten, die Prozentwerte dürfen später kommen
+ const r = routes[active]; if (!ort.pos) return toast('Der Standort ist noch nicht bekannt.');
+ const [la, lo] = ort.pos, p = aufRoute(r, ort.pos, fahrt.km);
+ if (p.off > 15) return toast(`Du bist ${Math.round(p.off)} km neben der Route. Bitte mit „Routen berechnen“ ab hier neu planen.`, 6000);
+ const [d, c] = SC.reduce((b, c) => {const d = hav(la, lo, c.la, c.lo); return d < b[0] ? [d, c] : b}, [1, null]); // Supercharger bis 1 km entfernt
+ const k = c && inCorr(r).filter(x => x.id === c.id).sort((a, b) => Math.abs(a.km - p.km) - Math.abs(b.km - p.km))[0], x = k && !wrongSide(k) ? k : null, um = p.off < .25 ? 0 : p.off * 1.3;
+ const l = {la, lo, id: c?.id || null, km: x ? x.km : p.km, back: x ? dkm(x) / 2 : um, dm: x ? dmin(x) / 2 : um * 1.2};
+ const e = akkuEtwa(r, l.km), s = r.stops.find(s => s.id === l.id && Math.abs(s.km - l.km) < 15);
+ fahrt.halt = {...l, uhr: uhrJetzt(), x: e == null ? '' : Math.max(0, Math.round(e - l.back / kmPerPct())), y: Math.round(s?.to || S.socmax)};
+ haltAuf();
+}
+const haltAuf = () => {renderRoutes(); panel.auf('voll'); $('.halt').scrollIntoView({block: 'nearest'})};
+function haltForm() {
+ const h = fahrt.halt, feld = (k, t) => `<div class="num-f"><label for="h${k}">${t}</label><div class="stp"><button type="button" data-h="${k}" data-d="-1" aria-label="${t} verringern">−</button><input type="number" inputmode="numeric" id="h${k}" min="0" max="100" step="1" placeholder="?" value="${esc(h[k])}"><button type="button" data-h="${k}" data-d="1" aria-label="${t} erhöhen">+</button></div></div>`;
+ return `<div class="halt"><b>${esc(haltOrt(h))}</b><div class="mut">km ${Math.round(h.km)} · Position von ${fmtT(h.uhr)}${h.alt ? '' : ' festgehalten'}</div>
+  ${feld('x', 'Ankunft (%)')}${feld('y', 'Weiterfahrt (%)')}
+  ${akkuAn() ? '' : '<div class="note">Ohne Verbrauch zählt für die nächsten Stopps nur der Abstand in km. Ab dem zweiten erfassten Stopp kann der Planer deinen Verbrauch ausrechnen.</div>'}
+  <div class="acts"><button class="pri" data-halt="ok">${h.alt ? 'Ändern und neu planen' : 'Weiterfahren und neu planen'}</button>${h.alt ? '<button data-halt="weg">Löschen</button>' : ''}<button data-halt="zu">Abbrechen</button></div></div>`;
+}
+function haltKnopf(a) {
+ if (!fahrt) return; const h = fahrt.halt, r = routes[active];
+ if (a === 'neu') return haltNeu();
+ if (a === 'zu') {fahrt.halt = null; renderRoutes(); if (panel.stufe === 'voll') panel.auf('mitte', true); return}
+ if (a === 'alt') {const l = fahrt.log.at(-1); fahrt.halt = {...l, alt: true}; return haltAuf()}
+ if (a === 'cons') { // gemessenen Verbrauch übernehmen
+  S.cons = fahrt.log.at(-1).cons; S.akku = true; $('#cons').value = S.cons; $('#akku').checked = true; upd(); changed();
+  return toast(`Der Planer rechnet jetzt mit ${String(S.cons).replace('.', ',')} kWh/100 km.`);
+ }
+ if (a === 'weg') fahrt.log.pop();
+ if (a === 'ok') {
+  const z = v => {const n = parseFloat(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : null}, x = z(h.x), y = z(h.y);
+  if (x == null || y == null) return toast('Bitte beide Akkustände eintragen.');
+  if (y < x) return toast('Der Akku kann bei der Weiterfahrt nicht leerer sein als bei der Ankunft.');
+  if (h.alt) fahrt.log.pop();
+  const v = fahrt.log.at(-1), y0 = v ? v.y : akkuAn() ? S.soc0 : null, km = h.km - (v?.km || 0) + (v?.back || 0) + h.back; // Verbrauch seit dem letzten Stopp
+  const cons = y0 != null && y0 - x >= 5 && km >= 20 ? Math.round((y0 - x) * S.bat / km * 10) / 10 : null;
+  fahrt.log.push({la: h.la, lo: h.lo, id: h.id, km: h.km, back: h.back, dm: h.dm, uhr: h.uhr, x, y, t: h.alt ? h.t : uhrJetzt(), cons}); fahrt.pts = r.pts;
+ }
+ fahrt.halt = null; halt = {}; document.activeElement?.blur(); replan();
+ if (panel.stufe === 'voll') panel.auf('mitte', true);
+ const n = routes[active].stops[0], ab = abOf(routes[active]);
+ toast(routes[active].warn.length ? 'Neu geplant, aber der Akku reicht so nicht. Bitte den Hinweis bei der Route beachten.' : n ? `Neu geplant. Nächster Stopp: ${byId.get(n.id).n} in ${Math.round(n.km - (ab?.km || 0))} km.` : 'Neu geplant. Bis zum Ziel ist kein Stopp mehr nötig.', 5000);
+}
+function logRow(l, j, r) {
+ const letzter = j === fahrt.log.length - 1, passt = l.cons >= 10 && l.cons <= 35, k = v => String(v).replace('.', ',');
+ return `<div class="stop"><div class="num" style="background:var(--line);color:var(--ink)">✓</div>
+  <div><div class="t"${l.id ? ` data-open="${l.id}"` : ''}>${esc(haltOrt(l))}</div>
+  <div class="lad pau">${ic('bolt')}${Math.round(l.x)} % → ${Math.round(l.y)} % erfasst</div>
+  <div class="mut">km ${Math.round(l.km)} · Weiterfahrt ${fmtT(l.t)}${l.cons ? ` · zuletzt ≈ ${k(l.cons)} kWh/100 km` : ''}</div>
+  ${letzter && !fahrt.halt ? `<div class="acts"><button class="sm" data-halt="alt">Ändern</button>${passt && (!akkuAn() || Math.abs(l.cons - S.cons) >= .5) ? `<button class="sm" data-halt="cons">Mit ${k(l.cons)} kWh rechnen</button>` : ''}</div>` : ''}</div></div>`;
+}
 /* ---------- Unterwegs: Fahrzeug als Punkt auf der gewählten Route ---------- */
 function aufRoute(rt, [la, lo], nah) { // nächster Punkt der Strecke; nah = zuletzt erreichter km, damit doppelt befahrene Stücke nicht springen
  const pts = rt.pts, ky = 110.57, kx = 111.32 * Math.cos(la * Math.PI / 180); let best = null, wert = 1e9;
@@ -1315,11 +1425,11 @@ function aufRoute(rt, [la, lo], nah) { // nächster Punkt der Strecke; nah = zul
 }
 function fahrtStart() {
  const eigen = ort.id == null; if (eigen && !ortAn()) return;
- fahrt = {eigen, rt: null, km: null}; renderRoutes();
+ fahrt = {eigen, rt: null, km: null, log: [], pts: null, halt: null}; renderRoutes();
  ortFolgen(true); if (ort.pos) ortZeigen();
 }
 function fahrtEnde() {
- const {eigen} = fahrt; fahrt = null;
+ const {eigen, log} = fahrt; fahrt = null; if (log.length) replan(); // wieder die ganze Route und alle Alternativen
  if (eigen) ortAus(); else if (ort.pos) {ort.zeig = ort.pos; ort.punkt.getElement().firstChild.classList.remove('auto'); ortSetzen()}
  renderRoutes();
 }
@@ -1328,15 +1438,15 @@ function fahrtZeigen() { // Punkt auf Karte und Balken, dazu die Statuszeile; l�
  if (!fahrt || !r?.cum || !box) return;
  if (!ort.pos) {box.innerHTML = '<b>Standort wird gesucht …</b>'; return}
  if (fahrt.rt !== r.pts) {fahrt.rt = r.pts; fahrt.km = null}
- const x = aufRoute(r, ort.pos, fahrt.km), drauf = x.off <= Math.min(1, Math.max(.25, ort.genau / 1000)), punkt = ort.punkt.getElement().firstChild, alt = punkt.classList.contains('alt');
+ const x = aufRoute(r, ort.pos, fahrt.km ?? abOf(r)?.km ?? 0), drauf = x.off <= Math.min(1, Math.max(.25, ort.genau / 1000)), punkt = ort.punkt.getElement().firstChild, alt = punkt.classList.contains('alt');
  if (drauf) fahrt.km = x.km;
  ort.zeig = drauf ? x.p : ort.pos; punkt.classList.add('auto'); ortSetzen(); // neben der Route (z. B. am Charger): echte Position
- const z = v => v.toFixed(v < 10 ? 1 : 0).replace('.', ','), next = r.stops.find(s => s.km > x.km + .1), da = r.dist - x.km < .3 && x.off < 1;
+ const z = v => v.toFixed(v < 10 ? 1 : 0).replace('.', ','), next = r.stops.find(s => s.km > x.km + .1), zw = zieleOffen(r).find(s => s.km > x.km + .3), da = r.dist - x.km < .3 && x.off < 1;
  box.innerHTML = `<b>${da ? 'Am Ziel' : drauf ? `km ${Math.round(x.km)} von ${Math.round(r.dist)}` : `${z(x.off)} km neben Route ${RN[active]}`}</b>` +
-  (da || x.off > 15 ? '' : next ? `Nächster Stopp: ${esc(byId.get(next.id).n)} in ${z(next.km - x.km)}\u00a0km` : `Noch ${z(r.dist - x.km)} km bis zum Ziel`) + (alt ? '<div class="mut">Kein Signal, letzte bekannte Position</div>' : '');
+  (da || x.off > 15 ? '' : next ? `Nächster Stopp: ${esc(byId.get(next.id).n)} in ${z(next.km - x.km)}\u00a0km` : `Noch ${z(r.dist - x.km)} km bis zum Ziel`) + (zw && !da && x.off <= 15 ? `<div>Zwischenziel: ${esc(zw.q)} in ${z(zw.km - x.km)}\u00a0km</div>` : '') + (akkuAn() && !da && x.off <= 15 ? `<div class="mut">Akku rechnerisch etwa ${Math.max(0, Math.round(akkuEtwa(r, x.km)))} %</div>` : '') + (alt ? '<div class="mut">Kein Signal, letzte bekannte Position</div>' : '');
  if (x.off > 15) return; // weit weg von der Strecke: kein Punkt im Balken
- const k = r.stops.filter(s => s.km <= x.km).length, a = k ? r.stops[k - 1].km : 0, b = k < r.stops.length ? r.stops[k].km : r.dist;
- const seg = $$('.rc.act .tl > i:not(.chg)')[k]; if (seg) seg.innerHTML = `<b class="tl-p${alt ? ' alt' : ''}" style="left:clamp(9px,${(b > a ? (x.km - a) / (b - a) * 100 : 0).toFixed(1)}%,calc(100% - 9px))"></b>`;
+ const alle = [...logVon(r), ...r.stops], k = alle.filter(s => s.km <= x.km + .2).length, a = k ? alle[k - 1].km : 0, b = k < alle.length ? alle[k].km : r.dist;
+ const seg = $$('.rc.act .tl > i:not(.chg)')[k]; if (seg) seg.innerHTML = `<b class="tl-p${alt ? ' alt' : ''}" style="left:clamp(9px,${(b > a ? Math.max(0, x.km - a) / (b - a) * 100 : 0).toFixed(1)}%,calc(100% - 9px))"></b>`;
 }
 map.on('dragstart popupopen', () => ortFolgen(false)); // selbst verschoben oder Punkt gesetzt: Karte stehen lassen
 /* ---------- Handy: Planung als ziehbares Panel (klein, mitte, voll) ---------- */
