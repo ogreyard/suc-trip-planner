@@ -72,7 +72,7 @@ nav button.on{color:var(--ink);border-bottom-color:var(--accs)}
 #fuss{flex:none;border-top:1px solid var(--line);padding:0 8px}#fuss button{border:0;background:none;color:var(--mute);font-size:14px;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
 #imp{zoom:var(--z);width:min(680px,calc(92vw/var(--z)));max-height:calc(88vh/var(--z));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}#imp[open]{display:flex;flex-direction:column}#imp::backdrop{background:#0008}
 #imp .kopf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}#imp .kopf h2{margin:0;font-size:20px}#imp .kopf button{min-width:48px;padding:0}
-#imp .text{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px;line-height:1.5}#imp h3{margin:22px 0 6px;font-size:17px}#imp p,#imp ul{margin:6px 0}#imp ul{padding-left:20px}#imp li{margin:4px 0}#imp a{color:var(--acct)}
+#imp .text{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px;line-height:1.5}#imp h3{margin:22px 0 6px;font-size:17px}#imp p,#imp ul{margin:6px 0}#imp ul{padding-left:20px}#imp li{margin:4px 0}#imp a{color:var(--acct)}#impbild{display:block;max-width:100%;height:auto}[data-theme=dark] #impbild{filter:invert(1)}
 .tab::-webkit-scrollbar{width:10px;height:10px}
 .tab::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
 h2{font-size:18px;margin:26px 0 10px;font-weight:800}
@@ -288,10 +288,8 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
  <div class="kopf"><h2 id="impt">Impressum &amp; Datenschutz</h2><button type="button" id="impzu" aria-label="Schließen">✕</button></div>
  <div class="text" tabindex="0">
   <h3>Angaben gemäß § 5 DDG</h3>
-  <!-- Hier die eigenen Angaben eintragen, danach planer_bauen.py starten -->
-  <p>[Vorname Nachname]<br>[Straße Hausnummer]<br>[PLZ Ort]<br>Deutschland</p>
-  <h3>Kontakt</h3>
-  <p>E-Mail: [E-Mail-Adresse]</p>
+  <!-- Name, Anschrift und E-Mail stehen nur im Bild; bei Änderungen impressum.png ersetzen -->
+  <p><img src="impressum.png" id="impbild" width="359" height="96" alt="Name, Anschrift und E-Mail-Adresse des Anbieters"></p>
   <h3>Über dieses Angebot</h3>
   <p>Die Nutzung ist derzeit kostenlos und werbefrei, Einnahmen werden damit nicht erzielt. Eine spätere gewerbliche Nutzung ist möglich. Es besteht keine Verbindung zu Tesla, Inc. „Tesla“ und „Supercharger“ sowie die Namen der Restaurants und Geschäfte sind Marken ihrer Inhaber und dienen nur der Beschreibung.</p>
   <h3>Haftung für Inhalte</h3>
