@@ -798,10 +798,10 @@ let measT; const measureSoon = () => {clearTimeout(measT); measT = setTimeout(me
 
 /* ---------- Ladekurve & Planung ---------- */
 function curve(soc) {return soc < 20 ? 1 : soc < 50 ? 1 - (soc - 20) / 30 * 0.38 : soc < 80 ? 0.62 - (soc - 50) / 30 * 0.32 : 0.3 - (soc - 80) / 20 * 0.18}
-function chargeMin(a, b, c) {
+function chargeMin(a, b, c) { // Ladekurve des Autos, oben begrenzt durch die Säule (V2 höchstens 120 kW)
  if (b <= a) return 0;
- const cap = Math.min(S.pmax, c.v2 && !c.v3 && !c.v4 ? 120 : c.kw || 250);
- let h = 0; for (let s = Math.floor(a); s < b; s++) h += S.bat * 0.01 / Math.max(8, cap * curve(s));
+ const kw = c.v2 && !c.v3 && !c.v4 ? Math.min(120, c.kw || 120) : c.kw || 250;
+ let h = 0; for (let s = Math.floor(a); s < b; s++) h += S.bat * 0.01 / Math.max(8, Math.min(kw, S.pmax * curve(s)));
  return h * 60 + 2;
 }
 const akkuAn = () => S.akku && S.cons > 0; // sonst wird nur nach Kilometern geplant
