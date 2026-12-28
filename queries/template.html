@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supercharger-Routenplaner</title>
+<title>Stromstop-Planer</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Supercharger">
+<meta name="apple-mobile-web-app-title" content="Stromstop">
 <meta name="theme-color" content="#171a20">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
+/* Schrift Archivo (Lizenz: fonts/OFL.txt), selbst ausgeliefert, damit nichts bei Google geladen wird */
+@font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;--bg:#fbfcfd;--panel:#eef1f5;--line:#d5dbe3;--ink:#2d3642;--mute:#5d6876;--acc:#c5d5e8;--acc2:#e6edf5;--accs:#6b8bb0;--acct:#44638a;--on:#223044;--warn:#96484d;--ico:#5b7089;--A:#7f9fcb;--B:#b59ac8;--C:#dea983;--chg:#97c9a3;--chgi:#1f5535;--sc:#d78f95;--off:#c2c8d0;--mk:#fff;--end:#4b5768;--z:1}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1b1f25;--panel:#272d35;--line:#3c444f;--ink:#e4e8ed;--mute:#a7b0bb;--acc:#a8c0dc;--acc2:#2b3643;--accs:#8fadd0;--acct:#a8c0dc;--warn:#e6a9ac;--ico:#a9bace;--A:#93b2dc;--B:#c5aed6;--C:#e6b793;--chg:#8fc49d;--chgi:#17402a;--sc:#dd9ea3;--off:#5d6671;--mk:#2a3038;--end:#d5dbe3;}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -49,7 +51,7 @@ label,.lbl{font-size:15px;color:var(--mute)}label b,.lbl b{color:var(--ink)}
 #mapwrap{position:relative;overflow:hidden}
 #info{grid-column:2;zoom:var(--z);height:calc(clamp(200px,40vh,360px)/var(--z));min-width:0;display:flex;background:var(--bg);border-top:1px solid var(--line);container-type:inline-size}#info[hidden]{display:none}
 #infot{flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-#gmap{flex:0 0 46%;max-width:480px;position:relative;overflow:hidden;background:var(--panel);display:grid;place-items:center;color:var(--mute)}#gmap iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+#gmap{flex:0 0 46%;max-width:480px;position:relative;overflow:hidden;background:var(--panel);display:grid;place-items:center;color:var(--mute)}.gfrage{box-sizing:border-box;max-height:100%;overflow-y:auto;padding:12px 16px;color:var(--ink);font-size:14px;line-height:1.35}.gfrage b{display:block;font-size:16px;margin-bottom:4px}.gfrage .row{margin-top:10px}#gmap iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
 @container (max-width:640px){#infoi{flex-direction:column;overflow-y:auto;overscroll-behavior:contain}#infoi #infot{flex:none;overflow:visible}#infoi #gmap{flex:none;order:1;max-width:none;height:300px}}
 #infoi{display:flex;flex:1;min-width:0}
 #info .kopf{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:12px;padding:8px 0}#info .kopf>div{flex:1;min-width:0}#info .kopf h2{margin:0;font-size:19px;line-height:1.2}#info .kopf .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#info .kopf button{flex:none;width:48px;height:48px;padding:0;font-size:24px;line-height:1}
@@ -67,6 +69,10 @@ nav button{flex:1 1 auto;border:0;border-radius:0;background:none;font-weight:60
 nav button.on{color:var(--ink);border-bottom-color:var(--accs)}
 .tab{display:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 56px}
 .tab.on{display:block}
+#fuss{flex:none;border-top:1px solid var(--line);padding:0 8px}#fuss button{border:0;background:none;color:var(--mute);font-size:14px;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+#imp{zoom:var(--z);width:min(680px,calc(92vw/var(--z)));max-height:calc(88vh/var(--z));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}#imp[open]{display:flex;flex-direction:column}#imp::backdrop{background:#0008}
+#imp .kopf{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}#imp .kopf h2{margin:0;font-size:20px}#imp .kopf button{min-width:48px;padding:0}
+#imp .text{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px;line-height:1.5}#imp h3{margin:22px 0 6px;font-size:17px}#imp p,#imp ul{margin:6px 0}#imp ul{padding-left:20px}#imp li{margin:4px 0}#imp a{color:var(--acct)}
 .tab::-webkit-scrollbar{width:10px;height:10px}
 .tab::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
 h2{font-size:18px;margin:26px 0 10px;font-weight:800}
@@ -141,8 +147,13 @@ details.set>summary b{display:block;font-size:17px}
 .bar{height:10px;background:var(--panel);border-radius:5px;margin-top:5px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accs);border-radius:5px}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-control-layers,.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important}
-/* Kacheln 1 px überlappen lassen, sonst scheint bei skalierter Anzeige der Hintergrund als Gitter durch */
-.leaflet-container .leaflet-tile-pane img.leaflet-tile{width:257px!important;height:257px!important;mix-blend-mode:normal}
+/* Straßenkarte grau und halb durchsichtig, damit Route und Charger hervortreten */
+.leaflet-gl-layer canvas.strasse{filter:grayscale(var(--kmono,1));opacity:calc(1 - var(--ktrans,.5))}
+/* Dunkle Variante: umgekehrte Graustufen, Farbtöne bleiben. Der Grund scheint je nach Transparenz durch */
+.leaflet-gl-layer canvas.strasse.nacht{filter:grayscale(var(--kmono,1)) invert(.88) hue-rotate(180deg);opacity:calc(1 - .8*var(--ktrans,.5))}
+#map.k-hell{background:#fff}
+[data-theme=dark] #map.k-hell{background:#d3d8df}
+#map.k-dunkel{background:#3a434e}
 .leaflet-container .leaflet-control-attribution{background:var(--bg);color:var(--mute);font-size:11px}
 .leaflet-container .leaflet-bar a{width:48px;height:48px;line-height:46px;font-size:26px;border-color:var(--line)}
 .leaflet-container .leaflet-control-layers-toggle{width:48px;height:48px}
@@ -206,10 +217,11 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
 </script>
 <div id="app">
 <aside id="side">
- <header><h1>Supercharger-Planer</h1><button id="zm" aria-label="Schrift kleiner">A−</button><button id="zp" aria-label="Schrift größer">A+</button><button id="thm" aria-label="Hell oder dunkel">Nacht</button></header>
+ <header><h1>Stromstop-Planer</h1><button id="zm" aria-label="Schrift kleiner">A−</button><button id="zp" aria-label="Schrift größer">A+</button><button id="thm" aria-label="Hell oder dunkel">Nacht</button></header>
  <nav>
   <button data-t="route" class="on">Route</button>
   <button data-t="filter">Präferenzen</button>
+  <button data-t="opt">Einstellungen</button>
  </nav>
 
  <section class="tab on" id="t-route">
@@ -254,7 +266,75 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <div class="chips" id="fst"></div>
   <div class="row" style="margin-top:14px"><button id="freset">Präferenzen zurücksetzen</button><span class="mut" id="fcount"></span></div>
  </section>
+
+ <section class="tab" id="t-opt">
+  <h2 id="netzt">Ladenetz</h2>
+  <div class="note" style="margin-top:0">Von diesen Netzen zeigt die Karte Ladestationen und plant der Planer Stopps. Mindestens eines bleibt eingeschaltet.</div>
+  <div class="chips" id="netz" style="margin-top:12px" role="group" aria-labelledby="netzt"></div>
+  <div data-dienst="tomtom" hidden>
+   <h2 style="margin-top:28px">Fahrweise</h2>
+   <div style="margin-top:12px"><label for="vmax">Höchstgeschwindigkeit: <b id="vmaxv"></b></label><input type="range" id="vmax" min="90" max="140" step="10"></div>
+   <div class="note" style="margin-top:0">Schneller rechnet der Planer nicht, auch wo mehr erlaubt ist. Beim Ändern werden die Routen neu berechnet.</div>
+  </div>
+  <h2 style="margin-top:28px">Karte</h2>
+  <div class="note" style="margin-top:0">Gilt für die helle und die dunkle Straßenkarte. Welche zu sehen ist, richtet sich nach Tag und Nacht; auf der Karte kannst du oben rechts wechseln.</div>
+  <div style="margin-top:12px"><label for="ktrans">Transparenz: <b id="ktransv"></b> %</label><input type="range" id="ktrans" min="0" max="90" step="5"></div>
+  <div><label for="kmono">Monochrom: <b id="kmonov"></b> %</label><input type="range" id="kmono" min="0" max="100" step="5"></div>
+  <div class="note" style="margin-top:0">0 % zeigt die Karte in voller Farbe, 100 % nur in Grautönen.</div>
+ </section>
+ <footer id="fuss"><button type="button" id="impbtn">Impressum &amp; Datenschutz</button></footer>
 </aside>
+<dialog id="imp" aria-labelledby="impt">
+ <div class="kopf"><h2 id="impt">Impressum &amp; Datenschutz</h2><button type="button" id="impzu" aria-label="Schließen">✕</button></div>
+ <div class="text" tabindex="0">
+  <h3>Angaben gemäß § 5 DDG</h3>
+  <!-- Hier die eigenen Angaben eintragen, danach planer_bauen.py starten -->
+  <p>[Vorname Nachname]<br>[Straße Hausnummer]<br>[PLZ Ort]<br>Deutschland</p>
+  <h3>Kontakt</h3>
+  <p>E-Mail: [E-Mail-Adresse]</p>
+  <h3>Über dieses Angebot</h3>
+  <p>Die Nutzung ist derzeit kostenlos und werbefrei, Einnahmen werden damit nicht erzielt. Eine spätere gewerbliche Nutzung ist möglich. Es besteht keine Verbindung zu Tesla, Inc. „Tesla“ und „Supercharger“ sowie die Namen der Restaurants und Geschäfte sind Marken ihrer Inhaber und dienen nur der Beschreibung.</p>
+  <h3>Haftung für Inhalte</h3>
+  <p>Die Angaben zu Ladestationen, Preisen, Öffnungszeiten, Orten in der Nähe, Routen und Reichweiten stammen aus öffentlichen Quellen und eigenen Berechnungen. Sie können falsch, unvollständig oder veraltet sein. Bitte prüfe wichtige Angaben vor der Fahrt im Fahrzeug oder beim Anbieter. Bediene die Seite nicht während der Fahrt.</p>
+  <h3>Haftung für Links</h3>
+  <p>Diese Seite verlinkt auf Angebote anderer. Für deren Inhalte sind allein die jeweiligen Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden solche Links umgehend entfernt.</p>
+  <h3>Quellen und Urheberrecht</h3>
+  <ul>
+   <li>Ladestationen: <a href="https://supercharge.info" target="_blank" rel="noopener">supercharge.info</a></li>
+   <li>Orte in der Nähe und Straßendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, Lizenz ODbL</li>
+   <li>Preise: Mobilithek (Deutschland), NDW (Niederlande)</li>
+   <li>Karte: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, Daten von OpenStreetMap</li>
+   <li data-dienst="osrm">Routen: OSRM, Daten von OpenStreetMap</li>
+   <li data-dienst="tomtom" hidden>Routen: © TomTom</li>
+  </ul>
+  <h2 id="dst" style="margin:30px 0 0">Datenschutz</h2>
+  <h3>Kurz gesagt</h3>
+  <p>Keine Werbung, keine Analyse, kein Nutzerkonto und keine Cookies von dieser Seite. Der Betreiber erhält und speichert deine Eingaben, Routen und Standorte nicht. Karte, Ortssuche und Routen kommen aber von externen Diensten. Dein Browser ruft sie direkt auf und überträgt dabei technisch bedingt deine IP-Adresse.</p>
+  <h3>Verantwortlich</h3>
+  <p>Verantwortlich ist die oben im Impressum genannte Person.</p>
+  <h3>Was auf deinem Gerät bleibt</h3>
+  <p>Start, Ziel, Präferenzen, gewählte und ausgeschlossene Stopps, eigene Preise, Anzeige-Einstellungen und eine Zustimmung zu Google Maps speichert dein Browser lokal (Local Storage), damit sie beim nächsten Besuch noch da sind. Die Seitendateien werden für die Offline-Nutzung zwischengespeichert. Das ist für die gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles über die Website-Daten deines Browsers.</p>
+  <h3>Standort</h3>
+  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“ oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
+  <h3>Externe Dienste</h3>
+  <ul>
+   <li><b>GitHub Pages</b> (GitHub, USA) liefert die Seite aus und protokolliert Zugriffe samt IP-Adresse aus Sicherheitsgründen.</li>
+   <li><b>OpenFreeMap</b> (Hyperknot Software Kft., Ungarn, ausgeliefert über Cloudflare): Karte. Übertragen wird der angezeigte Kartenausschnitt. Der Betreiber speichert nach eigenen Angaben keine IP-Adressen in den Zugriffsprotokollen, nur bei Fehlern oder Angriffen kurzzeitig (<a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener">Datenschutzerklärung</a>).</li>
+   <li><b>Photon</b> (komoot, Deutschland): Ortssuche. Übertragen wird der eingegebene Suchtext.</li>
+   <li data-dienst="osrm"><b>OSRM</b> (project-osrm.org, betrieben vom FOSSGIS e.V., Deutschland): Routen und Umwege. Übertragen werden die Koordinaten von Start, Ziel, Zwischenziel und Ladestationen. Der Betreiber speichert Anfragen in seinem Server-Protokoll.</li>
+   <li data-dienst="tomtom" hidden><b>TomTom</b> (Niederlande): Routen und Umwege. Übertragen werden die Koordinaten von Start, Ziel, Zwischenziel und Ladestationen (<a href="https://www.tomtom.com/en-gb/privacy/" target="_blank" rel="noopener">Datenschutzerklärung</a>).</li>
+   <li><b>cdnjs</b> (Cloudflare, USA): Kartenprogramm Leaflet, wird beim Öffnen der Seite geladen.</li>
+  </ul>
+  <p>Rechtsgrundlage ist das berechtigte Interesse, die Seite sicher und mit den gewünschten Funktionen bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO), beim Standort deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung kannst du jederzeit in den Browser-Einstellungen widerrufen. Bei Anbietern in den USA können Daten dorthin übertragen werden. Wie lange die Dienste Daten speichern, steht in deren Datenschutzhinweisen.</p>
+  <h3>Google Maps, nur mit deiner Zustimmung</h3>
+  <p>In den SuC Infos kannst du den Google-Maps-Eintrag der Ladestation laden. Erst nach deinem Tippen auf „Einmal laden“ oder „Immer laden“ verbindet sich dein Browser mit Google (Google Ireland Limited, Irland, und Google LLC, USA). Übertragen werden deine IP-Adresse, Angaben zu deinem Browser und die gewählte Ladestation. Google kann Cookies setzen und die Daten für eigene Zwecke nutzen. Mehr dazu in der <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+  <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). „Einmal laden“ gilt nur für die geöffnete Ladestation. „Immer laden“ merkt sich dein Browser, bis du es ausschaltest. Das geht jederzeit hier oder in den SuC Infos und gilt ab dann.</p>
+  <p id="gstand"></p>
+  <p><button type="button" class="sm" id="gwid" hidden>Zustimmung zurückziehen</button></p>
+  <h3>Deine Rechte</h3>
+  <p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+ </div>
+</dialog>
 
 <div id="mapwrap">
  <div id="map"></div>
@@ -269,6 +349,9 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/leaflet-maplibre-gl.js"></script>
+<script src="config.js"></script>
 <script>
 {
 const SC = /*__DATA__*/[];
@@ -339,9 +422,9 @@ function amIcons(c) {
 const ST = [['v4','V4-Stalls'],['sol','Solardach'],['trl','Anhängerfreundlich'],['acc','Barrierefreier Stall'],['h24','Rund um die Uhr'],['tesla','Nur Tesla']];
 
 /* ---------- Zustand ---------- */
-const S = Object.assign({from: null, to: {q: 'München', la: 48.1374, lo: 11.5755}, via: null,
+const S = Object.assign({vmax: 130, from: null, to: {q: 'München', la: 48.1374, lo: 11.5755}, via: null,
  akku: false, bat: 75, cons: null, pmax: 250, soc0: 90, socmin: 12, socmax: 80, ab: null, gapmin: 150, gapmax: 300, corr: 4,
- rad: 300, fam: [], fsort: 'n', karte: [], herv: true, mode: 'all', minst: 0, fst: []}, LS.get('state', {}));
+ rad: 300, fam: [], fsort: 'n', netz: ['tesla'], karte: [], herv: true, mode: 'all', minst: 0, fst: []}, LS.get('state', {}));
 // Reste der entfernten Bewertungsfunktion aufräumen
 for (const k of ['minrat', 'onlyrated', 'ftop']) delete S[k];
 if (S.gap) {S.gapmin = Math.max(50, S.gap - 50); S.gapmax = Math.min(400, S.gap + 100); delete S.gap} // früherer Einzelwert
@@ -350,7 +433,7 @@ if (S.dep && S.dep !== '09:00') S.ab = S.dep; // früher war 09:00 vorgegeben
 delete S.dep; delete S.planfilter; delete S.land;
 delete S.lsort; localStorage.removeItem('scrp.cmp');
 if (S.from && S.from.la === 53.5511 && S.from.lo === 9.9937) S.from = null; // früherer Beispielstart, nie selbst eingegeben
-try {for (const k of ['reviews', 'gkey']) localStorage.removeItem('scrp.' + k)} catch (e) {}
+try {for (const k of ['reviews', 'gkey', 'base']) localStorage.removeItem('scrp.' + k)} catch (e) {}
 let fahrt = null; // nach „Route starten“: {eigen: Ortung selbst eingeschaltet, rt, km}
 let routes = [], active = 0, pins = LS.get('pins', {}), excl = new Set(LS.get('excl', []));
 const save = () => {LS.set('state', S.from?.ort ? {...S, from: null} : S); LS.set('pins', pins); LS.set('excl', [...excl])};
@@ -363,23 +446,43 @@ const pk = i => routes[i]?.pflicht ? 'P' : routes[i]?.nr; // Schlüssel für fix
 const platz = nr => routes.findIndex(r => !r.pflicht && r.nr === nr); // Nummer der Strecke (0 = schnellste) -> Stelle in der Anzeige
 
 /* ---------- Karte ---------- */
-const map = L.map('map', {zoomControl: true, tapHold: true, renderer: L.canvas({tolerance: 12, padding: .4}), zoomSnap: .5}).setView([51.1, 10.4], 6);
-const ESRI = n => `https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
-const att = 'Kacheln &copy; Esri · POIs &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Charger: <a href="https://supercharge.info">supercharge.info</a> · Routing: OSRM';
-const base = {
- 'Hell': L.layerGroup([L.tileLayer(ESRI('Canvas/World_Light_Gray_Base'), {maxZoom: 16, attribution: att}), L.tileLayer(ESRI('Canvas/World_Light_Gray_Reference'), {maxZoom: 16})]),
- 'Dunkel': L.layerGroup([L.tileLayer(ESRI('Canvas/World_Dark_Gray_Base'), {maxZoom: 16, attribution: att}), L.tileLayer(ESRI('Canvas/World_Dark_Gray_Reference'), {maxZoom: 16})]),
- 'Straßenkarte': L.tileLayer(ESRI('World_Street_Map'), {maxZoom: 19, attribution: att}),
- 'Satellit': L.tileLayer(ESRI('World_Imagery'), {maxZoom: 19, attribution: att})};
+const map = L.map('map', {zoomControl: true, tapHold: true, renderer: L.canvas({tolerance: 12, padding: .4}), zoomSnap: .5, minZoom: 3, maxZoom: 19}).setView([51.1, 10.4], 6);
+const TT = String(window.STROMSTOP?.tomtom || '').trim(); // TomTom-Schlüssel aus config.js; leer = OSRM
+$$('[data-dienst]').forEach(e => {e.hidden = e.dataset.dienst !== (TT ? 'tomtom' : 'osrm')});
+const att = '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · Daten &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Charger: <a href="https://supercharge.info">supercharge.info</a> · Routing: ' + (TT ? '&copy; TomTom' : 'OSRM');
+// Vektorkarten von OpenFreeMap, gezeichnet von MapLibre (braucht WebGL); Leaflet legt Route und Charger darüber
+const glGeht = !!L.maplibreGL && (() => {try {const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl'))} catch (e) {return false}})();
+function ofm(stil, className) {
+ if (!glGeht) return L.layerGroup();
+ const l = L.maplibreGL({className, style: 'https://tiles.openfreemap.org/styles/' + stil, attributionControl: {customAttribution: att}});
+ l.on('add', () => {const g = l.getMaplibreMap(); g.on('style.load', () => { // Orte auf Deutsch, sonst stünde dort „Munich“ und „Baltic Sea“
+  for (const y of g.getStyle().layers) {
+   const f = y.layout?.['text-field'];
+   if (f && JSON.stringify(f).includes('name_en')) g.setLayoutProperty(y.id, 'text-field', ['coalesce', ['get', 'name:de'], f]);
+  }
+ })});
+ return l;
+}
+const HELL = 'Straßenkarte hell', DUNKEL = 'Straßenkarte dunkel';
+const base = {[HELL]: ofm('liberty', 'strasse'), [DUNKEL]: ofm('liberty', 'strasse nacht')};
+for (const [n, k] of [[HELL, 'k-hell'], [DUNKEL, 'k-dunkel']]) base[n].on('add remove', e => map.getContainer().classList.toggle(k, e.type === 'add'));
+if (!glGeht) setTimeout(() => toast('Dieser Browser kann den Kartenhintergrund nicht zeichnen (WebGL fehlt). Routen und Charger funktionieren trotzdem.', 9000), 1500);
 const isDark = () => document.documentElement.dataset.theme === 'dark';
+const stdKarte = () => isDark() ? DUNKEL : HELL; // folgt Tag/Nacht; eine eigene Wahl gilt bis zum nächsten Umschalten
 function setBase() {
- let n = LS.get('base', 'Hell'); if (!base[n] || n === 'Hell' || n === 'Dunkel') n = isDark() ? 'Dunkel' : 'Hell';
+ let n = LS.get('karte', ''); if (!base[n]) n = stdKarte();
  for (const k in base) if (k !== n) map.removeLayer(base[k]);
  base[n].addTo(map);
 }
 setBase();
 L.control.layers(base, null, {position: 'topright'}).addTo(map);
-map.on('baselayerchange', e => LS.set('base', e.name));
+map.on('baselayerchange', e => LS.set('karte', e.name === stdKarte() ? '' : e.name));
+// Regler für die Karte (Einstellungen), Werte in Prozent
+for (const [k, std] of [['ktrans', 50], ['kmono', 100]]) {
+ const el = $('#' + k), zeig = () => {$('#' + k + 'v').textContent = el.value; document.documentElement.style.setProperty('--' + k, el.value / 100)};
+ el.value = LS.get(k, std); zeig();
+ el.oninput = () => {zeig(); LS.set(k, +el.value)};
+}
 // Eigene Ebene unter Route und Chargern; Deckkraft gilt für die ganze Ebene, damit Überlappungen nicht dunkler werden
 map.createPane('band'); Object.assign(map.getPane('band').style, {zIndex: 350, opacity: .5, pointerEvents: 'none'});
 const bandR = L.svg({pane: 'band', padding: .4}), bandLayer = L.layerGroup().addTo(map);
@@ -446,6 +549,17 @@ function buildFilterUI() {
  $('#rad').value = S.rad; $('#minst').value = S.minst;
 }
 $('#fam').onclick = e => {const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k; S.fam = S.fam.includes(k) ? S.fam.filter(x => x !== k) : [...S.fam, k]; changed()};
+/* Ladenetze: bisher gibt es nur Daten für Tesla. Ein weiteres Netz braucht eigene Standortdaten und einen Filter in corridor() und aufKarte(). */
+const NETZE = [['tesla', 'Tesla']];
+S.netz = NETZE.map(n => n[0]).filter(k => [].concat(S.netz).includes(k)); if (!S.netz.length) S.netz = [NETZE[0][0]];
+function netzUI() {$('#netz').innerHTML = NETZE.map(([k, n]) => {const an = S.netz.includes(k); return `<button type="button" class="chip${an ? ' on' : ''}" data-k="${k}" aria-pressed="${an}">${ic('bolt')}${n}</button>`}).join('')}
+$('#netz').onclick = e => {
+ const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
+ const neu = S.netz.includes(k) ? S.netz.filter(x => x !== k) : [...S.netz, k];
+ if (!neu.length) return toast('Mindestens ein Ladenetz muss eingeschaltet bleiben.');
+ S.netz = neu; netzUI(); changed();
+};
+netzUI();
 $('#fst').onclick = e => {const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k; S.fst = S.fst.includes(k) ? S.fst.filter(x => x !== k) : [...S.fst, k]; changed()};
 
 $$('input[name=mode]').forEach(i => i.onchange = () => {S.mode = i.value; changed()});
@@ -536,8 +650,50 @@ const dkm = x => x.dk ?? estKm(x.off), dmin = x => x.dm ?? estKm(x.off);
 const wrongSide = x => x.dk != null && x.off < 1 && x.dk > 10; // nah an der Route, aber ohne direkten Zugang (z. B. Raststätte der Gegenrichtung)
 const umweg = x => wrongSide(x) ? `kein direkter Zugang, +${dkm(x).toFixed(0)} km Umweg` : dkm(x) < .6 ? 'direkt an der Route' : `${x.dk == null ? 'ca. ' : ''}+${dkm(x).toFixed(1).replace(".", ",")} km Umweg`;
 
-/* Echter Umweg je Charger: 8+ km vor dem Charger -> Charger -> 8+ km danach, minus direkte Fahrt (OSRM-Tabelle) */
+/* Echter Umweg je Charger: 8+ km vor dem Charger -> Charger -> 8+ km danach, minus direkte Fahrt */
 let measRun = 0;
+// Beide liefern je Charger [Umweg km, Umweg min] oder null; v/z = Punkte auf der Route davor und danach
+async function osrmUmwege(l, v, z) {
+ const n = l.length, ort = p => p.lo.toFixed(6) + ',' + p.la.toFixed(6), seq = (a, b) => Array.from({length: b - a}, (_, k) => a + k).join(';');
+ const co = [...v, ...l.map(x => byId.get(x.id)), ...z].map(ort).join(';'), ri = [...v.map(p => p.grad + ',40'), ...l.map(() => ''), ...z.map(p => p.grad + ',40')].join(';');
+ const j = await (await fetch(`https://router.project-osrm.org/table/v1/driving/${co}?annotations=duration,distance&sources=${seq(0, 2 * n)}&destinations=${seq(n, 3 * n)}&bearings=${ri}`)).json();
+ if (j.code !== 'Ok') throw new Error(j.code);
+ return l.map((x, k) => {
+  const d = m => [m[k][k], m[n + k][n + k], m[k][n + k]], [a, b, c] = d(j.distances), [e, f, g] = d(j.durations);
+  return [a, b, c, e, f, g].some(q => q == null) ? null : [(a + b - c) / 1000, (e + f - g) / 60];
+ });
+}
+// TomTom: alle Charger als Wegpunkte einer einzigen Anfrage (davor, Charger, danach, davor, …). Die direkte Fahrt steckt schon in der Route
+async function ttUmwege(rt, l, v, z) {
+ const erg = l.map(() => null), los = async (ix, tiefe) => {
+  if (!ix.length) return;
+  try {
+   const [j] = await tomtom(ix.flatMap(k => [v[k], byId.get(l[k].id), z[k]]), 'routeRepresentation=summaryOnly');
+   ix.forEach((k, n) => {
+    const a = j.legs[3 * n].summary, b = j.legs[3 * n + 1].summary, s = f => a[f] + b[f];
+    erg[k] = [s('lengthInMeters') / 1000 - (rt.cum[z[k].i] - rt.cum[v[k].i]) * rt.scale, s('travelTimeInSeconds') / 60 - (minAn(rt, z[k].i) - minAn(rt, v[k].i))];
+   });
+  } catch (e) {
+   // Ein Charger ohne Straße in der Nähe lässt die ganze Anfrage scheitern: weglassen und neu versuchen
+   const p = e.code === 'MAP_MATCHING_FAILURE' && e.message.match(/\((-?[\d.]+), *(-?[\d.]+)\)/);
+   if (tiefe > 5 || !['MAP_MATCHING_FAILURE', 'NO_ROUTE_FOUND', 'COMPUTE_TIME_LIMIT_EXCEEDED'].includes(e.code)) throw e;
+   if (p) {
+    const ab = k => Math.min(...[v[k], byId.get(l[k].id), z[k]].map(q => hav(q.la, q.lo, +p[1], +p[2]))), weg = ix.reduce((a, b) => ab(b) < ab(a) ? b : a);
+    return los(ix.filter(k => k !== weg), tiefe + 1);
+   }
+   if (ix.length < 2) return;
+   const h = ix.length >> 1; await los(ix.slice(0, h), tiefe + 1); await los(ix.slice(h), tiefe + 1);
+  }
+ };
+ await los(l.map((_, k) => k), 0);
+ return erg;
+}
+// Fahrminuten vom Start bis Routenpunkt i; TomTom nennt nur einzelne Stützpunkte, dazwischen zählt die Strecke
+function minAn(rt, i) {
+ const p = rt.zeit; let k = 1; while (k < p.length - 1 && p[k][0] < i) k++;
+ const [a, s] = p[k - 1], [b, u] = p[k], w = rt.cum[b] - rt.cum[a];
+ return (s + (w ? (rt.cum[i] - rt.cum[a]) / w : 0) * (u - s)) / 60;
+}
 const offen = rt => inCorr(rt).some(x => x.dk == null && !x.fail);
 async function measure() {
  const run = ++measRun, zuerst = routes[active]?.pflicht ? routes[active].wie : routes[active]?.nr,
@@ -553,27 +709,24 @@ async function measure() {
   const at = k => {
    let lo = 1, hi = rt.pts.length - 2; while (lo < hi) {const m = (lo + hi) >> 1; rt.cum[m] < k ? lo = m + 1 : hi = m}
    const [a, b] = rt.pts[lo], [c, d] = rt.pts[lo + 1];
-   return [`${b.toFixed(6)},${a.toFixed(6)}`, Math.round((Math.atan2((d - b) * Math.cos(a * Math.PI / 180), c - a) * 180 / Math.PI + 360) % 360) + ',40'];
+   return {i: lo, la: a, lo: b, grad: Math.round((Math.atan2((d - b) * Math.cos(a * Math.PI / 180), c - a) * 180 / Math.PI + 360) % 360)};
   };
   // 2. Durchgang: auffällig große Werte mit weiterem Fenster nachmessen (z. B. parallele Autobahnen, Abzweig liegt früher)
   for (const wide of [false, true]) {
   const part = wide ? todo.filter(x => x.dk > 10) : todo;
-  for (let i = 0; i < part.length; i += 30) {
-   const l = part.slice(i, i + 30), n = l.length;
-   if (!first) await new Promise(r => setTimeout(r, 1000)); // öffentlicher Dienst: höchstens 1 Anfrage pro Sekunde
+  for (let i = 0; i < part.length; i += TT ? 50 : 30) {
+   const l = part.slice(i, i + (TT ? 50 : 30));
+   if (!first) await new Promise(r => setTimeout(r, TT ? 250 : 1000)); // OSRM ist ein öffentlicher Dienst: höchstens 1 Anfrage pro Sekunde
    first = false; if (run !== measRun) return;
    const span = x => wide ? 35 : Math.max(8, x.off * 2 + 5), raw = x => x.km / rt.scale;
    const v = l.map(x => at(raw(x) - span(x))), z = l.map(x => at(raw(x) + span(x)));
-   const co = [...v.map(p => p[0]), ...l.map(x => {const c = byId.get(x.id); return c.lo.toFixed(6) + ',' + c.la.toFixed(6)}), ...z.map(p => p[0])];
-   const seq = (a, b) => Array.from({length: b - a}, (_, k) => a + k).join(';');
    try {
-    const j = await (await fetch(`https://router.project-osrm.org/table/v1/driving/${co.join(';')}?annotations=duration,distance&sources=${seq(0, 2 * n)}&destinations=${seq(n, 3 * n)}&bearings=${[...v.map(p => p[1]), ...l.map(() => ''), ...z.map(p => p[1])].join(';')}`)).json();
-    if (j.code !== 'Ok') throw new Error(j.code);
+    const m = await (TT ? ttUmwege(rt, l, v, z) : osrmUmwege(l, v, z));
+    if (run !== measRun) return;
     l.forEach((x, k) => {
-     const d = m => [m[k][k], m[n + k][n + k], m[k][n + k]], [a, b, c] = d(j.distances), [e, f, g] = d(j.durations);
-     if ([a, b, c, e, f, g].some(q => q == null)) {if (!wide) x.fail = 1; return}
-     const km = Math.max(0, (a + b - c) / 1000);
-     if (!wide || km < x.dk) {x.dk = km; x.dm = Math.max(0, (e + f - g) / 60)}
+     if (!m[k]) {if (!wide) x.fail = 1; return}
+     const km = Math.max(0, m[k][0]);
+     if (!wide || km < x.dk) {x.dk = km; x.dm = Math.max(0, m[k][1])}
     });
    } catch (e) {if (!wide) l.forEach(x => x.fail = 1); console.warn('Umwegmessung', e)}
    if (run !== measRun) return;
@@ -738,7 +891,29 @@ function plan(rt, ri, kette = []) {
  Object.assign(rt, {akku: A, etappe: Math.max(...legs.map(x => x[1])), stops, warn, hint, kost, arrEnd, chg, total: rt.dur + det + chg});
 }
 
-/* ---------- Routing (OSRM) ---------- */
+/* ---------- Routing (TomTom oder OSRM) ---------- */
+async function tomtom(punkte, mehr) {
+ const u = `https://api.tomtom.com/routing/1/calculateRoute/${punkte.map(p => p.la.toFixed(6) + ',' + p.lo.toFixed(6)).join(':')}/json?key=${encodeURIComponent(TT)}&travelMode=car&routeType=fastest&traffic=${!S.ab}&vehicleMaxSpeed=${S.vmax || 0}&${mehr}`; // aktueller Verkehr nur bei Abfahrt „jetzt“
+ const r = await fetch(u), j = await r.json().catch(() => ({}));
+ if (r.ok && j.routes?.length) return j.routes;
+ const roh = j.detailedError?.message || '', code = ['MAP_MATCHING_FAILURE', 'NO_ROUTE_FOUND', 'COMPUTE_TIME_LIMIT_EXCEEDED'].find(c => (j.detailedError?.code + ' ' + roh).includes(c));
+ throw Object.assign(new Error(code === 'MAP_MATCHING_FAILURE' ? 'In der Nähe eines Punktes liegt keine Straße. ' + roh : code === 'NO_ROUTE_FOUND' ? 'Für diese Strecke gibt es keine Route.'
+  : r.status === 401 || r.status === 403 ? 'TomTom lehnt die Anfrage ab. Bitte Schlüssel, erlaubte Domain und Kontingent prüfen.' : r.status === 429 ? 'Zu viele Anfragen an TomTom. Bitte später noch einmal versuchen.' : `TomTom antwortet nicht (${r.status}).`), {code});
+}
+async function ttRouten(coords, alt) {
+ return (await tomtom(coords, `maxAlternatives=${alt ? 2 : 0}&extendedRouteRepresentation=distance&extendedRouteRepresentation=travelTime`)).map(x => ({
+  dist: x.summary.lengthInMeters / 1000, dur: x.summary.travelTimeInSeconds / 60, pts: x.legs.flatMap(g => g.points.map(p => [p.latitude, p.longitude])), zeit: x.progress.map(p => [p.pointIndex, p.travelTimeInSeconds])}));
+}
+// Höchstgeschwindigkeit in km/h; ganz rechts = ohne Limit (0), denn darüber ändert TomTom nichts mehr
+{
+ const el = $('#vmax'), zeig = () => {$('#vmaxv').textContent = +el.value >= 140 ? 'ohne Limit' : el.value + ' km/h'}; let zt;
+ el.value = S.vmax || 140; zeig(); el.oninput = zeig;
+ el.onchange = () => {
+  S.vmax = +el.value >= 140 ? 0 : +el.value; save(); clearTimeout(zt);
+  if (fahrt) toast('Gilt ab der nächsten Berechnung, die laufende Fahrt bleibt unverändert.'); else if (routes.length) zt = setTimeout(calc, 600);
+ };
+}
+const routen = (coords, alt) => TT ? ttRouten(coords, alt) : osrm(coords, alt);
 async function osrm(coords, alt) {
  const u = `https://router.project-osrm.org/route/v1/driving/${coords.map(c => c.lo.toFixed(5) + ',' + c.la.toFixed(5)).join(';')}?overview=full&geometries=geojson&alternatives=${alt ? 3 : 'false'}`;
  const r = await fetch(u); if (!r.ok) throw new Error('Routing-Server antwortet nicht (' + r.status + ')');
@@ -751,10 +926,10 @@ async function calc() {
   for (const k of ['from', 'to', 'via']) await geo[k].resolve();
   if (!S.to) throw new Error('Bitte ein Ziel eingeben.');
   if ((!S.from || S.from.ort) && !await startHier()) return;
-  let rs = await osrm([S.from, S.to], true);
+  let rs = await routen([S.from, S.to], true);
   rs = rs.slice(0, 3);
   if (S.via && $('#via').value.trim()) {
-   const v = (await osrm([S.from, S.via, S.to], false))[0]; v.via = S.via.q;
+   const v = (await routen([S.from, S.via, S.to], false))[0]; v.via = S.via.q;
    if (rs.length >= 3) rs[2] = v; else rs.push(v);
   }
   abJetzt = uhrJetzt(); upd();
@@ -963,15 +1138,37 @@ function preisUnten(c) {
 }
 /* Google-Maps-Eintrag neben den Infos. Ohne API-Schlüssel: Google sucht nach Name + Adresse rund um die Koordinaten */
 const gFrage = c => encodeURIComponent(`Tesla Supercharger, ${c.street}, ${c.zip} ${c.city}`);
+const gErlaubt = () => LS.get('gmaps', false) === true; // Zustimmung „Immer laden“, gilt bis zum Ausschalten
+let gEin = null; // Zustimmung „Einmal laden“, nur für diesen Charger
 let gId = null;
 function mapsZeigen(c) {
  if (gId === (c ? c.id : null)) {mapsPassen(); return} // gleicher Charger: nicht neu laden
- gId = c ? c.id : null; $('#gmap').textContent = c ? 'Google Maps wird geladen …' : ''; if (!c) return;
+ gId = c ? c.id : null; if (!c || c.id !== gEin) gEin = null;
+ if (!c) {$('#gmap').textContent = ''; return}
+ if (!gErlaubt() && gEin !== c.id) { // ohne Zustimmung keine Verbindung zu Google
+  $('#gmap').innerHTML = `<div class="gfrage"><b>Google-Maps-Eintrag anzeigen?</b>Dabei gehen deine IP-Adresse und diese Ladestation an Google, auch in die USA. Google kann Cookies setzen. Mehr unter „Impressum &amp; Datenschutz“.<div class="row"><button type="button" class="sm" data-g="ein">Einmal laden</button><button type="button" class="sm" data-g="immer">Immer laden</button></div></div>`;
+  return;
+ }
+ $('#gmap').textContent = 'Google Maps wird geladen …';
  const f = document.createElement('iframe'); // jedes Mal neu, sonst landet jeder Charger im Zurück-Verlauf des Browsers
  f.title = 'Google Maps: ' + c.n; f.referrerPolicy = 'no-referrer'; f.allowFullscreen = true;
  f.src = `https://www.google.com/maps?q=${gFrage(c)}&ll=${c.la},${c.lo}&z=16&hl=de&output=embed`;
  $('#gmap').append(f); mapsPassen();
 }
+function gSetzen(an) { // Zustimmung merken oder zurückziehen
+ if (an) LS.set('gmaps', true); else {try {localStorage.removeItem('scrp.gmaps')} catch (e) {} gEin = null}
+ gStand(); if (curDetail) {gId = null; mapsZeigen(byId.get(curDetail))}
+}
+function gStand() {
+ const an = gErlaubt(); $('#gstand').textContent = an ? 'Google Maps wird derzeit immer geladen.' : 'Google Maps wird derzeit nur nach Rückfrage geladen.';
+ $('#gwid').hidden = !an; if ($('#gaus')) $('#gaus').hidden = !an;
+}
+$('#gmap').onclick = e => {
+ const g = e.target.dataset?.g; if (!g) return;
+ if (g === 'immer') return gSetzen(true);
+ gEin = curDetail; gId = null; mapsZeigen(byId.get(curDetail));
+};
+$('#gwid').onclick = () => gSetzen(false);
 function mapsPassen() { // Name und Bewertung zeigt Google erst ab 400 × 300: kleinere Flächen größer rendern und verkleinern
  const g = $('#gmap'), f = g.querySelector('iframe'), w = g.clientWidth, h = g.clientHeight; if (!f || !w || !h) return;
  const k = Math.min(1, w / 405, h / 305);
@@ -1002,7 +1199,8 @@ function showDetail(id) {
  <div>${preisUnten(c)}</div></div>
  <div class="row" style="margin-top:10px"><a class="sm" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google Maps</a>
   <a class="sm" href="https://supercharge.info/map?siteID=${c.id}" target="_blank" rel="noopener">supercharge.info</a>
-  ${c.ps ? `<a class="sm" href="https://www.plugshare.com/location/${c.ps}" target="_blank" rel="noopener">PlugShare</a>` : ''}</div>`;
+  ${c.ps ? `<a class="sm" href="https://www.plugshare.com/location/${c.ps}" target="_blank" rel="noopener">PlugShare</a>` : ''}<button type="button" class="sm" id="gaus"${gErlaubt() ? '' : ' hidden'}>Google-Karte ausschalten</button></div>`;
+ $('#gaus').onclick = () => gSetzen(false);
  const eigSet = v => {v == null ? delete eigen[id] : eigen[id] = v; LS.set('eigen', eigen); replan(); showDetail(id)};
  $('#eigok').onclick = () => {const v = parseFloat($('#eigv').value.replace(',', '.')); if (v > 0 && v < 3) eigSet(v); else toast('Bitte einen Preis in Euro eingeben, z. B. 0,45')};
  $('#eigv').onkeydown = e => {if (e.key === 'Enter') $('#eigok').onclick()};
@@ -1152,14 +1350,17 @@ function upd() {
  $('#gapmin').value = S.gapmin; $('#gapmax').value = S.gapmax; $('#gapmin').style.zIndex = S.gapmin > 225 ? 1 : 0;
  $('#dual').style.setProperty('--a', (S.gapmin - 50) / 350); $('#dual').style.setProperty('--b', (S.gapmax - 50) / 350);
  $('#corrv').textContent = S.corr}
+$('#impbtn').onclick = () => {gStand(); $('#imp').showModal(); $('#imp .text').scrollTop = 0};
+$('#impzu').onclick = () => $('#imp').close();
+$('#imp').onclick = e => {if (e.target === $('#imp')) $('#imp').close()}; // Tippen neben das Fenster
 function tab(t) {$$('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $$('.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t))}
 $('nav').onclick = e => {const b = e.target.closest('button'); if (b) tab(b.dataset.t)};
 function setTheme(t) {
  document.documentElement.dataset.theme = t !== 'auto' ? t : matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
  $('#thm').textContent = isDark() ? 'Tag' : 'Nacht'; RC = rcNow(); setBase(); renderAll();
 }
-$('#thm').onclick = () => {const t = isDark() ? 'light' : 'dark'; LS.set('theme', t); LS.set('base', 'Hell'); setTheme(t)};
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {if (LS.get('theme', 'auto') === 'auto') setTheme('auto')});
+$('#thm').onclick = () => {const t = isDark() ? 'light' : 'dark'; LS.set('theme', t); LS.set('karte', ''); setTheme(t)};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {if (LS.get('theme', 'auto') === 'auto') {LS.set('karte', ''); setTheme('auto')}});
 const ZS = [.8, .9, 1, 1.12, 1.25, 1.4];
 const zoomUI = d => {const z = LS.get('zoom', 1), i = Math.min(ZS.length - 1, Math.max(0, ZS.indexOf(z) + d)); LS.set('zoom', ZS[i]); document.documentElement.style.setProperty('--z', ZS[i])};
 $('#zm').onclick = () => zoomUI(-1); $('#zp').onclick = () => zoomUI(1);
