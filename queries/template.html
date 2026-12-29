@@ -359,9 +359,9 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <h3>Verantwortlich</h3>
   <p>Verantwortlich ist die oben im Impressum genannte Person.</p>
   <h3>Was auf deinem Gerät bleibt</h3>
-  <p>Start, Ziel, Präferenzen, gewählte und ausgeschlossene Stopps, eigene Preise, Anzeige-Einstellungen und eine Zustimmung zu Google Maps speichert dein Browser lokal (Local Storage), damit sie beim nächsten Besuch noch da sind. Die Seitendateien werden für die Offline-Nutzung zwischengespeichert. Das ist für die gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles über die Website-Daten deines Browsers.</p>
+  <p>Start, Ziel, die zuletzt gefundenen Routen, Präferenzen, gewählte und ausgeschlossene Stopps, eigene Preise, Anzeige-Einstellungen und eine Zustimmung zu Google Maps speichert dein Browser lokal (Local Storage), damit sie beim nächsten Besuch noch da sind. Die Seitendateien werden für die Offline-Nutzung zwischengespeichert. Das ist für die gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst alles über die Website-Daten deines Browsers.</p>
   <h3>Standort</h3>
-  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“, beim Fortsetzen einer gespeicherten Fahrt oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Erfasste Ladestopps (Position, Akkustand, Uhrzeit) speichert dein Browser zusammen mit der Strecke lokal (Local Storage), damit die Fahrt nach dem Neuladen weitergeht. „Fahrt beenden“ löscht sie. Sonst werden sie gelöscht, wenn du die Seite später als 24 Stunden nach dem letzten erfassten Stopp wieder öffnest. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
+  <p>Deinen Standort fragt die Seite nur ab, wenn du ihn nutzt und im Browser freigibst: über die Standort-Knöpfe, mit „Route starten“, beim Fortsetzen einer gespeicherten Fahrt oder wenn Routen berechnet werden und kein Start eingetragen ist (auch direkt beim Öffnen der Seite). Die laufende Position wird nur auf deinem Gerät verarbeitet. Damit es nach dem Schließen oder Neuladen weitergeht, speichert dein Browser lokal (Local Storage) die gefundenen Routen, auch wenn sie an deinem Standort beginnen, und bei einer laufenden Fahrt, wie weit du auf der Route bist und welche Ladestopps du erfasst hast (Position, Akkustand, Uhrzeit). „Fahrt beenden“ löscht die Angaben zur Fahrt. Eine neue Berechnung ersetzt die gespeicherten Routen. Öffnest du die Seite mehr als 24 Stunden nach der Berechnung oder, bei einer laufenden Fahrt, nach der letzten Nutzung wieder, wird beides gelöscht. Dient der Standort als Start, gehen seine Koordinaten an den Routendienst. Bewegt sich die Karte mit, lädt sie die Kartenbilder der Umgebung.</p>
   <h3>Externe Dienste</h3>
   <ul>
    <li><b>GitHub Pages</b> (GitHub, USA) liefert die Seite aus und protokolliert Zugriffe samt IP-Adresse aus Sicherheitsgründen.</li>
@@ -1054,9 +1054,9 @@ async function calc() {
   const zw = S.vias.map(v => ({...v})), rs = ohneUmwege(await routen([S.from, ...zw, S.to], true)); // alle Routen führen über alle Zwischenziele
   abJetzt = uhrJetzt(); upd();
   rs.forEach((r, i) => {r.nr = i; let km = 0; r.ziele = zw.map((v, k) => ({...v, nr: k + 1, km: km += r.teile[k], dm: 0})); corridor(r)});
-  nurWeg(true); routes = rs; active = 0; halt = {}; altAuf.clear(); if (fahrt) Object.assign(fahrt, {log: [], halt: null}); fahrtSichern(); // neue Strecke, neue Stopps
+  nurWeg(true); routes = rs; active = 0; halt = {}; altAuf.clear(); if (fahrt) Object.assign(fahrt, {log: [], halt: null}); stand = Date.now(); fuer = eingaben(); wieder = false; // neue Strecke, neue Stopps
   if (routes.length === 1) toast(`Keine sinnvolle Alternative gefunden. Mit einem ${zw.length ? 'weiteren ' : ''}Zwischenziel kannst du selbst eine andere Strecke vorgeben.`, 5000);
-  replan(true); fitRoutes(); panel.routen(); measure();
+  replan(true); sichern(); fitRoutes(); panel.routen(); measure();
  } catch (e) {toast(e.message === 'Failed to fetch' ? 'Keine Verbindung zum Routing-Dienst.' : e.message, 6000)}
  finally {$('#busy').style.display = 'none'}
 }
@@ -1275,7 +1275,7 @@ function ohneNurPraef() {
 function renderRoutes() {
  if (!routes.length) return;
  const da = routes.map((r, i) => [r, i]).filter(([r]) => !weg(r)), viele = da.length > 1; // Reiter erst ab zwei Routen
- $('#routes').innerHTML = ohneSchnellPraef() + (viele ? `<div class="rt${da.length > 3 ? ' eng' : ''}" role="tablist" aria-label="Routenoptionen">${da.map(([r, i]) => routenReiter(r, i)).join('')}</div>` : '') + da.filter(([, i]) => i === active).map(([r, i]) => `
+ merken(); $('#routes').innerHTML = vomLetztenMal() + ohneSchnellPraef() + (viele ? `<div class="rt${da.length > 3 ? ' eng' : ''}" role="tablist" aria-label="Routenoptionen">${da.map(([r, i]) => routenReiter(r, i)).join('')}</div>` : '') + da.filter(([, i]) => i === active).map(([r, i]) => `
  <div class="rc act${viele ? ' mit' : ''}" data-r="${i}"${viele ? ' role="tabpanel" aria-labelledby="rt' + i + '"' : ''} style="--rc:${RC[i]}">
   <h3><span><i class="dot" style="background:${RC[i]}"></i>${RN[i]}</span></h3>
   ${(r.pflicht || r.strikt) && langsamer(r) ? `<div class="diff">${langsamer(r)}</div>` : ''}
@@ -1394,6 +1394,7 @@ function routeWahl(i) {if (i !== active) {active = i; renderAll()} $('#rt' + i)?
 $('#routes').onclick = e => {
  const t = e.target;
  if (t.dataset.open) return openCharger(+t.dataset.open);
+ if (t.dataset.neu) return calc();
  if (t.dataset.fahrt) {
   if (fahrt?.log.length && !fahrt.ende) {fahrt.ende = true; renderRoutes(); toast('Noch einmal tippen: Die erfassten Ladestopps gehen dann verloren.'); setTimeout(() => {if (fahrt?.ende) {fahrt.ende = false; renderRoutes()}}, 5000); return}
   return fahrt ? fahrtEnde() : fahrtStart();
@@ -1539,7 +1540,7 @@ $('#landbox').onclick = e => {
 document.addEventListener('pointerdown', e => {if (!$('#landbox').hidden && !e.target.closest('#landbox,#landbtn')) landAuf(false)});
 landUI();
 
-/* ---------- Eigener Standort (bleibt im Browser; gespeichert werden nur erfasste Ladestopps, siehe fahrtSichern) ---------- */
+/* ---------- Eigener Standort (bleibt im Browser; gespeichert werden nur erfasste Ladestopps, siehe sichern) ---------- */
 map.createPane('ort'); Object.assign(map.getPane('ort').style, {zIndex: 640, pointerEvents: 'none'});
 const ort = {id: null, pos: null, punkt: null, kreis: null, folgt: false, zeig: null, genau: 0};
 function ortFolgen(an) {ort.folgt = an && ort.id != null; $('#ort').classList.toggle('folgt', ort.folgt)} // Karte wandert mit
@@ -1548,7 +1549,7 @@ function ortAus() {
  if (ort.id != null) navigator.geolocation.clearWatch(ort.id);
  ort.punkt?.remove(); ort.kreis?.remove(); Object.assign(ort, {id: null, pos: null, punkt: null, kreis: null, zeig: null});
  $('#ort').setAttribute('aria-pressed', 'false'); $('#ort').classList.remove('sucht'); ortFolgen(false);
- if (fahrt) {if (!fahrt.log.length) fahrt = null; renderRoutes()} // ohne Standort kein Fahrzeug; erfasste Stopps bleiben aber
+ if (fahrt) {if (!fahrt.log.length && !fahrt.halt) fahrt = null; renderRoutes()} // ohne Standort kein Fahrzeug; erfasste Stopps und eine offene Eingabe bleiben aber
 }
 const ortZeigen = () => map.setView(ort.zeig, Math.max(map.getZoom(), 11), {animate: false});
 function ortNeu(p) {
@@ -1566,7 +1567,7 @@ function ortNeu(p) {
 function ortSetzen() {ort.punkt.setLatLng(ort.zeig); ort.kreis.setLatLng(ort.zeig).setRadius(ort.genau)}
 function ortFehler(e) {
  if (ort.pos && e.code !== 1) {ort.punkt.getElement().firstChild.classList.add('alt'); fahrtZeigen(); return} // Signal weg: letzte Position grau stehen lassen
- if (fahrt?.log.length && e.code !== 1) return; // Tunnel oder Garage nach dem Neuladen: weiter suchen
+ if ((fahrt?.log.length || fahrt?.neu) && e.code !== 1) return; // Tunnel oder Garage nach dem Neuladen: weiter suchen
  ortAus();
  toast(ortText(e).replace(' oder den Start eintippen', ''), 6000);
 }
@@ -1633,7 +1634,7 @@ function haltKnopf(a) {
   const cons = y0 != null && y0 - x >= 5 && km >= 20 ? Math.round((y0 - x) * S.bat / km * 10) / 10 : null;
   fahrt.log.push({la: h.la, lo: h.lo, id: h.id, km: h.km, back: h.back, dm: h.dm, uhr: h.uhr, x, y, t: h.alt ? h.t : uhrJetzt(), cons}); fahrt.pts = r.pts;
  }
- fahrt.halt = null; halt = {}; document.activeElement?.blur(); replan(); fahrtSichern();
+ fahrt.halt = null; halt = {}; document.activeElement?.blur(); replan(); sichern();
  if (panel.stufe === 'voll') panel.auf('mitte', true);
  const n = routes[active].stops[0], ab = abOf(routes[active]);
  toast(routes[active].warn.length ? 'Neu geplant, aber der Akku reicht so nicht. Bitte den Hinweis bei der Route beachten.' : n ? `Neu geplant. Nächster Stopp: ${byId.get(n.id).n} in ${Math.round(n.km - (ab?.km || 0))} km.` : 'Neu geplant. Bis zum Ziel ist kein Stopp mehr nötig.', 5000);
@@ -1646,29 +1647,86 @@ function logRow(l, j, r) {
   <div class="mut">km ${Math.round(l.km)} · Weiterfahrt ${fmtT(l.t)}${l.cons ? ` · zuletzt ≈ ${k(l.cons)} kWh/100 km` : ''}</div>
   ${letzter && !fahrt.halt ? `<div class="acts"><button class="sm" data-halt="alt">Ändern</button>${passt && (!akkuAn() || Math.abs(l.cons - S.cons) >= .5) ? `<button class="sm" data-halt="cons">Mit ${k(l.cons)} kWh rechnen</button>` : ''}</div>` : ''}</div></div>`;
 }
-/* Laufende Fahrt auf dem Gerät merken, sobald ein Ladestopp erfasst ist: Strecke, Umwege und Stopps, damit Neuladen auch ohne Netz weitergeht */
+/* Gefundene Routen und laufende Fahrt auf dem Gerät merken: Nach Schließen oder Neuladen geht es ohne neue Berechnung weiter, auch ohne Netz */
 const FALT = 24 * 3600e3; // älter: nicht mehr wiederherstellen
-function fahrtSichern() {
- const r = fahrt?.log.length && routes.find(x => !x.pflicht && x.pts === fahrt.pts);
- if (!r) {try {localStorage.removeItem('scrp.fahrt')} catch (e) {} return}
- LS.set('fahrt', {zeit: Date.now(), log: fahrt.log, ab: abJetzt, von: S.from, pf: !!routes[active].pflicht,
-  rt: {nr: r.nr, name: r.name, strikt: r.strikt, dist: r.dist, dur: r.dur, teile: r.teile, zeit: r.zeit, ziele: r.ziele, pts: r.pts.map(p => p.map(v => +v.toFixed(5)))},
-  um: r.all.filter(x => x.dk != null).map(x => [x.k, +x.dk.toFixed(2), +x.dm.toFixed(2)])});
+let stand = 0, fuer = '', wieder = false, geladen = false; // Zeitpunkt der Berechnung, Eingaben dazu, Routen aus dem Speicher?, erst nach dem Laden darf gespeichert werden
+const eingaben = () => {const o = p => p && !p.ort ? [p.la, p.lo] : 0; return JSON.stringify([o(S.from), o(S.to), S.vias.map(o), S.vmax])};
+// Paare ganzer Zahlen als Differenzen in Text (wie „Encoded Polyline“): rund ein Viertel der Größe, der Speicher fasst nur etwa 5 MB
+function packen(l) {
+ const v = [0, 0], o = []; let s = '';
+ for (const p of l) for (let k = 0; k < 2; k++) {
+  let d = p[k] - v[k]; v[k] = p[k]; d = d < 0 ? ~(d << 1) : d << 1;
+  while (d > 31) {s += String.fromCharCode((32 | d & 31) + 63); d >>= 5} s += String.fromCharCode(d + 63);
+  if (s.length > 4000) {o.push(s); s = ''}
+ }
+ return o.join('') + s;
 }
-function fahrtLaden() { // true = Fahrt wiederhergestellt, dann keine neue Berechnung
- const f = LS.get('fahrt', null); if (!f) return false;
+function auspacken(s) {
+ const l = [], v = [0, 0]; let i = 0;
+ while (i < s.length) {
+  for (let k = 0; k < 2; k++) {let b, sh = 0, d = 0; do {b = s.charCodeAt(i++) - 63; d |= (b & 31) << sh; sh += 5} while (b > 31); v[k] += d & 1 ? ~(d >> 1) : d >> 1}
+  l.push([v[0], v[1]]);
+ }
+ return l;
+}
+const gepackt = new WeakMap(); // Punkte ändern sich nie, also nur einmal packen
+function routeEin(r) {
+ if (!gepackt.has(r.pts)) gepackt.set(r.pts, [packen(r.pts.map(p => p.map(v => Math.round(v * 1e5)))), r.zeit && packen(r.zeit.map(p => p.map(Math.round)))]);
+ const [pts, zeit] = gepackt.get(r.pts), {nr, name, mit, strikt, kette, halte, dist, dur, teile, ziele} = r;
+ return {nr, name, mit, strikt, kette, halte, dist, dur, teile, ziele, pts, zeit, um: r.all.filter(x => x.dk != null).map(x => [x.k, +x.dk.toFixed(2), +x.dm.toFixed(2)])};
+}
+function routeAus(r) {
+ if (typeof r.pts === 'string') {r.pts = auspacken(r.pts).map(p => [p[0] / 1e5, p[1] / 1e5]); if (r.zeit) r.zeit = auspacken(r.zeit)}
+ if (!(r.pts.length > 1 && r.dist > 0 && r.dur > 0)) throw new Error('Strecke unvollständig');
+ const um = new Map(r.um.map(x => [x[0], x])); delete r.um; corridor(r);
+ for (const x of r.all) {const m = um.get(x.k); if (m) [, x.dk, x.dm] = m}
+ return r;
+}
+const vergessen = () => {try {localStorage.removeItem('scrp.routen')} catch (e) {}};
+let sichT; const merken = () => {clearTimeout(sichT); sichT = setTimeout(sichern, 600)};
+function sichern() {
+ clearTimeout(sichT); if (!geladen || !routes.length) return;
+ const basis = grundRouten(), n = routes.find(r => r.strikt) || nur.rt, akt = routes[active], log = fahrt?.log.length, auf = log && [...basis, n].find(r => r && r.pts === fahrt.pts);
+ const o = (nurAkt) => JSON.stringify({zeit: Date.now(), stand, fuer, ab: abJetzt, von: S.from, key: pk(active), halt,
+  basis: basis.filter(r => !nurAkt || r === auf || r.nr === (akt.pflicht ? akt.wie : akt.strikt ? 0 : akt.nr)).map(routeEin), nur: n && (!nurAkt || n === auf || n === akt) ? routeEin(n) : null, sig: nur.sucht || nurAkt ? '' : nur.sig, grund: nur.grund,
+  fahrt: fahrt && {log: fahrt.log, auf: auf?.nr, halt: fahrt.halt, km: fahrt.km, pf: !!akt.pflicht}});
+ for (const nurAkt of [false, true]) try {localStorage.setItem('scrp.routen', o(nurAkt)); return} catch (e) {} // Speicher voll: wenigstens die gewählte Strecke
+ vergessen();
+}
+addEventListener('pagehide', sichern); document.addEventListener('visibilitychange', () => {if (document.hidden) sichern()});
+function laden() { // true = wiederhergestellt, dann keine neue Berechnung
+ let f = LS.get('routen', null); const a = LS.get('fahrt', null); // bis Dezember 2026 stand hier nur die laufende Fahrt
+ if (a) {
+  try {localStorage.removeItem('scrp.fahrt')} catch (e) {}
+  if (!f && a.rt && a.log?.length) {const r = {...a.rt, um: a.um}; f = {zeit: a.zeit, stand: a.zeit, ab: a.ab, von: a.von, key: a.pf ? 'P' : r.nr, basis: r.strikt ? [] : [r], nur: r.strikt ? r : null, fahrt: {log: a.log, auf: r.nr, pf: a.pf}}}
+ }
+ if (!f) return false;
+ const weiter = !!f.fahrt;
  try {
-  if (!(Date.now() - f.zeit < FALT) || !f.log.length) throw 0;
-  const r = f.rt, um = new Map(f.um.map(x => [x[0], x])); corridor(r);
-  for (const x of r.all) {const m = um.get(x.k); if (m) [, x.dk, x.dm] = m}
-  for (const l of f.log) if (l.id && !byId.has(l.id)) l.id = null;
-  abJetzt = f.ab; if (!S.from && f.von) geo.from.set(f.von);
-  routes = [r]; active = 0; fahrt = {eigen: true, rt: null, km: null, log: f.log, pts: r.pts, halt: null, pf: f.pf};
-  upd(); replan(true); if (!f.pf && routes[active].pflicht) {active = platz(r.nr); renderAll()}
- } catch (e) {fahrt = null; routes = []; active = 0; try {localStorage.removeItem('scrp.fahrt')} catch (e) {} return false}
- fitRoutes(); if (handy.matches) panel.routen(); else $('#routes').scrollIntoView({block: 'start'}); measure(); ortAn();
- toast(`Deine Fahrt geht weiter: ${f.log.length === 1 ? '1 erfasster Ladestopp' : f.log.length + ' erfasste Ladestopps'} wiederhergestellt.`, 5000);
+  if (!(Date.now() - (weiter ? f.zeit : f.stand) < FALT) || !weiter && f.fuer !== eingaben()) throw 0; // zu alt oder seitdem andere Eingaben
+  const basis = f.basis.map(routeAus), n = f.nur && routeAus(f.nur), alle = [...basis, n].filter(Boolean); if (!alle.length) throw 0;
+  abJetzt = f.ab; stand = f.stand; fuer = f.fuer || ''; halt = f.halt || {}; if (!S.from && f.von) geo.from.set(f.von);
+  if (weiter) {
+   const {log, halt: h, km, pf} = f.fahrt; for (const l of [...log, h]) if (l?.id && !byId.has(l.id)) l.id = null;
+   fahrt = {eigen: true, rt: null, km: null, log, pts: log.length ? alle.find(r => r.nr === f.fahrt.auf).pts : null, halt: h || null, pf, neu: true, kmAlt: km};
+  }
+  Object.assign(nur, {rt: n, sig: f.sig || '', grund: f.grund || '', sucht: false}); routes = alle; active = 0; wieder = true;
+  upd(); replan(true);
+  const i = routes.findIndex((r, i) => pk(i) === f.key && !weg(r)); if (i >= 0) active = i;
+  if (fahrt) {fahrt.rt = routes[active].pts; fahrt.km = fahrt.kmAlt ?? null; delete fahrt.kmAlt}
+  renderAll();
+ } catch (e) {if (e) console.warn('Gespeicherte Routen', e); fahrt = null; routes = []; active = 0; halt = {}; wieder = false; nurWeg(true); vergessen(); return false}
+ fitRoutes(); if (handy.matches) panel.routen(); else if (fahrt) $('#routes').scrollIntoView({block: 'start'});
+ measure(); if (!fahrt) return true;
+ if (!ortAn() && !fahrt.log.length && !fahrt.halt) fahrt = null; renderRoutes(); if (!fahrt) return true;
+ const k = fahrt.log.length; toast('Deine Fahrt geht weiter' + (k ? `: ${k === 1 ? '1 erfasster Ladestopp' : k + ' erfasste Ladestopps'} wiederhergestellt.` : '.'), 5000);
  return true;
+}
+// Über den Reitern: Routen stammen vom letzten Besuch
+function vomLetztenMal() {
+ if (!wieder || fahrt) return '';
+ const d = new Date(stand), tag = ['heute', 'gestern'].find((_, i) => {const x = new Date(); x.setDate(x.getDate() - i); return x.toDateString() === d.toDateString()}) || `${d.getDate()}.${d.getMonth() + 1}.`;
+ return `<div class="note rhin">Gespeicherte Routen, Stand ${tag}, ${fmtT(d.getHours() * 60 + d.getMinutes())} Uhr. Verkehr und Zeiten können sich geändert haben. <button type="button" class="link" data-neu="1">Neu berechnen</button></div>`;
 }
 /* ---------- Unterwegs: Fahrzeug als Punkt auf der gewählten Route ---------- */
 function aufRoute(rt, [la, lo], nah) { // nächster Punkt der Strecke; nah = zuletzt erreichter km, damit doppelt befahrene Stücke nicht springen
@@ -1684,13 +1742,13 @@ function aufRoute(rt, [la, lo], nah) { // nächster Punkt der Strecke; nah = zul
 }
 function fahrtStart() {
  const eigen = ort.id == null; if (eigen && !ortAn()) return;
- fahrt = {eigen, rt: null, km: null, log: [], pts: null, halt: null}; renderRoutes();
+ fahrt = {eigen, rt: null, km: null, log: [], pts: null, halt: null}; renderRoutes(); sichern();
  ortFolgen(true); if (ort.pos) ortZeigen();
 }
 function fahrtEnde() {
- const {eigen, log} = fahrt; fahrt = null; fahrtSichern(); if (log.length) replan(); // wieder die ganze Route und alle Alternativen
+ const {eigen, log} = fahrt; fahrt = null; if (log.length) replan(); // wieder die ganze Route und alle Alternativen
  if (eigen) ortAus(); else if (ort.pos) {ort.zeig = ort.pos; ort.punkt.getElement().firstChild.classList.remove('auto'); ortSetzen()}
- renderRoutes();
+ renderRoutes(); sichern();
 }
 function fahrtZeigen() { // Punkt auf Karte und Balken, dazu die Statuszeile; läuft bei jeder neuen Position und nach jedem Neuzeichnen
  const r = routes[active], box = $('#fahrt'); $$('.tl-p').forEach(x => x.remove());
@@ -1819,7 +1877,7 @@ $('#zm').onclick = () => zoomUI(-1); $('#zp').onclick = () => zoomUI(1);
 new ResizeObserver(() => map.invalidateSize({pan: false})).observe($('#map'));
 upd(); buildFilterUI(); setTheme(LS.get('theme', 'auto'));
 if (!LS.get('hilfe', 0)) hilfe();
-if (!fahrtLaden() && S.to) calc();
+const da = laden(); geladen = true; if (da) merken(); else if (S.to) calc();
 }
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
