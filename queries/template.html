@@ -182,6 +182,7 @@ h2{font-size:18px;margin:26px 0 10px;font-weight:800}
 .stop-ic .ic{width:17px;height:17px}.stop-ic.kl{border-width:2px;font-size:13px;opacity:.85}.stop-ic.kl .ic{width:13px;height:13px}
 .stop-ic.hell{color:var(--Eo)}.stop-ic.log{background:var(--line);color:var(--ink);border-color:var(--rc)}
 .ic.leg{width:16px;height:16px}
+.tipp{margin:8px 0;padding:9px 12px;border-left:4px solid var(--accs);border-radius:0 10px 10px 0;background:var(--acc2);font-size:15px;line-height:1.4}
 /* Blitz in der Markierung: grün = Präferenzen erfüllt, gelb = nicht alle; dunkler Rand, damit er auf jeder Routenfarbe zu sehen ist */
 :root{--bl:#4be07c;--blg:#ffe04a;--blr:#1a2634;--Eo:#fff}:root[data-theme=dark]{--Eo:var(--on)}
 .stop-ic .ic.bolt,.ic.bolt.leg{color:var(--bl);stroke:var(--blr);stroke-width:4.5;paint-order:stroke;overflow:visible}.stop-ic .ic.coffee{color:var(--bl);background:var(--blr);border-radius:4px;stroke-width:2.2}
@@ -1153,7 +1154,7 @@ function nurPlanen(basis, s, alt) { // welche Strecke „Nur Präf“ gerade zei
 const GLEICH = 5; // Minuten
 const grundRouten = () => routes.filter(r => !r.pflicht && !r.strikt).sort((a, b) => a.nr - b.nr); // schnellste zuerst
 function replan(neu) { // neu = frisch berechnet: Präferenzroute zeigen, sonst die schnellste; sonst bleibt die gewählte Route gewählt
- const akt = routes[active], key = akt && pk(active), altP = routes.find(r => r.pflicht), alt = altP || still, altN = routes.find(r => r.strikt), basis = grundRouten(), sicht = basis.filter(r => !fremd(r)), mitAlt = basis.map(r => !!r.mit).join(); routes = basis;
+ const akt = routes[active], key = akt && pk(active), altP = routes.find(r => r.pflicht), alt = altP || still, altN = routes.find(r => r.strikt), basis = grundRouten(), sicht = basis.filter(r => !fremd(r)), mitAlt = basis.map(r => !!r.mit).join(); routes = basis; planNr++;
  basis.forEach(r => plan(r, r.nr));
  let s = sicht.length && filterAn() ? pflichtRoute(sicht, alt) : null;
  const bleibt = fahrt?.log.length && (key === 'P' || fahrt.pf); // unterwegs verschwindet die gefahrene Route nicht
@@ -1285,6 +1286,7 @@ function renderRoutes() {
   <div class="note">${abOf(r) ? 'Restliche Fahrzeit' : 'Fahrzeit'} ${fmtMin(r.rest)}${r.akku ? '' : ' ohne Laden'}${r.stops.length && !nurFrei(r) ? ' + ' + Math.round(r.stops.reduce((s, x) => s + x.dk, 0)) + ' km Umwege (' + fmtMin(r.stops.reduce((s, x) => s + x.dm, 0)) + ')' : ''}${r.akku ? ' + ' + fmtMin(r.chg) + ' Laden' : ''} · ${new Set(inCorr(r).map(x => x.id)).size} Supercharger im Korridor${r.meas === 'läuft' ? ' · Umwege werden gemessen …' : r.meas === 'fehlt' ? ' · Umwege teils nur geschätzt' : ''}</div>
   ${r.kost.mit < r.kost.n ? `<div class="note">Preis bekannt für ${r.kost.mit} von ${r.kost.n} Ladestopps. Fehlende kannst du eintragen, wenn du den Stopp antippst.</div>` : ''}
   ${(r.strikt || r.voll) && nur.sucht ? '<div class="note">Eine bessere Strecke wird gesucht …</div>' : ''}${r.pflicht || r.strikt ? (r.ohne.length ? `<div class="warn">${ohneText(r)}</div>` : `<div class="gut">${r.stops.length ? 'Jeder Stopp erfüllt alle deine Präferenzen.' : 'Kein Stopp nötig.'}</div>`) + (r.strikt ? '<div class="note">Eigene Strecke über passende Supercharger, auch mit großem Umweg. Er steckt schon in Kilometern und Fahrzeit.</div>' : `<div class="note">${routes[platz(r.wie)].mit ? '' : `Strecke wie „${RN[platz(r.wie)]}“. `}Für passende Supercharger fährt sie bis zu ${S.pumw} km Umweg je Stopp, einstellbar unter „Präferenzen“.</div>`) : ''}
+  ${spanneTipp(r)}
   ${r.spar == null ? '' : `<div class="note">${r.spar > 0 ? `Mit „Schnell“ zusammengelegt, das nur ${fmtMin(r.spar)} schneller wäre.` : 'Mit „Schnell“ zusammengelegt, das nicht schneller wäre.'}</div>`}
   ${r.weit ? `<div class="warn">${r.hint}. Auf den zu langen Etappen gibt es keinen passenden Supercharger.${r.akku ? '' : ' Prüfe, ob dein Akku so weit reicht.'}</div>` : r.hint ? `<div class="note">${r.hint}</div>` : ''}
   ${r.warn.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
@@ -1298,6 +1300,37 @@ function ohneText(r) { // selbst gewählte Stopps nicht mit fehlenden Chargern b
  const satz = (l, grund) => l.length ? `${l.length === 1 ? 'Stopp ' + l[0] + ' erfüllt' : 'Die Stopps ' + l.join(', ') + ' erfüllen'} nicht alles: ${grund}` : '', selbst = j => r.stops[j - 1].pinned;
  const nr = l => l.map(j => j + logVon(r).length);
  return [satz(nr(r.ohne.filter(j => !selbst(j))), `Mit ${r.akku ? 'deinem Akkustand, ' : ''}höchstens ${S.gapmax} km Abstand und höchstens ${S.pumw} km Umweg gibt es dort keinen passenden Charger.`), satz(nr(r.ohne.filter(selbst)), 'von dir selbst gewählt.')].filter(Boolean).join(' ');
+}
+/* Käme die Route mit 10 bis 20 % größerer Spanne an (mehr) passende Supercharger? Rechnet auf einer Kopie, die Route selbst bleibt, wie sie ist */
+let planNr = 0; // zählt Neuplanungen: Das Ergebnis gilt nur für den aktuellen Plan
+function mehrSpanne(r) {
+ if (!filterAn() || nurFrei(r) || r.meas === 'läuft' || r.stops.every(s => matches(byId.get(s.id)))) return null;
+ if (r.sp?.nr === planNr) return r.sp.v;
+ const {gapmin, gapmax} = S, ri = r.pflicht ? 'P' : r.nr, z10 = v => Math.round(v / 10) * 10;
+ const probe = (a, b) => {
+  S.gapmin = a; S.gapmax = b;
+  try {
+   const rt = {...r, pflicht: true, _k: null}; plan(rt, ri, pflichtKette(rt, ri)); rt.ohne = ohneVon(rt);
+   const km = [abOf(rt)?.km || 0, ...rt.stops.map(s => s.km), rt.dist].map(Math.round);
+   return {a, b, rt, ja: rt.stops.filter(s => matches(byId.get(s.id))), drin: s => {const j = rt.stops.indexOf(s) + 1; return km[j] - km[j - 1] >= a && km[j] - km[j - 1] <= b && km[j + 1] - km[j] <= b}};
+  } finally {S.gapmin = gapmin; S.gapmax = gapmax}
+ };
+ // Besser als die Route und als dieselbe Rechnung in der jetzigen Spanne: Sonst läge es nicht am Abstand
+ const jetzt = probe(gapmin, gapmax), da = new Set([...jetzt.rt.stops, ...r.stops].map(s => s.id)), ohne = Math.min(jetzt.rt.ohne.length, ohneVon(r).length), ja = Math.max(jetzt.ja.length, r.stops.length - ohneVon(r).length); let v = null;
+ for (const d of [.1, .15, .2]) {
+  const lo = Math.max(GAP0, z10(gapmin * (1 - d))), hi = Math.min(GAP1, z10(gapmax * (1 + d)));
+  const l = [[gapmin, hi], [lo, gapmax], [lo, hi]].filter(([a, b], i) => i < 2 ? a < gapmin || b > gapmax : a < gapmin && b > gapmax).map(([a, b]) => probe(a, b));
+  for (const x of l) x.neu = x.ja.filter(s => !da.has(s.id) && x.drin(s));
+  const gut = l.filter(x => x.neu.length && x.rt.warn.length <= jetzt.rt.warn.length && x.ja.length >= ja && x.rt.ohne.length <= ohne && (x.ja.length > ja || x.rt.ohne.length < ohne));
+  if (gut.length) {const zwei = x => x.a < gapmin && x.b > gapmax; v = gut.sort((x, y) => zwei(x) - zwei(y) || prefWert(x.rt) - prefWert(y.rt))[0]; break} // kleinste Erweiterung, die reicht: möglichst nur eine Grenze ändern
+ }
+ r.sp = {nr: planNr, v}; return v;
+}
+function spanneTipp(r) {
+ const v = mehrSpanne(r); if (!v) return '';
+ const l = v.neu.map(s => {const c = byId.get(s.id), was = S.fam.filter(k => AMK[k] && c.a[k] <= S.rad).map(k => esc(AMK[k][1].replace(/ \(.*/, ''))).join(', ');
+  return `<button type="button" class="link" data-open="${c.id}">${esc(c.n)}</button> (${was ? was + ', ' : ''}km ${Math.round(s.km)}, ${umweg({...s, dk: s.mess ? s.dk : null})})`});
+ return `<div class="tipp"><b>Mit ${v.a}–${v.b} km statt ${S.gapmin}–${S.gapmax} km Abstand</b> ${l.length === 1 ? 'passt auf dieser Strecke auch dieser Stopp' : 'passen auf dieser Strecke auch diese Stopps'} zu deinen Präferenzen: ${l.join('; ')}. Den Abstand änderst du unter „Einstellungen“.</div>`;
 }
 const isPause = s => s.min != null && s.min < 1; // Stopp nur wegen des Höchstabstands, Akku reicht
 function timeline(r, i) {
