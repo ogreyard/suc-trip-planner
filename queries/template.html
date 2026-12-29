@@ -1194,12 +1194,12 @@ function renderMap() {
  routes.forEach((r, i) => {if (i !== active && !weg(r)) L.polyline(r.pts, {color: RC[i], weight: 5 * g, opacity: .6}).on('click', () => {active = i; renderAll()}).addTo(routeLayer)});
  if (routes[active]) L.polyline(routes[active].pts, {color: RC[active], weight: 7 * g, opacity: 1}).addTo(routeLayer);
  renderBand();
- const corrIds = new Set(routes.filter(r => !weg(r)).flatMap(r => inCorr(r).map(x => x.id)));
+ const corrIds = new Set(routes.filter(r => !weg(r)).flatMap(r => inCorr(r).map(x => x.id))), stoppIds = new Set(routes.filter(r => !weg(r)).flatMap(r => r.stops.map(s => s.id)));
  let n = 0;
  for (const c of SC) {
   const m = markers.get(c.id), voll = matches(c), ok = voll || !fil, inc = corrIds.has(c.id);
   if (voll) n++;
-  if (!aufKarte(c)) {scLayer.removeLayer(m); continue}
+  if (!aufKarte(c) || stoppIds.has(c.id)) {scLayer.removeLayer(m); continue} // am Ladestopp steht schon das Stopp-Schild
   if (!scLayer.hasLayer(m)) scLayer.addLayer(m);
   m.setStyle({fillColor: ok ? F.sc : F.off, color: F.mk, weight: 1.5 * g, fillOpacity: inc ? 1 : routes.length ? .5 : ok ? .9 : .7, opacity: inc || !routes.length ? 1 : .6});
   m.setRadius(g * (inc ? (ok ? 9 : 7) : routes.length ? 5 : 6));
