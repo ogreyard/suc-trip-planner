@@ -16,8 +16,8 @@
 /* Schrift Archivo (Lizenz: fonts/OFL.txt), selbst ausgeliefert, damit nichts bei Google geladen wird */
 @font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Archivo;font-weight:400 800;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light;--bg:#fbfcfd;--panel:#eef1f5;--line:#d5dbe3;--ink:#2d3642;--mute:#5d6876;--acc:#c5d5e8;--acc2:#e6edf5;--accs:#6b8bb0;--acct:#44638a;--on:#223044;--warn:#96484d;--ico:#5b7089;--A:#7f9fcb;--B:#b59ac8;--C:#dea983;--chg:#97c9a3;--chgi:#1f5535;--sc:#d78f95;--off:#c2c8d0;--mk:#fff;--end:#4b5768;--z:.9}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b1f25;--panel:#272d35;--line:#3c444f;--ink:#e4e8ed;--mute:#a7b0bb;--acc:#a8c0dc;--acc2:#2b3643;--accs:#8fadd0;--acct:#a8c0dc;--warn:#e6a9ac;--ico:#a9bace;--A:#93b2dc;--B:#c5aed6;--C:#e6b793;--chg:#8fc49d;--chgi:#17402a;--sc:#dd9ea3;--off:#5d6671;--mk:#2a3038;--end:#d5dbe3;}
+:root{color-scheme:light;--bg:#fbfcfd;--panel:#eef1f5;--line:#d5dbe3;--ink:#2d3642;--mute:#5d6876;--acc:#c5d5e8;--acc2:#e6edf5;--accs:#6b8bb0;--acct:#44638a;--on:#223044;--warn:#96484d;--ico:#5b7089;--A:#7f9fcb;--B:#b59ac8;--C:#dea983;--chg:#97c9a3;--chgi:#1f5535;--sc:#d78f95;--sn:#a08a5c;--off:#c2c8d0;--mk:#fff;--end:#4b5768;--z:.9}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1f25;--panel:#272d35;--line:#3c444f;--ink:#e4e8ed;--mute:#a7b0bb;--acc:#a8c0dc;--acc2:#2b3643;--accs:#8fadd0;--acct:#a8c0dc;--warn:#e6a9ac;--ico:#a9bace;--A:#93b2dc;--B:#c5aed6;--C:#e6b793;--chg:#8fc49d;--chgi:#17402a;--sc:#dd9ea3;--sn:#cbb482;--off:#5d6671;--mk:#2a3038;--end:#d5dbe3;}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif}
@@ -272,18 +272,18 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <div class="rk"><h2>Routenoptionen</h2><button type="button" id="rinfo" aria-label="Was bedeuten die Routen?" aria-expanded="false" aria-controls="rtip" aria-describedby="rtip">i</button>
    <div id="rtip" role="tooltip">
     <p><i class="dot" style="background:var(--A)"></i><b>Schnell:</b> die schnellste Route. Präferenzen zählen kaum. Ist eine der beiden folgenden höchstens 5 Minuten langsamer, siehst du nur die.</p>
-    <p><i class="dot" style="background:var(--D)"></i><b>Schnell mit Präf:</b> lädt mindestens einmal an einem passenden Supercharger und fährt dafür nur kleine Umwege. Die übrigen Stopps passen nicht.</p>
-    <p><i class="dot" style="background:var(--B)"></i><b>Nur Präf:</b> lädt ausschließlich an passenden Superchargern, auch mit großem Umweg. Geht das schon ohne großen Umweg, gibt es nur diese.</p>
+    <p><i class="dot" style="background:var(--D)"></i><b>Schnell mit Präf:</b> lädt mindestens einmal an einem passenden Charger und fährt dafür nur kleine Umwege. Die übrigen Stopps passen nicht.</p>
+    <p><i class="dot" style="background:var(--B)"></i><b>Nur Präf:</b> lädt ausschließlich an passenden Chargern, auch mit großem Umweg. Geht das schon ohne großen Umweg, gibt es nur diese.</p>
     <p><i class="dot" style="background:var(--E)"></i><b>Kurz:</b> die Alternative mit den wenigsten Kilometern, wenn sie kürzer ist als alle anderen Routen.</p>
     <p><i class="dot" style="background:var(--C)"></i><b>Alt 1</b> und <i class="dot" style="background:var(--E);margin-right:5px"></i><b>Alt 2:</b> weitere Strecken zum Ziel. Präferenzen zählen kaum.</p>
     <p>Von links nach rechts nach Gesamtdauer sortiert, Laden eingerechnet.</p>
    </div></div>
   <div id="routes"><div class="mut">Ziel eingeben (ohne Start gilt dein aktueller Standort), dann „Routen berechnen“.</div></div>
-  <div class="note" style="margin-top:20px">DE, AT, CH/LI, FR, IT, BE, NL, LU, DK, PL, CZ · <span id="cnt"></span> Supercharger · Datenstand __STAMP__<br>Preise: Ad-hoc-Preise von Tesla für DE (Mobilithek) und NL (NDW), ohne Gewähr. Als Tesla-Fahrer zahlst du in der Regel weniger.</div>
+  <div class="note" style="margin-top:20px">DE, AT, CH/LI, FR, IT, BE, NL, LU, DK, PL, CZ · <span id="cnt"></span> · Datenstand __STAMP__<br>Preise: Ad-hoc-Preise von Tesla für DE (Mobilithek) und NL (NDW), ohne Gewähr. Als Tesla-Fahrer zahlst du in der Regel weniger.</div>
  </section>
 
  <section class="tab" id="t-filter">
-  <div class="note" style="margin-top:0">Was dir wichtig ist. „Nur Präf“ lädt ausschließlich an passenden Superchargern, auch wenn das ein großer Umweg ist. „Schnell mit Präf“ nimmt sie, soweit der Umweg klein bleibt. Die übrigen Routen achten kaum darauf.</div>
+  <div class="note" style="margin-top:0">Was dir wichtig ist. „Nur Präf“ lädt ausschließlich an passenden Chargern, auch wenn das ein großer Umweg ist. „Schnell mit Präf“ nimmt sie, soweit der Umweg klein bleibt. Die übrigen Routen achten kaum darauf.</div>
   <h2>In der Nähe (Fußweg)</h2>
   <div><label for="rad">Umkreis: <b id="radv"></b> m</label><input type="range" id="rad" min="100" max="500" step="50" value="300"></div>
   <div class="fld suche"><label for="famq">Suchen</label><input type="text" id="famq" placeholder="z. B. Starbucks oder Bäckerei" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="famx" aria-label="Suche leeren" title="Suche leeren" hidden>×</button></div>
@@ -291,11 +291,11 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <div id="fam"></div>
   <div class="row" style="margin-top:8px"><label class="sw" style="margin:0"><input type="radio" name="mode" value="any" checked> eins davon reicht</label><label class="sw" style="margin:0"><input type="radio" name="mode" value="all"> möglichst alle</label></div>
   <h2>Station</h2>
-  <div><label for="minst">Mindestens <b id="minstv"></b> Stalls</label><input type="range" id="minst" min="0" max="24" step="2" value="0"></div>
+  <div><label for="minst">Mindestens <b id="minstv"></b> Stalls oder Ladepunkte</label><input type="range" id="minst" min="0" max="24" step="2" value="0"></div>
   <div class="chips" id="fst"></div>
   <h2>Umweg bei „Schnell mit Präf“</h2>
   <div><label for="pumw">Höchstens <b id="pumwv"></b> km Umweg je Ladestopp</label><input type="range" id="pumw" min="2" max="30" step="2" value="10"></div>
-  <div class="note" style="margin-top:0">So weit fährt „Schnell mit Präf“ zusätzlich, um an einem passenden Supercharger zu laden. „Nur Präf“ kennt keine Grenze.</div>
+  <div class="note" style="margin-top:0">So weit fährt „Schnell mit Präf“ zusätzlich, um an einem passenden Charger zu laden. „Nur Präf“ kennt keine Grenze.</div>
   <div class="row" style="margin-top:14px"><button id="freset">Präferenzen zurücksetzen</button><span class="mut" id="fcount"></span></div>
  </section>
 
@@ -317,7 +317,8 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
    <div class="note" id="planinfo"></div>
   </div>
   <h2 id="netzt" style="margin-top:28px">Ladenetz</h2>
-  <div class="note" style="margin-top:0">Von diesen Netzen zeigt die Karte Ladestationen und plant der Planer Stopps. Mindestens eines bleibt eingeschaltet.</div>
+  <div class="note" style="margin-top:0">Von diesen Netzen zeigt die Karte Ladestationen und plant der Planer Stopps. Mindestens eines bleibt eingeschaltet.<br>Bei anderen Netzen als Tesla zählen nur Standorte mit mindestens zwei Ladepunkten ab 150 kW, ohne Preise. In Italien, Polen und Tschechien fehlen viele, in der Schweiz alle.</div>
+  <div class="row" id="netzm" style="margin-top:12px"></div>
   <div class="chips" id="netz" style="margin-top:12px" role="group" aria-labelledby="netzt"></div>
   <div data-dienst="tomtom" hidden>
    <h2 style="margin-top:28px">Fahrweise</h2>
@@ -339,14 +340,15 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
   <!-- Name, Anschrift und E-Mail stehen nur im Bild; bei Änderungen impressum.png ersetzen -->
   <p><img src="impressum.png" id="impbild" width="359" height="96" alt="Name, Anschrift und E-Mail-Adresse des Anbieters"></p>
   <h3>Über dieses Angebot</h3>
-  <p>Die Nutzung ist derzeit kostenlos und werbefrei, Einnahmen werden damit nicht erzielt. Eine spätere gewerbliche Nutzung ist möglich. Es besteht keine Verbindung zu Tesla, Inc. „Tesla“ und „Supercharger“ sowie die Namen der Restaurants und Geschäfte sind Marken ihrer Inhaber und dienen nur der Beschreibung.</p>
+  <p>Die Nutzung ist derzeit kostenlos und werbefrei, Einnahmen werden damit nicht erzielt. Eine spätere gewerbliche Nutzung ist möglich. Es besteht keine Verbindung zu Tesla, Inc. oder anderen Ladeanbietern. „Tesla“ und „Supercharger“ sowie die Namen der Ladenetze, Restaurants und Geschäfte sind Marken ihrer Inhaber und dienen nur der Beschreibung.</p>
   <h3>Haftung für Inhalte</h3>
   <p>Die Angaben zu Ladestationen, Preisen, Öffnungszeiten, Orten in der Nähe, Routen und Reichweiten stammen aus öffentlichen Quellen und eigenen Berechnungen. Sie können falsch, unvollständig oder veraltet sein. Bitte prüfe wichtige Angaben vor der Fahrt im Fahrzeug oder beim Anbieter. Bediene die Seite nicht während der Fahrt.</p>
   <h3>Haftung für Links</h3>
   <p>Diese Seite verlinkt auf Angebote anderer. Für deren Inhalte sind allein die jeweiligen Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden solche Links umgehend entfernt.</p>
   <h3>Quellen und Urheberrecht</h3>
   <ul>
-   <li>Ladestationen: <a href="https://supercharge.info" target="_blank" rel="noopener">supercharge.info</a></li>
+   <li>Tesla Supercharger: <a href="https://supercharge.info" target="_blank" rel="noopener">supercharge.info</a></li>
+   <li>Andere Ladenetze, bearbeitet: <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html" target="_blank" rel="noopener">Bundesnetzagentur.de</a> (Deutschland, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>), NDW (Niederlande, CC0), <a href="https://transport.data.gouv.fr" target="_blank" rel="noopener">transport.data.gouv.fr</a>, Base nationale des IRVE (Frankreich, Licence Ouverte 2.0), OpenStreetMap-Mitwirkende (Österreich, Belgien, Dänemark, Italien, Luxemburg, Polen, Tschechien). Stand: __NETZSTAND__. Die daraus erzeugten Dateien unter „netze/“ stehen unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</li>
    <li>Orte in der Nähe und Straßendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, Lizenz ODbL</li>
    <li>Preise: Mobilithek (Deutschland), NDW (Niederlande)</li>
    <li>Karte: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, Daten von OpenStreetMap</li>
@@ -386,10 +388,10 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
  <div class="kopf"><h2 id="hilfet">Willkommen beim <span style="white-space:nowrap">Stromstop-Planer</span></h2><button type="button" data-zu aria-label="Schließen">✕</button></div>
  <div class="text">
   <ul class="hl">
-   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l9-12.5h-6.500z"/></svg><div><b>Nur Tesla Supercharger</b>Andere Ladesäulen kommen im Planer nicht vor.</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l9-12.5h-6.500z"/></svg><div><b>Tesla Supercharger und andere Netze</b>Voreingestellt sind nur Supercharger. Weitere Ladenetze mit mindestens 150 kW schaltest du unter <button type="button" class="link" data-zu="opt">Einstellungen</button> bei „Ladenetz“ ein.</div></li>
    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.300 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><div><b>Routen nach deinen Präferenzen</b>Was soll es am Ladestopp geben, zum Beispiel Restaurant, Café oder WC? Das stellst du unter <button type="button" class="link" data-zu="filter">Präferenzen</button> ein.</div></li>
    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a8.500 8.500 0 1 1 16 0M12 15l4-5M12 15h.01"/></svg><div><b>Nach Kilometern oder Verbrauch</b>Du gibst vor, nach wie vielen Kilometern du laden willst, oder lässt Akku und Verbrauch mitrechnen. Beides steht unter Einstellungen bei <button type="button" class="link" data-zu="opt">Fahrzeug &amp; Laden</button>.</div></li>
-   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></svg><div><b>Stopps tauschen, Infos ansehen</b>Zu jedem Ladestopp findest du in der Route Alternativen. Tippe auf der Karte auf einen Supercharger, um Preise und Angebote in der Nähe zu sehen.</div></li>
+   <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></svg><div><b>Stopps tauschen, Infos ansehen</b>Zu jedem Ladestopp findest du in der Route Alternativen. Tippe auf der Karte auf einen Charger, um Preise und Angebote in der Nähe zu sehen.</div></li>
    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500h.01M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19z"/></svg><div><b>Hilfe</b>Mit „?“ oben rufst du diese Seite jederzeit wieder auf.</div></li>
   </ul>
   <p class="note">Hamburg–München ist nur ein Beispiel. Trag einfach deinen eigenen Start und dein Ziel ein.</p>
@@ -407,7 +409,7 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
  <div id="busy"><span id="busyt">Berechne Routen …</span></div>
 </div>
 <button type="button" id="griff" aria-label="Panel größer oder kleiner" title="Ziehen oder tippen"></button>
-<section id="info" aria-label="Infos zum ausgewählten Supercharger" hidden><div id="infoi"><div id="gmap"></div><div id="infot"></div></div></section>
+<section id="info" aria-label="Infos zum ausgewählten Charger" hidden><div id="infoi"><div id="gmap"></div><div id="infot"></div></div></section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -416,8 +418,11 @@ document.documentElement.dataset.theme=t!=='auto'?t:matchMedia('(prefers-color-s
 <script src="config.js"></script>
 <script>
 {
-const SC = /*__DATA__*/[];
-const byId = new Map(SC.map(c => [c.id, c]));
+const TESLA = /*__DATA__*/[]; // Supercharger, immer dabei; andere Ladenetze lädt netzLaden() erst bei Bedarf
+const NETZE = [['tesla', 'Tesla', TESLA.length], .../*__NETZE__*/[]]; // [Schlüssel, Name, Standorte]
+const NETZN = Object.fromEntries(NETZE);
+let SC = TESLA; // Charger der eingeschalteten Netze
+const byId = new Map(TESLA.map(c => [c.id, c])); // alle geladenen Charger
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const LS = {get(k, d){try{const v = localStorage.getItem('scrp.' + k); return v == null ? d : JSON.parse(v)}catch(e){return d}}, set(k, v){try{localStorage.setItem('scrp.' + k, JSON.stringify(v))}catch(e){}}};
@@ -529,7 +534,7 @@ const handy = matchMedia('(max-width:640px) and (orientation:portrait)'); // wie
 const gr = () => !handy.matches ? 1 : map.getZoom() < 8 ? .55 : .8; // Punkte und Linien auf dem Handy kleiner, herangezoomt wieder etwas größer
 const TT = String(window.STROMSTOP?.tomtom || '').trim(); // TomTom-Schlüssel aus config.js; leer = OSRM
 $$('[data-dienst]').forEach(e => {e.hidden = e.dataset.dienst !== (TT ? 'tomtom' : 'osrm')});
-const att = '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · Daten &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Charger: <a href="https://supercharge.info">supercharge.info</a> · Routing: ' + (TT ? '&copy; TomTom' : 'OSRM');
+const att = '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> · Daten &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Charger: <a href="https://supercharge.info">supercharge.info</a> u. a. · Routing: ' + (TT ? '&copy; TomTom' : 'OSRM');
 // Vektorkarten von OpenFreeMap, gezeichnet von MapLibre (braucht WebGL); Leaflet legt Route und Charger darüber
 const glGeht = !!L.maplibreGL && (() => {try {const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl'))} catch (e) {return false}})();
 if (glGeht) { // MapLibre übergeht die erste Größenmeldung nach dem Start; ändert sich die Karte genau davor, läge der Hintergrund sonst versetzt
@@ -578,26 +583,26 @@ map.createPane('band'); Object.assign(map.getPane('band').style, {zIndex: 350, o
 const bandR = L.svg({pane: 'band', padding: .4}), bandLayer = L.layerGroup().addTo(map);
 const routeLayer = L.layerGroup().addTo(map), scLayer = L.layerGroup().addTo(map), stopLayer = L.layerGroup().addTo(map), endLayer = L.layerGroup().addTo(map);
 const markers = new Map();
-for (const c of SC) {
- const m = L.circleMarker([c.la, c.lo], {radius: 5, weight: 1.5, color: cv('--mk'), fillColor: cv('--sc'), fillOpacity: 1});
+function marker(c) { // erst anlegen, wenn er gebraucht wird
+ let m = markers.get(c.id); if (m) return m;
+ m = L.circleMarker([c.la, c.lo], {radius: 5, weight: 1.5, fillOpacity: 1});
  m.on('click', e => {L.DomEvent.stopPropagation(e); openCharger(c.id)});
- m.bindTooltip(c.n, {direction: 'top', offset: [0, -6]});
- m.addTo(scLayer); markers.set(c.id, m);
+ m.bindTooltip(esc(c.n), {direction: 'top', offset: [0, -6]});
+ markers.set(c.id, m); return m;
 }
-$('#cnt').textContent = SC.length;
 function renderLegend() {
- $('#legend').innerHTML = (hervAn() ? `<span><i class="dot" style="background:var(--hi);box-shadow:0 0 0 2px var(--hir),0 0 0 3px #0003"></i>erfüllt alles</span>` + (prefs(SC[0]).length > 1 ? `<span><i class="dot" style="background:var(--hit)"></i>teilweise</span>` : '') + `<span class="lx"><i class="dot" style="background:var(--off)"></i>andere</span>` : `<span class="lx"><i class="dot" style="background:var(--sc)"></i>Supercharger</span>`) + routes.map((r, i) => weg(r) ? '' : `<span><i class="dot" style="background:${RC[i]}"></i>${RN[i]}</span>`).join('') + (routes.length ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt leg" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Ladestopp</span>${routes.some(r => r.stops.some(s => unvoll(byId.get(s.id)))) ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt leg gelb" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Stopp erfüllt nicht alles</span>` : ''}<span class="lb"><i class="dot band-l" style="background:${RC[active]}"></i>Bereich für Stopps (${S.gapmin}–${S.gapmax} km)</span>` : '');
+ $('#legend').innerHTML = (hervAn() ? `<span><i class="dot" style="background:var(--hi);box-shadow:0 0 0 2px var(--hir),0 0 0 3px #0003"></i>erfüllt alles</span>` + (prefs(TESLA[0]).length > 1 ? `<span><i class="dot" style="background:var(--hit)"></i>teilweise</span>` : '') + `<span class="lx"><i class="dot" style="background:var(--off)"></i>andere</span>` : (S.netz.includes('tesla') ? `<span class="lx"><i class="dot" style="background:var(--sc)"></i>Supercharger</span>` : '') + (andere().length ? `<span class="lx"><i class="dot" style="background:var(--sn)"></i>${andere().length === 1 ? esc(NETZN[andere()[0]]) : 'Andere Netze'}</span>` : '')) + routes.map((r, i) => weg(r) ? '' : `<span><i class="dot" style="background:${RC[i]}"></i>${RN[i]}</span>`).join('') + (routes.length ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt leg" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Ladestopp</span>${routes.some(r => r.stops.some(s => unvoll(byId.get(s.id)))) ? `<span style="display:inline-flex;align-items:center;gap:6px"><svg class="ic bolt leg gelb" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC.bolt}"/></svg>Stopp erfüllt nicht alles</span>` : ''}<span class="lb"><i class="dot band-l" style="background:${RC[active]}"></i>Bereich für Stopps (${S.gapmin}–${S.gapmax} km)</span>` : '');
  $('#legend').style.display = routes.length || innerWidth > 1000 ? '' : 'none';
 }
 
 /* ---------- Präferenzen ---------- */
-const hervAn = () => S.herv && filterAn(); // Karte: Präferenzen grün, andere grau; sonst alle Supercharger rot
+const hervAn = () => S.herv && filterAn(); // Karte: Präferenzen grün, andere grau; sonst alle Charger in der Farbe ihres Netzes
 const filterAn = () => !!(S.fam.length || S.fst.length || S.minst > 0);
 // Jede Präferenz einzeln: [Name, erfüllt?]
 function prefs(c) {
  const nah = k => c.a[k] != null && c.a[k] <= S.rad, o = [];
  if (S.fam.length) S.mode === 'all' ? S.fam.forEach(k => o.push([AMK[k]?.[1] || k, nah(k)])) : o.push([S.fam.map(k => AMK[k]?.[1] || k).join(' oder '), S.fam.some(nah)]);
- if (S.minst > 0) o.push(['mind. ' + S.minst + ' Stalls', c.st >= S.minst]);
+ if (S.minst > 0) o.push(['mind. ' + S.minst + ' Stalls oder Ladepunkte', c.st >= S.minst]);
  for (const [k, n] of ST) if (S.fst.includes(k)) o.push([n, !!{v4: c.v4, sol: c.sol, trl: c.trl, acc: c.acc, h24: !c.h, tesla: !c.oth}[k]]);
  return o;
 }
@@ -610,9 +615,10 @@ function quality(c) {
  const food = FOOD.some(k => c.a[k] != null && c.a[k] <= r) ? 1 : 0;
  const wc = (c.a.wc != null && c.a.wc <= r) || food || c.a.lounge != null ? 1 : 0;
  const fam = S.fam.length ? S.fam.filter(k => c.a[k] != null && c.a[k] <= r).length / S.fam.length : 0;
- return 0.28 * Math.min(c.st, 20) / 20 + 0.08 * (c.v4 ? 1 : 0) + 0.18 * food + 0.08 * wc + 0.12 * fam + (c.a.lounge != null ? 0.05 : 0);
+ return 0.28 * Math.min(c.st, 20) / 20 + 0.08 * (c.v4 || c.netz && c.kw >= 300 ? 1 : 0) + 0.18 * food + 0.08 * wc + 0.12 * fam + (c.a.lounge != null ? 0.05 : 0)
+  - (c.netz ? (c.st < 4 ? .12 : 0) + (c.kw < 200 ? .06 : 0) : 0); // andere Netze: wenige Ladepunkte sind oft belegt, 150 kW dauert länger
 }
-const fmtScore = c => Math.round(quality(c) / (S.fam.length ? .79 : .67) * 100) // bestmöglicher Wert = 100;
+const fmtScore = c => Math.round(Math.max(0, quality(c)) / (S.fam.length ? .79 : .67) * 100) // bestmöglicher Wert = 100;
 
 const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '').replace(/([aou])e/g, '$1'); // „mcdonalds“ findet McDonald's, „backerei“ und „baeckerei“ Bäckerei
 const FAMTXT = Object.fromEntries(AM.map(a => [a[0], [norm(a[1]), norm(GRP.find(g => g[0] === a[3])?.[1] || '')]]));
@@ -639,17 +645,64 @@ function buildFilterUI() {
  $('#rad').value = S.rad; $('#minst').value = S.minst; $('#pumw').value = S.pumw;
 }
 $('#fam').onclick = e => {const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k; S.fam = S.fam.includes(k) ? S.fam.filter(x => x !== k) : [...S.fam, k]; changed()};
-/* Ladenetze: bisher gibt es nur Daten für Tesla. Ein weiteres Netz braucht eigene Standortdaten und einen Filter in corridor() und aufKarte(). */
-const NETZE = [['tesla', 'Tesla']];
+/* Ladenetze: Tesla steckt in der Seite, jedes andere Netz in netze/<Schlüssel>.json (gebaut von netze_planer.py) */
 S.netz = NETZE.map(n => n[0]).filter(k => [].concat(S.netz).includes(k)); if (!S.netz.length) S.netz = [NETZE[0][0]];
-function netzUI() {$('#netz').innerHTML = NETZE.map(([k, n]) => {const an = S.netz.includes(k); return `<button type="button" class="chip${an ? ' on' : ''}" data-k="${k}" aria-pressed="${an}">${ic('bolt')}${n}</button>`}).join('')}
+const andere = () => S.netz.filter(k => k !== 'tesla');
+const netzDa = new Set(['tesla']), netzLauf = new Map(); // geladen, gerade unterwegs
+let netzAlle = false, netzNr = 0;
+function netzUI() {
+ const l = NETZE.filter(([k], i) => netzAlle || i < 13 || k === 'sonst' || S.netz.includes(k)), mehr = NETZE.length - l.length;
+ $('#netz').innerHTML = l.map(([k, n, z]) => {const an = S.netz.includes(k); return `<button type="button" class="chip${an ? ' on' : ''}" data-k="${k}" aria-pressed="${an}"${netzLauf.has(k) ? ' aria-busy="true"' : ''}>${ic('bolt')}${esc(n)}<span class="c">${netzLauf.has(k) ? 'lädt …' : z}</span></button>`}).join('');
+ $('#netzm').innerHTML = (mehr || netzAlle ? `<button type="button" class="sm" data-n="mehr">${netzAlle ? 'Weniger zeigen' : mehr + ' weitere zeigen'}</button>` : '') + (S.netz.length < NETZE.length ? '<button type="button" class="sm" data-n="alle">Alle einschalten</button>' : '') + (andere().length ? '<button type="button" class="sm" data-n="tesla">Nur Tesla</button>' : '');
+}
+const FELD = ['id', 'l', 'la', 'lo', 'st', 'kw', 'city', 'street', 'zip', 'h', 'o', 'ein', 'betr', 'a', 'p'];
+function netzLaden(k) { // holt ein Netz einmal; wirft, wenn es nicht zu bekommen ist
+ if (netzDa.has(k)) return Promise.resolve();
+ if (!netzLauf.has(k)) netzLauf.set(k, fetch(`netze/${k}.json`).then(r => {if (!r.ok) throw new Error(r.status); return r.json()}).then(d => {
+  for (const z of d.stationen) {
+   const c = Object.fromEntries(FELD.map((f, i) => [f, z[i]])); c.netz = k; c.oth = true; // offen für alle E-Autos
+   c.n = [(k === 'sonst' ? c.betr.replace(/,? +(Entwicklungsgesellschaft )?(gGmbH|GmbH|mbH|AG|SE|eG|KG|SAS|SA|B\.?V\.?)(?![\wäöü]).*$/, '') : NETZN[k].replace(/ \(.*/, '')) || 'Ladestation', c.city].join(' ') + (c.street ? ' - ' + c.street : ''); c.qu = d.quelle[c.l];
+   byId.set(c.id, c);
+  }
+  netzDa.add(k);
+ }).finally(() => netzLauf.delete(k)));
+ return netzLauf.get(k);
+}
+// Lädt fehlende Netze und nimmt sie in Karte und Routen auf. Was sich nicht laden lässt, wird wieder ausgeschaltet
+async function netzHolen() {
+ const nr = ++netzNr, l = andere().filter(k => !netzDa.has(k)), p = l.map(netzLaden); if (l.length) netzUI();
+ const weg = (await Promise.allSettled(p)).flatMap((r, i) => r.status === 'rejected' ? [l[i]] : []); if (nr !== netzNr) return false;
+ if (weg.length) {
+  S.netz = S.netz.filter(k => !weg.includes(k)); if (!S.netz.length) S.netz = ['tesla'];
+  toast(`${weg.length > 2 ? weg.length + ' Ladenetze' : weg.map(k => NETZN[k]).join(' und ')} ließ${weg.length > 1 ? 'en' : ''} sich nicht laden. Bitte mit Internetverbindung noch einmal einschalten.`, 6000);
+ }
+ const an = new Set(S.netz); SC = andere().length ? [...[...byId.values()].filter(c => c.netz && an.has(c.netz)), ...(an.has('tesla') ? TESLA : [])] : TESLA; // Supercharger zuletzt, also auf der Karte obenauf
+ netzUI(); landUI(); standUI(); return true;
+}
+async function netzWahl(l) {
+ S.netz = NETZE.map(n => n[0]).filter(k => l.includes(k)); save(); netzUI(); if (!await netzHolen()) return; // inzwischen anders gewählt
+ const da = new Set(SC.map(c => c.id)); measRun++;
+ for (const [id, m] of markers) if (!da.has(id)) scLayer.removeLayer(m);
+ for (const k in pins) pins[k] = pins[k].filter(x => da.has(idVon(x))); // Stopps ausgeschalteter Netze
+ for (const r of new Set([...routes, nur.rt, ...nur.strecken.values()])) if (r) { // Charger an der Strecke neu suchen, gemessene Umwege behalten
+  const alt = new Map(r.all.map(x => [x.k, x])); corridor(r); r._k = null;
+  for (const x of r.all) {const a = alt.get(x.k); if (a) {x.dk = a.dk; x.dm = a.dm; x.fail = a.fail}}
+ }
+ if (curDetail && !da.has(curDetail)) abwaehlen();
+ changed();
+}
 $('#netz').onclick = e => {
  const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
  const neu = S.netz.includes(k) ? S.netz.filter(x => x !== k) : [...S.netz, k];
  if (!neu.length) return toast('Mindestens ein Ladenetz muss eingeschaltet bleiben.');
- S.netz = neu; netzUI(); changed();
+ netzWahl(neu);
 };
-netzUI();
+$('#netzm').onclick = e => {
+ const n = e.target.dataset.n; if (n === 'mehr') {netzAlle = !netzAlle; netzUI()}
+ if (n === 'alle') netzWahl(NETZE.map(x => x[0])); if (n === 'tesla') netzWahl(['tesla']);
+};
+function standUI() {$('#cnt').textContent = TESLA.length + ' Supercharger' + (andere().length ? ` und ${(SC.length - (S.netz.includes('tesla') ? TESLA.length : 0)).toLocaleString('de-DE')} Standorte anderer Netze` : '')}
+netzUI(); standUI();
 $('#fst').onclick = e => {const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.k; S.fst = S.fst.includes(k) ? S.fst.filter(x => x !== k) : [...S.fst, k]; changed()};
 
 $$('input[name=mode]').forEach(i => i.onchange = () => {S.mode = i.value; changed()});
@@ -730,6 +783,16 @@ map.on('contextmenu', e => {
 
 /* ---------- Geometrie ---------- */
 const hav = (a, b, c, d) => {const R = 6371, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180, dp = p2 - p1, dl = (d - b) * Math.PI / 180; const x = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x))};
+// Rasterfelder rund um die Strecke (mindestens 15 km), damit nicht jeder Charger Europas mit jedem Punkt verglichen wird
+const rasterZ = (la, lo) => Math.floor(la / .15) * 10000 + Math.floor(lo / .3);
+function streckenRaster(pts) {
+ const z = new Set(); let v = null;
+ for (let i = 0; i < pts.length; i++) {
+  const [a, b] = pts[i], [c, d] = pts[Math.max(0, i - 1)], n = Math.max(1, Math.ceil(Math.max(Math.abs(a - c) / .15, Math.abs(b - d) / .3)));
+  for (let t = 1; t <= n; t++) {const la = c + (a - c) * t / n, lo = d + (b - d) * t / n, k = rasterZ(la, lo); if (k === v) continue; v = k; for (let y = -1; y < 2; y++) for (let x = -1; x < 2; x++) z.add(rasterZ(la, lo) + y * 10000 + x)}
+ }
+ return z;
+}
 function corridor(rt) {
  const pts = rt.pts, n = pts.length, cum = new Float64Array(n);
  for (let i = 1; i < n; i++) cum[i] = cum[i - 1] + hav(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
@@ -737,9 +800,9 @@ function corridor(rt) {
  const ky = 110.57;
  let mnLa = 90, mxLa = -90, mnLo = 180, mxLo = -180;
  for (const p of pts) {mnLa = Math.min(mnLa, p[0]); mxLa = Math.max(mxLa, p[0]); mnLo = Math.min(mnLo, p[1]); mxLo = Math.max(mxLo, p[1])}
- const pad = 0.25, out = [], teil = (rt.ziele || []).map(z => z.km / scale); // Grenzen der Teilstrecken
+ const pad = 0.25, nah0 = SC.length > 2000 ? streckenRaster(pts) : null, out = [], teil = (rt.ziele || []).map(z => z.km / scale); // Grenzen der Teilstrecken
  for (const c of SC) {
-  if (c.la < mnLa - pad || c.la > mxLa + pad || c.lo < mnLo - pad * 1.6 || c.lo > mxLo + pad * 1.6) continue;
+  if (c.la < mnLa - pad || c.la > mxLa + pad || c.lo < mnLo - pad * 1.6 || c.lo > mxLo + pad * 1.6 || nah0 && !nah0.has(rasterZ(c.la, c.lo))) continue;
   const kx = 111.32 * Math.cos(c.la * Math.PI / 180), cx = c.lo * kx, cy = c.la * ky; let best = 1e9, bk = 0, g = 0; const nah = []; // je Teilstrecke der nächste Punkt: Wer hin und zurück fährt, kommt zweimal vorbei
   const ende = () => {const x = {id: c.id, km: bk * scale, off: Math.sqrt(best)}, v = nah.at(-1); if (x.off <= 15) {if (!v || x.km - v.km >= 15) nah.push(x); else if (x.off < v.off) nah[nah.length - 1] = x} best = 1e9};
   for (let i = 1; i < n; i++) {
@@ -757,6 +820,24 @@ function corridor(rt) {
 }
 const nurFrei = rt => !!rt.kette && !logVon(rt).length; // „Nur Präf“, solange kein Ladestopp erfasst ist; danach wird auf der gefahrenen Strecke weitergeplant
 const inCorr = rt => {if (rt._k !== S.corr) {rt._k = S.corr; rt._c = rt.all.filter(nurFrei(rt) ? x => rt.kette.includes(x.id) || matches(byId.get(x.id)) : x => x.off <= S.corr || (rt.pflicht || rt.strikt) && 2 * x.off <= S.pumw && matches(byId.get(x.id))); rt._m = new Map([...rt._c].reverse().map(x => [x.id, x]))} return rt._c};
+/* Engere Wahl für Planung und Umwegmessung: Mit vielen Netzen liegen Hunderte Charger an der Strecke. Je Abschnitt zählen dann die drei besten, passende zuerst;
+   feste Stopps und schon gemessene bleiben immer dabei, belegen aber ihren Platz, damit nicht nach jeder Messung neue nachrücken. Bei bis zu 80 Chargern (nur Tesla) sind es alle */
+const WAHL = 80;
+function wahl(rt) {
+ const l = inCorr(rt); if (l.length <= WAHL) return l;
+ if (rt._wl === l && rt._wn === planNr) return rt._w;
+ const fest = new Set([...Object.values(pins).flat(), ...Object.values(halt).flat(), ...(rt.halte || [])]), km = Math.max(12, rt.dist / (WAHL / 3)), fach = new Map(), gut = new Set();
+ for (const x of l) {
+  if (fest.has(x.k) || x.dk != null) gut.add(x);
+  if (x.fail || excl.has(x.id)) continue;
+  const c = byId.get(x.id), f = Math.floor(x.km / km), w = quality(c) - estKm(x.off) / 12; if (!fach.has(f)) fach.set(f, []); fach.get(f).push([x, w, filterAn() && matches(c)]);
+ }
+ for (const f of fach.values()) {
+  f.sort((a, b) => b[1] - a[1]); const p = f.filter(x => x[2]).slice(0, 2); // zwei passende, der Rest nach Ausstattung und Nähe
+  for (const x of [...p, ...f.filter(x => !p.includes(x)).slice(0, 3 - p.length)]) gut.add(x[0]);
+ }
+ rt._wl = l; rt._wn = planNr; return rt._w = l.filter(x => gut.has(x));
+}
 const idVon = k => parseInt(k); // Vorbeifahrt „123#2“ -> Charger 123
 const corrOf = (rt, id) => (inCorr(rt), rt._m.get(id));
 const estKm = off => off * 2 * 1.35; // nur bis zur Messung bzw. als Ersatz
@@ -812,7 +893,7 @@ function minAn(rt, i) {
 }
 let still = null; // Präferenzroute, die gerade nicht angezeigt wird: Ihre Umwege werden trotzdem gemessen, vielleicht passt danach ein Stopp
 const praefRoute = () => routes.find(r => r.pflicht) || still;
-const offen = rt => inCorr(rt).some(x => x.dk == null && !x.fail);
+const offen = rt => wahl(rt).some(x => x.dk == null && !x.fail);
 async function measure() {
  const run = ++measRun, zuerst = routes[active]?.pflicht ? routes[active].wie : routes[active]?.nr,
   order = routes.filter(r => !r.pflicht).sort((a, b) => (b.nr === zuerst) - (a.nr === zuerst)), max = order.length + 3;
@@ -821,7 +902,7 @@ async function measure() {
  let first = true;
  for (let q = 0; q < order.length; weiter(q), q++) {
   const rt = order[q];
-  const todo = inCorr(rt).filter(x => x.dk == null && !x.fail);
+  const todo = wahl(rt).filter(x => x.dk == null && !x.fail);
   if (!todo.length) {rt.meas = rt.meas === 'fehlt' ? 'fehlt' : 'ok'; continue}
   rt.meas = 'läuft'; renderRoutes();
   const at = k => {
@@ -909,7 +990,7 @@ let halt = {}; // Stopps vor einer selbst gewählten Alternative bleiben, wie si
 /* Route „Schnell mit Präf“: günstigste Kette aus Chargern, die alle Präferenzen erfüllen. Andere kommen nur hinein, wo es in der Spanne sonst nicht weitergeht. */
 function pflichtKette(rt, ri = 'P') {
  const A = akkuAn(), ab = abOf(rt), p0 = ab?.km || 0, muss = new Set([...(pins[ri] || []), ...(halt[ri] || [])]);
- const n = inCorr(rt).filter(x => !excl.has(x.id) && (muss.has(x.k) || nutzbar(rt, x) && x.km > p0 + 15 && rt.dist - x.km > 15) && x.km > p0 + (ab ? .5 : -1));
+ const n = wahl(rt).filter(x => !excl.has(x.id) && (muss.has(x.k) || nutzbar(rt, x) && x.km > p0 + 15 && rt.dist - x.km > 15) && x.km > p0 + (ab ? .5 : -1));
  const fest = n.filter(x => muss.has(x.k)).map(x => x.km), halb = x => A && x ? dkm(x) / 2 : 0;
  const etappe = (a, b) => { // Kosten von a nach b; a = null: Start, b = null: Ziel
   const von = a ? a.km : p0, bis = b ? b.km : rt.dist, d = bis - von;
@@ -937,7 +1018,7 @@ function pflichtRoute(basis, alt) {
  const l = basis.map(g => {
   const rt = {...g, mit: false, pflicht: true, name: 'Schnell mit Präf', wie: g.nr, _k: null, meas: alt?.pts === g.pts ? alt.meas : undefined};
   plan(rt, 'P', pflichtKette(rt));
-  if (!offen(rt)) rt.meas = inCorr(rt).some(x => x.fail) ? 'fehlt' : 'ok';
+  if (!offen(rt)) rt.meas = wahl(rt).some(x => x.fail) ? 'fehlt' : 'ok';
   rt.ohne = ohneVon(rt);
   const ids = [...logVon(rt), ...rt.stops].map(s => s.id), gut = ids.filter(id => byId.has(id) && matches(byId.get(id))).length;
   rt.treffer = gut > 0; rt.voll = gut > 0 && gut === ids.length; // ohne passenden Stopp ist sie nur „Schnell“, mit lauter passenden schon „Nur Präf“
@@ -948,7 +1029,7 @@ function pflichtRoute(basis, alt) {
 }
 function plan(rt, ri, kette = []) {
  const fest = (pins[ri] || []).map(idVon), fix = new Set(nurFrei(rt) ? kette.filter(k => fest.includes(idVon(k))) : pins[ri] || []), P = new Set(nurFrei(rt) ? kette : [...fix, ...(halt[ri] || []), ...kette]);
- const cands = inCorr(rt).filter(x => !excl.has(x.id) && (P.has(x.k) || nutzbar(rt, x)));
+ const cands = wahl(rt).filter(x => !excl.has(x.id) && (P.has(x.k) || nutzbar(rt, x)));
  const pinList = cands.filter(x => P.has(x.k));
  const A = akkuAn(), halb = x => A ? dkm(x) / 2 : 0; // ohne Akkurechnung zählt allein der Abstand entlang der Route
  const ab = abOf(rt), p0 = ab?.km || 0, n0 = logVon(rt).length;
@@ -965,13 +1046,13 @@ function plan(rt, ri, kette = []) {
    const lim = nextPin ? Math.min(reach, nextPin.km) : reach;
    const win = cands.filter(x => x.km > pos + 15 && x.km + halb(x) <= lim);
    if (!win.length) {
-    let any = inCorr(rt).filter(x => !excl.has(x.id) && x.km > pos + 15 && x.km + halb(x) <= lim);
+    let any = wahl(rt).filter(x => !excl.has(x.id) && x.km > pos + 15 && x.km + halb(x) <= lim);
     const ok = any.filter(x => !wrongSide(x)); if (ok.length) any = ok;
     if (!any.length && !A) { // im Höchstabstand liegt nichts: den nächsten danach nehmen
-     const weiter = inCorr(rt).filter(x => !excl.has(x.id) && x.km > reach && x.km <= ziel), n = weiter.find(x => !wrongSide(x)) || weiter[0];
+     const weiter = wahl(rt).filter(x => !excl.has(x.id) && x.km > reach && x.km <= ziel), n = weiter.find(x => !wrongSide(x)) || weiter[0];
      if (n && (n === nextPin || rt.dist - n.km >= 40)) any = [n]; else break;
     }
-    if (!any.length) {warn.push(`Ab km ${Math.round(pos)} ist innerhalb der Reichweite (${Math.round(reach - pos)} km) kein erfasster Supercharger im Korridor. Korridor vergrößern oder ${ab ? 'vor der Weiterfahrt mehr laden' : 'Start-SoC erhöhen'}. Führt die Strecke durch ein Nachbarland wie Spanien, Slowenien, die Slowakei oder Schweden, gibt es dort Supercharger, die hier nicht erfasst sind.`); break}
+    if (!any.length) {warn.push(`Ab km ${Math.round(pos)} ist innerhalb der Reichweite (${Math.round(reach - pos)} km) kein erfasster Charger im Korridor. Korridor vergrößern oder ${ab ? 'vor der Weiterfahrt mehr laden' : 'Start-SoC erhöhen'}. Führt die Strecke durch ein Nachbarland wie Spanien, Slowenien, die Slowakei oder Schweden, gibt es dort Charger, die hier nicht erfasst sind.`); break}
     win.push(...any);
    }
    // Erst Charger in der Spanne; gibt es dort keinen, den, der ihr am nächsten kommt
@@ -1114,9 +1195,17 @@ function nurKette(W, gut, proKm, bekannt, hoechst) {
  return [...o, ...W.slice(q)];
 }
 const WEIT = 1.5; // Gibt es keine Strecke innerhalb des Höchstabstands, darf „Nur Präf“ ihn bis zum Anderthalbfachen überschreiten, aber nie über 600 km
+// Mit weiteren Netzen passen oft Tausende: nur die rund um die Strecke, und je Feld einer Größe, bei der höchstens 250 übrig bleiben, den besten
+function nurWahl(W, l) {
+ if (!andere().length || l.length <= 250) return l;
+ const d = (a, b) => hav(a.la, a.lo, b.la, b.lo), lang = W.slice(1).reduce((s, p, i) => s + d(W[i], p), 0), um = Math.max(120, lang * .4);
+ l = l.filter(c => W.some((p, i) => i && d(W[i - 1], c) + d(c, p) - d(W[i - 1], p) < um)).map(c => [quality(c), c]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+ for (let g = .05; l.length > 250; g *= 1.25) {const da = new Set(); l = l.filter(c => {const k = Math.floor(c.la / g) + '|' + Math.floor(c.lo / g / 1.5); return !da.has(k) && da.add(k)})}
+ return l;
+}
 async function nurSuchen() {
  const lauf = ++nur.lauf, b = grundRouten()[0]; if (!b) return;
- const W = nurPunkte(b), fest = new Set(W.map(p => p.id)), gut = SC.filter(c => matches(c) && !excl.has(c.id) && !fest.has(c.id)), proKm = b.dur / b.dist;
+ const W = nurPunkte(b), fest = new Set(W.map(p => p.id)), gut = nurWahl(W, SC.filter(c => matches(c) && !excl.has(c.id) && !fest.has(c.id))), proKm = b.dur / b.dist;
  const ende = (rt, grund = '') => {Object.assign(nur, {rt, grund, sucht: false}); replan(); if (rt && offen(rt)) measureSoon()};
  try {
   // Schätzen, Strecke holen, mit den echten Kilometern neu suchen, bis dieselbe Kette herauskommt. Nach 10 Anfragen zählt das Beste aus den bekannten Teilstrecken
@@ -1124,7 +1213,7 @@ async function nurSuchen() {
   for (let v = 0; v < 12; v++) {
    let l = nurKette(W, gut, proKm, v > 9, hoechst);
    if (!l && hoechst < weit) l = nurKette(W, gut, proKm, v > 9, hoechst = weit);
-   if (!l) return ende(null, v > 9 ? 'Eine Strecke nur über passende Supercharger ließ sich nicht finden.' : `Eine Strecke nur über passende Supercharger gibt es hier nicht: Irgendwo liegen sie weiter auseinander als ${weit} km${akkuAn() ? ' oder als dein Akku reicht' : ''}.`);
+   if (!l) return ende(null, v > 9 ? 'Eine Strecke nur über passende Charger ließ sich nicht finden.' : `Eine Strecke nur über passende Charger gibt es hier nicht: Irgendwo liegen sie weiter auseinander als ${weit} km${akkuAn() ? ' oder als dein Akku reicht' : ''}.`);
    const key = l.map(nurKey).join('>'), alt = nur.strecken.get(key);
    if (alt) return ende(alt);
    if (v && !TT) await new Promise(f => setTimeout(f, 1000)); // OSRM: höchstens 1 Anfrage pro Sekunde
@@ -1132,7 +1221,7 @@ async function nurSuchen() {
    r.teile.forEach((k, i) => nur.echt.set(nurPaar(l[i], l[i + 1]), [k, r.zeiten[i]]));
    nur.strecken.set(key, nurStrecke(r, l, b.ziele));
   }
-  ende(null, 'Eine Strecke nur über passende Supercharger ließ sich nicht finden.');
+  ende(null, 'Eine Strecke nur über passende Charger ließ sich nicht finden.');
  } catch (e) {if (lauf === nur.lauf) {console.warn('Nur Präferenzen', e); ende(null, '„Nur Präf“ ließ sich gerade nicht berechnen: ' + (e.message === 'Failed to fetch' ? 'keine Verbindung zum Routing-Dienst.' : e.message))}}
 }
 function nurStrecke(r, l, zw) { // l: Punkte der Strecke; Charger liegen direkt darauf, ihr Umweg steckt schon in km und Fahrzeit
@@ -1176,7 +1265,7 @@ function replan(neu) { // neu = frisch berechnet: Präferenzroute zeigen, sonst 
  if (ziel < 0) ziel = routes.indexOf(zeigP || n || basis[0]); active = Math.max(0, ziel); // ohne Auswahl: die Präferenzroute, sonst die schnellste, egal an welcher Stelle sie steht
  namen(); renderAll();
 }
-function changed() {halt = {}; save(); buildFilterUI(); replan(); const p = praefRoute(); if (p && offen(p)) measureSoon()}
+function changed() {halt = {}; save(); buildFilterUI(); replan(); const p = praefRoute(); if (p && offen(p) || andere().length && routes.some(offen)) measureSoon()}
 let soonT; const changedSoon = () => {clearTimeout(soonT); soonT = setTimeout(changed, 140)}; // beim Ziehen nicht bei jedem Pixel neu rechnen
 function renderAll() {renderRoutes(); renderMap(); if (curDetail && document.activeElement?.id !== 'eigv') showDetail(curDetail)}
 function stopsOf(id) {const o = []; routes.forEach((r, i) => r.stops.forEach((s, j) => {if (s.id === id) o.push([i, j])})); return o}
@@ -1206,10 +1295,10 @@ function renderBand() {
   if (b < rt.dist) mark(B.p, b < max ? `bis ${Math.round(b - s.von)} km (Akku)` : `bis ${S.gapmax} km`, b < max ? `Reichweite ab ${wo}` : `Höchstabstand ab ${wo}`);
  });
 }
-let grAlt = gr(); const grNeu = () => {if (gr() !== grAlt) renderMap(); else renderBand()};
+let grAlt = gr(); let dichtAlt = map.getZoom() < 10; const grNeu = () => {const d = map.getZoom() < 10, neu = SC.length > 3000 && d !== dichtAlt; dichtAlt = d; if (gr() !== grAlt || neu) renderMap(); else renderBand()};
 map.on('zoomend', grNeu); handy.addEventListener('change', grNeu);
 function renderMap() {
- const F = {sc: cv('--sc'), off: cv('--off'), mk: cv('--mk'), hi: cv('--hi'), hit: cv('--hit'), hir: cv('--hir')}, fil = hervAn(), vorn = [], g = grAlt = gr();
+ const F = {sc: cv('--sc'), sn: cv('--sn'), off: cv('--off'), mk: cv('--mk'), hi: cv('--hi'), hit: cv('--hit'), hir: cv('--hir')}, fil = hervAn(), vorn = [], g = grAlt = gr();
  $('#hervbtn').hidden = !filterAn(); $('#hervbtn').setAttribute('aria-pressed', String(S.herv));
  renderLegend(); $('#fit').style.display = routes.length ? '' : 'none';
  routeLayer.clearLayers(); stopLayer.clearLayers(); endLayer.clearLayers();
@@ -1217,19 +1306,20 @@ function renderMap() {
  if (routes[active]) L.polyline(routes[active].pts, {color: RC[active], weight: 7 * g, opacity: 1}).addTo(routeLayer);
  renderBand();
  const corrIds = new Set(routes.filter(r => !weg(r)).flatMap(r => inCorr(r).map(x => x.id))), stoppIds = new Set(routes.filter(r => !weg(r)).flatMap(r => r.stops.map(s => s.id)));
- let n = 0;
+ const dicht = SC.length > 3000 && map.getZoom() < 10; let n = 0;
  for (const c of SC) {
-  const m = markers.get(c.id), voll = matches(c), ok = voll || !fil, inc = corrIds.has(c.id);
+  const m = marker(c), voll = matches(c), ok = voll || !fil, inc = corrIds.has(c.id);
   if (voll) n++;
   if (!aufKarte(c) || stoppIds.has(c.id)) {scLayer.removeLayer(m); continue} // am Ladestopp steht schon das Stopp-Schild
   if (!scLayer.hasLayer(m)) scLayer.addLayer(m);
-  m.setStyle({fillColor: ok ? F.sc : F.off, color: F.mk, weight: 1.5 * g, fillOpacity: inc ? 1 : routes.length ? .5 : ok ? .9 : .7, opacity: inc || !routes.length ? 1 : .6});
-  m.setRadius(g * (inc ? (ok ? 9 : 7) : routes.length ? 5 : 6));
+  let st = {fillColor: ok ? c.netz ? F.sn : F.sc : F.off, color: F.mk, weight: 1.5 * g, fillOpacity: inc ? 1 : routes.length ? .5 : ok ? .9 : .7, opacity: inc || !routes.length ? 1 : .6}, ra = g * (inc ? (ok ? 9 : 7) : routes.length ? 5 : 6);
   if (fil) { // Präferenzen gesetzt: volle Treffer an der Route kräftig, teilweise dezent, alles andere nur angedeutet
    const teil = !ok && pref(c) > 0, stark = ok && (inc || !routes.length);
-   m.setStyle({fillColor: ok ? F.hi : teil && inc ? F.hit : F.off, color: stark ? F.hir : F.mk, weight: g * (stark ? 2.5 : 1), fillOpacity: stark ? 1 : ok ? .55 : inc ? 1 : .3, opacity: stark || inc ? 1 : ok ? .6 : .2});
-   m.setRadius(g * (stark ? (routes.length ? 10 : 7) : inc ? (teil ? 7 : 5) : ok ? 5 : 3));
+   st = {fillColor: ok ? F.hi : teil && inc ? F.hit : F.off, color: stark ? F.hir : F.mk, weight: g * (stark ? 2.5 : 1), fillOpacity: stark ? 1 : ok ? .55 : inc ? 1 : .3, opacity: stark || inc ? 1 : ok ? .6 : .2};
+   ra = g * (stark ? (routes.length ? 10 : 7) : inc ? (teil ? 7 : 5) : ok ? 5 : 3);
   }
+  if (dicht) {ra *= inc ? .7 : .5; st.weight *= .5} // viele Netze: sonst verdecken sich die Punkte gegenseitig
+  const sig = Object.values(st).join() + ra; if (m._sig !== sig) {m._sig = sig; m.options.radius = m._radius = ra; m.setStyle(st)}
   if (ok && inc) vorn.push(m); else if (ok || inc) m.bringToFront();
  }
  vorn.forEach(m => m.bringToFront());
@@ -1264,7 +1354,7 @@ function ohneSchnellPraef() {
  if (fahrt?.log.length || routes.some(r => !weg(r) && r.name === 'Schnell mit Präf')) return '';
  const s = still || routes.find(r => r.pflicht);
  const x = !filterAn() ? 'dafür zuerst unter „Präferenzen“ etwas auswählen.' : !s ? '' : !s.stops.length ? 'auf dieser Strecke ist kein Ladestopp nötig.'
-  : s.treffer ? '„Nur Präf“ ist hier schon die beste Route mit Präferenzen.' : `mit ${S.gapmin}–${S.gapmax} km Abstand und höchstens ${S.pumw} km Umweg lässt sich kein Stopp auf einen passenden Supercharger legen.`;
+  : s.treffer ? '„Nur Präf“ ist hier schon die beste Route mit Präferenzen.' : `mit ${S.gapmin}–${S.gapmax} km Abstand und höchstens ${S.pumw} km Umweg lässt sich kein Stopp auf einen passenden Charger legen.`;
  return x && `<div class="note rhin">Kein „Schnell mit Präf“: ${x}</div>`;
 }
 // Unter der Karte: warum „Nur Präf“ gerade fehlt
@@ -1279,16 +1369,16 @@ function renderRoutes() {
  <div class="rc act${viele ? ' mit' : ''}" data-r="${i}"${viele ? ' role="tabpanel" aria-labelledby="rt' + i + '"' : ''} style="--rc:${RC[i]}">
   <h3><span><i class="dot" style="background:${RC[i]}"></i>${RN[i]}</span></h3>
   ${(r.pflicht || r.strikt) && langsamer(r) ? `<div class="diff">${langsamer(r)}</div>` : ''}
-  <div class="kv">${viele ? '' : `<span><b>${Math.round(r.dist - (abOf(r)?.km || 0))} km</b>${abOf(r) ? 'noch' : 'Strecke'}</span><span${r.akku ? ' class="fz"' : ''}><b>${mitLaden(r)}</b>${abOf(r) ? (r.akku ? 'Restfahrzeit (+ Laden)' : 'Rest ohne Laden') : r.akku ? 'Fahrzeit (+ Laden)' : 'ohne Laden'}</span><span><b>${r.stops.length}</b>${abOf(r) ? (r.stops.length === 1 ? 'Stopp offen' : 'Stopps offen') : r.stops.length === 1 ? 'Stopp' : 'Stopps'}</span>`}${r.akku ? `<span><b>${fmtMin(r.total)}</b>${abOf(r) ? 'Rest gesamt' : 'gesamt'}</span>` : `<span><b>${r.etappe} km</b>längste Etappe</span>`}${r.kost.mit ? `<span><b>${r.kost.mit < r.kost.n ? 'ab ' : '≈ '}${fmtE(r.kost.eur, 0)}</b>Kosten</span>` : ''}${r.akku ? `<span><b${r.arrEnd < 0 ? ' class="warn"' : ''}>${r.arrEnd < 0 ? 'reicht nicht' : Math.round(r.arrEnd) + ' %'}</b>am Ziel</span>` : ''}</div>
+  <div class="kv">${viele ? '' : `<span><b>${Math.round(r.dist - (abOf(r)?.km || 0))} km</b>${abOf(r) ? 'noch' : 'Strecke'}</span><span${r.akku ? ' class="fz"' : ''}><b>${mitLaden(r)}</b>${abOf(r) ? (r.akku ? 'Restfahrzeit (+ Laden)' : 'Rest ohne Laden') : r.akku ? 'Fahrzeit (+ Laden)' : 'ohne Laden'}</span><span><b>${r.stops.length}</b>${abOf(r) ? (r.stops.length === 1 ? 'Stopp offen' : 'Stopps offen') : r.stops.length === 1 ? 'Stopp' : 'Stopps'}</span>`}${r.akku ? `<span><b>${fmtMin(r.total)}</b>${abOf(r) ? 'Rest gesamt' : 'gesamt'}</span>` : `<span><b>${r.etappe} km</b>längste Etappe</span>`}${r.kost.mit && (r.kost.mit === r.kost.n || !r.stops.some(s => byId.get(s.id).netz && s.min >= 1 && s.preis == null)) ? `<span><b>${r.kost.mit < r.kost.n ? 'ab ' : '≈ '}${fmtE(r.kost.eur, 0)}</b>Kosten</span>` : ''}${r.akku ? `<span><b${r.arrEnd < 0 ? ' class="warn"' : ''}>${r.arrEnd < 0 ? 'reicht nicht' : Math.round(r.arrEnd) + ' %'}</b>am Ziel</span>` : ''}</div>
   <div class="tl">${timeline(r, i)}</div>
   ${i === active && fahrt ? '<div class="fahrt" id="fahrt"></div>' : ''}
   ${i !== active ? '' : fahrt?.halt ? haltForm() : `<div class="acts" style="margin-bottom:10px">${fahrt ? '<button class="pri" data-halt="neu">Ladestopp erfassen</button>' : ''}<button class="${fahrt ? '' : 'pri'}" data-fahrt="1">${fahrt ? (fahrt.ende ? 'Wirklich beenden?' : 'Fahrt beenden') : 'Route starten'}</button></div>`}
-  <div class="note">${abOf(r) ? 'Restliche Fahrzeit' : 'Fahrzeit'} ${fmtMin(r.rest)}${r.akku ? '' : ' ohne Laden'}${r.stops.length && !nurFrei(r) ? ' + ' + Math.round(r.stops.reduce((s, x) => s + x.dk, 0)) + ' km Umwege (' + fmtMin(r.stops.reduce((s, x) => s + x.dm, 0)) + ')' : ''}${r.akku ? ' + ' + fmtMin(r.chg) + ' Laden' : ''} · ${new Set(inCorr(r).map(x => x.id)).size} Supercharger im Korridor${r.meas === 'läuft' ? ' · Umwege werden gemessen …' : r.meas === 'fehlt' ? ' · Umwege teils nur geschätzt' : ''}</div>
-  ${r.kost.mit < r.kost.n ? `<div class="note">Preis bekannt für ${r.kost.mit} von ${r.kost.n} Ladestopps. Fehlende kannst du eintragen, wenn du den Stopp antippst.</div>` : ''}
-  ${(r.strikt || r.voll) && nur.sucht ? '<div class="note">Eine bessere Strecke wird gesucht …</div>' : ''}${r.pflicht || r.strikt ? (r.ohne.length ? `<div class="warn">${ohneText(r)}</div>` : `<div class="gut">${r.stops.length ? 'Jeder Stopp erfüllt alle deine Präferenzen.' : 'Kein Stopp nötig.'}</div>`) + (r.strikt ? '<div class="note">Eigene Strecke über passende Supercharger, auch mit großem Umweg. Er steckt schon in Kilometern und Fahrzeit.</div>' : `<div class="note">${routes[platz(r.wie)].mit ? '' : `Strecke wie „${RN[platz(r.wie)]}“. `}Für passende Supercharger fährt sie bis zu ${S.pumw} km Umweg je Stopp, einstellbar unter „Präferenzen“.</div>`) : ''}
+  <div class="note">${abOf(r) ? 'Restliche Fahrzeit' : 'Fahrzeit'} ${fmtMin(r.rest)}${r.akku ? '' : ' ohne Laden'}${r.stops.length && !nurFrei(r) ? ' + ' + Math.round(r.stops.reduce((s, x) => s + x.dk, 0)) + ' km Umwege (' + fmtMin(r.stops.reduce((s, x) => s + x.dm, 0)) + ')' : ''}${r.akku ? ' + ' + fmtMin(r.chg) + ' Laden' : ''} · ${new Set(inCorr(r).map(x => x.id)).size} Charger im Korridor${r.meas === 'läuft' ? ' · Umwege werden gemessen …' : r.meas === 'fehlt' ? ' · Umwege teils nur geschätzt' : ''}</div>
+  ${r.kost.mit < r.kost.n ? `<div class="note">${r.kost.mit ? `Preis bekannt für ${r.kost.mit} von ${r.kost.n} Ladestopps.` : 'Für die Ladestopps sind keine Preise bekannt.'} Fehlende kannst du eintragen, wenn du den Stopp antippst.</div>` : ''}
+  ${(r.strikt || r.voll) && nur.sucht ? '<div class="note">Eine bessere Strecke wird gesucht …</div>' : ''}${r.pflicht || r.strikt ? (r.ohne.length ? `<div class="warn">${ohneText(r)}</div>` : `<div class="gut">${r.stops.length ? 'Jeder Stopp erfüllt alle deine Präferenzen.' : 'Kein Stopp nötig.'}</div>`) + (r.strikt ? '<div class="note">Eigene Strecke über passende Charger, auch mit großem Umweg. Er steckt schon in Kilometern und Fahrzeit.</div>' : `<div class="note">${routes[platz(r.wie)].mit ? '' : `Strecke wie „${RN[platz(r.wie)]}“. `}Für passende Charger fährt sie bis zu ${S.pumw} km Umweg je Stopp, einstellbar unter „Präferenzen“.</div>`) : ''}
   ${spanneTipp(r)}
   ${r.spar == null ? '' : `<div class="note">${r.spar > 0 ? `Mit „Schnell“ zusammengelegt, das nur ${fmtMin(r.spar)} schneller wäre.` : 'Mit „Schnell“ zusammengelegt, das nicht schneller wäre.'}</div>`}
-  ${r.weit ? `<div class="warn">${r.hint}. Auf den zu langen Etappen gibt es keinen passenden Supercharger.${r.akku ? '' : ' Prüfe, ob dein Akku so weit reicht.'}</div>` : r.hint ? `<div class="note">${r.hint}</div>` : ''}
+  ${r.weit ? `<div class="warn">${r.hint}. Auf den zu langen Etappen gibt es keinen passenden Charger.${r.akku ? '' : ' Prüfe, ob dein Akku so weit reicht.'}</div>` : r.hint ? `<div class="note">${r.hint}</div>` : ''}
   ${r.warn.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
   ${i === active ? logVon(r).map((l, j) => logRow(l, j, r)).join('') : ''}${i === active ? [...r.stops.map((s, j) => [s.km, stopRow(r, i, s, j)]), ...zieleOffen(r).map(z => [z.km, zielRow(r, z)])].sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') : ''}
  </div>`).join('') + (routes.some(fremd) ? '<div class="note">Die anderen Routen sind ausgeblendet, weil du auf dieser Strecke Ladestopps erfasst hast.</div>' : '') + ohneNurPraef();
@@ -1301,7 +1391,7 @@ function ohneText(r) { // selbst gewählte Stopps nicht mit fehlenden Chargern b
  const nr = l => l.map(j => j + logVon(r).length);
  return [satz(nr(r.ohne.filter(j => !selbst(j))), `Mit ${r.akku ? 'deinem Akkustand, ' : ''}höchstens ${S.gapmax} km Abstand und höchstens ${S.pumw} km Umweg gibt es dort keinen passenden Charger.`), satz(nr(r.ohne.filter(selbst)), 'von dir selbst gewählt.')].filter(Boolean).join(' ');
 }
-/* Käme die Route mit 10 bis 20 % größerer Spanne an (mehr) passende Supercharger? Rechnet auf einer Kopie, die Route selbst bleibt, wie sie ist */
+/* Käme die Route mit 10 bis 20 % größerer Spanne an (mehr) passende Charger? Rechnet auf einer Kopie, die Route selbst bleibt, wie sie ist */
 let planNr = 0; // zählt Neuplanungen: Das Ergebnis gilt nur für den aktuellen Plan
 function mehrSpanne(r) {
  if (!filterAn() || nurFrei(r) || r.meas === 'läuft' || r.stops.every(s => matches(byId.get(s.id)))) return null;
@@ -1356,10 +1446,10 @@ function stopRow(r, i, s, j) {
 const altAuf = new Set(); // aufgeklappte Listen
 // Stalls und V4, grün wenn als Präferenz gewählt und erfüllt
 const gruen = (t, ja) => ja ? `<span class="ja">${t}</span>` : t;
-const stallT = c => gruen(c.st + ' Stalls', S.minst > 0 && c.st >= S.minst) + (c.v4 ? ' · ' + gruen('V4', S.fst.includes('v4')) : '');
+const stallT = c => gruen(c.st + (c.netz ? ' Ladepunkte' : ' Stalls'), S.minst > 0 && c.st >= S.minst) + (c.netz ? ` · ${c.kw} kW` : '') + (c.v4 ? ' · ' + gruen('V4', S.fst.includes('v4')) : '');
 function altListe(r, i, s, j) {
  const next = r.stops[j + 1]?.km ?? r.dist, bis = r.akku ? s.reach : Math.max(s.reach, s.km);
- const l = inCorr(r).filter(x => x.k !== s.k && !excl.has(x.id) && nutzbar(r, x) && x.km > s.von + 15 && x.km < next - 15 && x.km + (r.akku ? dkm(x) / 2 : 0) <= bis)
+ const l = wahl(r).filter(x => x.k !== s.k && !excl.has(x.id) && nutzbar(r, x) && x.km > s.von + 15 && x.km < next - 15 && x.km + (r.akku ? dkm(x) / 2 : 0) <= bis)
   .map(x => [x, stoppWert(x, s.von, r.dist, 1.5)]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]); // die 8 besten; angezeigt nach Route-km
  const auto = s.pinned ? `<button class="sm" data-auto="${i}:${j}">Wieder automatisch wählen</button>` : '';
  if (!l.length) return `<div class="alts"><div class="mut">Keine Alternative in Reichweite.</div>${auto}</div>`;
@@ -1430,16 +1520,16 @@ function preisBlock(c) {
  let st = (c.pr || []).map(([m, p], i, a) => [m, a[i + 1]?.[0] ?? 1440, p]);
  if (st.length > 1 && st[0][2] === st.at(-1)[2]) {st[0] = [st.at(-1)[0], st[0][1], st[0][2]]; st.pop()}
  const leiste = tagLeiste(c, anZeit(c));
- return `${c.pr ? `${leiste}${leiste && anZeit(c) != null ? '<div class="note">Pfeil = deine Ankunft</div>' : ''}<table class="pt">${st.map(([a, b, p]) => `<tr><td>${st.length === 1 ? '24/7' : `${std(a)}–${std(b)} Uhr`}</td><td>${fmtE(p)}</td></tr>`).join('')}</table>` : `<div class="mut">Für ${LAND[landOf(c)]} gibt es keine frei zugängliche Preisquelle.</div>`}${e != null ? `<table class="pt"><tr><td>Dein Preis</td><td>${fmtE(e)}</td></tr></table>` : ''}`;
+ return `${c.pr ? `${leiste}${leiste && anZeit(c) != null ? '<div class="note">Pfeil = deine Ankunft</div>' : ''}<table class="pt">${st.map(([a, b, p]) => `<tr><td>${st.length === 1 ? '24/7' : `${std(a)}–${std(b)} Uhr`}</td><td>${fmtE(p)}</td></tr>`).join('')}</table>` : `<div class="mut">${c.netz ? 'Preise erfasst der Planer bisher nur für Tesla.' : `Für ${LAND[landOf(c)]} gibt es keine frei zugängliche Preisquelle.`}</div>`}${e != null ? `<table class="pt"><tr><td>Dein Preis</td><td>${fmtE(e)}</td></tr></table>` : ''}`;
 }
 function preisUnten(c) {
  const e = eigen[c.id];
  return `<div class="eig"><label for="eigv">Eigener Preis</label><input type="text" inputmode="decimal" id="eigv" placeholder="0,45" value="${e != null ? String(e).replace('.', ',') : ''}"><button class="sm" id="eigok">Speichern</button>${e != null ? '<button class="sm" id="eigx">Löschen</button>' : ''}</div>
- <div class="note">In € pro kWh, z. B. aus der Tesla-App. ${e != null ? 'Der Planer rechnet jetzt mit deinem Wert.' : 'Geht dann bei der Planung vor.'}</div>
+ <div class="note">In € pro kWh, z. B. aus der ${c.netz ? 'App des Anbieters' : 'Tesla-App'}. ${e != null ? 'Der Planer rechnet jetzt mit deinem Wert.' : 'Geht dann bei der Planung vor.'}</div>
  ${c.pr ? `<div class="note">Angezeigt wird der Ad-hoc-Preis ohne Mitgliedschaft, von Tesla gemeldet, Stand ${c.prs.split('-').reverse().join('.')}. Als Tesla-Fahrer zahlst du in der Regel weniger.</div>` : ''}`;
 }
 /* Google-Maps-Eintrag neben den Infos. Ohne API-Schlüssel: Google sucht nach Name + Adresse rund um die Koordinaten */
-const gFrage = c => encodeURIComponent(`Tesla Supercharger, ${c.street}, ${c.zip} ${c.city}`);
+const gFrage = c => encodeURIComponent(c.netz ? `${c.n.split(' ' + c.city)[0]} Ladestation, ${[c.street, `${c.zip} ${c.city}`.trim()].filter(Boolean).join(', ')}` : `Tesla Supercharger, ${c.street}, ${c.zip} ${c.city}`);
 const gErlaubt = () => LS.get('gmaps', false) === true; // Zustimmung „Immer laden“, gilt bis zum Ausschalten
 let gEin = null; // Zustimmung „Einmal laden“, nur für diesen Charger
 let gId = null;
@@ -1490,17 +1580,17 @@ function showDetail(id) {
  clearTimeout(klickT); $('#info').hidden = false; $('#app').classList.add('wahl');
  ringLayer.clearLayers(); L.marker([c.la, c.lo], {icon: L.divIcon({className: '', html: '<div class="ring"></div>', iconSize: Array(2).fill(handy.matches ? 44 : 62)}), interactive: false, keyboard: false, zIndexOffset: 400}).addTo(ringLayer);
  mapsZeigen(c);
- $('#infot').innerHTML = `<div class="kopf"><div><h2>${esc(c.n)}</h2><div class="mut">${esc(c.street)}, ${esc(c.zip)} ${esc(c.city)} · ${esc([c.state, LAND[landOf(c)]].filter(Boolean).join(', '))}</div></div><button data-p="zu" aria-label="Infos schließen" title="Schließen">×</button></div>
- <div class="kv"><span><b>${c.st}</b>Stalls</span><span><b>${c.v4 ? 'V4' : c.v3 ? 'V3' : 'V2'}</b>${c.kw} kW</span><span title="Stalls, V4, Essen und WC in der Nähe, deine Präferenzen"><b>${fmtScore(c)}</b>Score (von 100)</span></div>
+ $('#infot').innerHTML = `<div class="kopf"><div><h2>${esc(c.n)}</h2><div class="mut">${esc([c.street, `${c.zip} ${c.city}`.trim()].filter(Boolean).join(', '))} · ${esc([c.state, LAND[landOf(c)]].filter(Boolean).join(', '))}</div></div><button data-p="zu" aria-label="Infos schließen" title="Schließen">×</button></div>
+ <div class="kv"><span><b>${c.st}</b>${c.netz ? 'Ladepunkte' : 'Stalls'}</span><span><b>${c.netz ? c.kw : c.v4 ? 'V4' : c.v3 ? 'V3' : 'V2'}</b>${c.netz ? 'kW höchstens' : c.kw + ' kW'}</span><span title="${c.netz ? 'Ladepunkte, Leistung' : 'Stalls, V4'}, Essen und WC in der Nähe, deine Präferenzen"><b>${fmtScore(c)}</b>Score (von 100)</span></div>
  <div class="oben"><div><h3>In der Nähe</h3>${amIcons(c)}${nahListe(c)}</div>
  <div><h3>Preis pro kWh</h3>${preisBlock(c)}</div></div>
  <div class="spalten"><div>
  ${rp.length ? `<div class="note">${[...rp.reduce((m, [i, x]) => {const t = `km ${Math.round(x.km)}, ${umweg(x)}`; return m.set(t, [...(m.get(t) || []), RN[i]])}, new Map())].map(([t, l]) => `${l.join(', ')}: ${t}`).join('<br>')}</div>` : ''}
  ${routes.length ? `<div class="row fest"><span>Als Stopp</span>${routes.map((r, i) => {if (weg(r)) return ''; const an = (pins[pk(i)] || []).some(k => idVon(k) === id); return `<button class="sm" data-p="pin" data-r="${i}" aria-pressed="${an}" aria-label="${an ? 'Als fester Stopp in „' + RN[i] + '“ lösen' : 'Als Stopp in „' + RN[i] + '“ festlegen'}">${RN[i]}</button>`}).join('')}<button class="sm" data-p="ex" aria-pressed="${excl.has(id)}">${excl.has(id) ? 'Wieder zulassen' : 'Ausschließen'}</button></div>` : ''}
- <div class="note">${[c.f && 'Standort: ' + esc(c.f), c.o && 'eröffnet ' + esc(c.o.split('-').reverse().join('.')), c.oth ? 'auch für andere E-Autos' : 'nur Tesla', c.sol && 'Solardach', c.trl && c.trl + ' Anhänger-Stalls', c.acc && 'barrierefreier Stall', c.h && 'Öffnungszeiten: ' + esc(c.h), c.exp && 'wird erweitert'].filter(Boolean).join(' · ')}</div></div>
+ <div class="note">${[c.f && 'Standort: ' + esc(c.f), c.o && 'eröffnet ' + esc(c.o.split('-').reverse().join('.')), c.netz ? 'Betreiber: ' + esc(c.betr || 'unbekannt') : c.oth ? 'auch für andere E-Autos' : 'nur Tesla', c.netz && 'gezählt sind Ladepunkte ab 150 kW', c.ein && 'Zugang laut Quelle eingeschränkt', c.sol && 'Solardach', c.trl && c.trl + ' Anhänger-Stalls', c.acc && 'barrierefreier Stall', c.h && 'Öffnungszeiten: ' + esc(c.h), c.exp && 'wird erweitert', c.qu && `Quelle: <a href="${esc(c.qu.seite)}" target="_blank" rel="noopener">${esc(c.qu.name)}</a>, ${esc(c.qu.lizenz)}`].filter(Boolean).join(' · ')}</div></div>
  <div>${preisUnten(c)}</div></div>
  <div class="row" style="margin-top:10px"><a class="sm" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener">Google Maps</a>
-  <a class="sm" href="https://supercharge.info/map?siteID=${c.id}" target="_blank" rel="noopener">supercharge.info</a>
+  ${c.netz ? '' : `<a class="sm" href="https://supercharge.info/map?siteID=${c.id}" target="_blank" rel="noopener">supercharge.info</a>`}
   ${c.ps ? `<a class="sm" href="https://www.plugshare.com/location/${c.ps}" target="_blank" rel="noopener">PlugShare</a>` : ''}<button type="button" class="sm" id="gaus"${gErlaubt() ? '' : ' hidden'}>Google-Karte ausschalten</button></div>`;
  $('#gaus').onclick = () => gSetzen(false);
  const eigSet = v => {v == null ? delete eigen[id] : eigen[id] = v; LS.set('eigen', eigen); replan(); showDetail(id)};
@@ -1514,7 +1604,7 @@ $('#info').onclick = e => {
  if (a === 'zu') return abwaehlen();
  if (a === 'pin') {const i = +b.dataset.r, l = pins[pk(i)] ||= []; pins[pk(i)] = l.some(k => idVon(k) === id) ? l.filter(k => idVon(k) !== id) : [...l, neu = corrOf(routes[i], id)?.k ?? id]; rt = routes[i]; excl.delete(id); if (!routes[i].strikt && !inCorr(routes[i]).some(x => x.id === id)) toast('Liegt außerhalb des Korridors – Korridor vergrößern.')}
  if (a === 'ex') {excl.has(id) ? excl.delete(id) : excl.add(id); for (const k in pins) pins[k] = pins[k].filter(x => idVon(x) !== id)}
- halt = {}; save(); replan(); umziehen(rt, neu);
+ halt = {}; save(); replan(); umziehen(rt, neu); if (neu && andere().length && routes.some(offen)) measureSoon();
 };
 
 
@@ -1522,8 +1612,8 @@ $('#info').onclick = e => {
 $('#fit').onclick = fitRoutes;
 $('#hervbtn').onclick = () => {S.herv = !S.herv; save(); renderMap()};
 /* Landfilter: blendet Charger anderer Länder auf der Karte aus, geplante Stopps bleiben sichtbar */
-const landN = {}; for (const c of SC) landN[landOf(c)] = (landN[landOf(c)] || 0) + 1;
 function landUI() {
+ const landN = {}; for (const c of SC) landN[landOf(c)] = (landN[landOf(c)] || 0) + 1;
  const k = S.karte; $('#landbtn').textContent = !k.length ? 'Alle Länder' : k.length === 1 ? LAND[k[0]].replace(' + Liechtenstein', '') : k.length + ' Länder';
  $('#landbtn').classList.toggle('on', !!k.length);
  $('#landbox').innerHTML = `<div class="chips"><button class="chip${k.length ? '' : ' on'}" data-l="" aria-pressed="${!k.length}">Alle<span class="c">${SC.length}</span></button>${Object.entries(LAND).map(([l, n]) => `<button class="chip${k.includes(l) ? ' on' : ''}" data-l="${l}" aria-pressed="${k.includes(l)}">${n}<span class="c">${landN[l] || 0}</span></button>`).join('')}</div>`;
@@ -1535,7 +1625,7 @@ $('#landbox').onclick = e => {
  S.karte = !l ? [] : S.karte.includes(l) ? S.karte.filter(x => x !== l) : [...S.karte, l];
  if (S.karte.length === Object.keys(LAND).length) S.karte = []; // alle gewählt = alle
  save(); landUI(); renderMap();
- if (!routes.length) map.fitBounds(L.latLngBounds(SC.filter(aufKarte).map(c => [c.la, c.lo])), {padding: [30, 30], maxZoom: 9});
+ if (!routes.length && SC.some(aufKarte)) map.fitBounds(L.latLngBounds(SC.filter(aufKarte).map(c => [c.la, c.lo])), {padding: [30, 30], maxZoom: 9});
 };
 document.addEventListener('pointerdown', e => {if (!$('#landbox').hidden && !e.target.closest('#landbox,#landbtn')) landAuf(false)});
 landUI();
@@ -1600,7 +1690,7 @@ function haltNeu() { // Position beim Antippen festhalten, die Prozentwerte dür
  const r = routes[active]; if (!ort.pos) return toast('Der Standort ist noch nicht bekannt.');
  const [la, lo] = ort.pos, p = aufRoute(r, ort.pos, fahrt.km);
  if (p.off > 15) return toast(`Du bist ${Math.round(p.off)} km neben der Route. Bitte mit „Routen berechnen“ ab hier neu planen.`, 6000);
- const [d, c] = SC.reduce((b, c) => {const d = hav(la, lo, c.la, c.lo); return d < b[0] ? [d, c] : b}, [1, null]); // Supercharger bis 1 km entfernt
+ const [d, c] = SC.reduce((b, c) => {const d = hav(la, lo, c.la, c.lo); return d < b[0] ? [d, c] : b}, [1, null]); // Charger bis 1 km entfernt
  const k = c && inCorr(r).filter(x => x.id === c.id).sort((a, b) => Math.abs(a.km - p.km) - Math.abs(b.km - p.km))[0], x = k && !wrongSide(k) ? k : null, um = p.off < .25 ? 0 : p.off * 1.3;
  const l = {la, lo, id: c?.id || null, km: x ? x.km : p.km, back: x ? dkm(x) / 2 : um, dm: x ? dmin(x) / 2 : um * 1.2};
  const e = akkuEtwa(r, l.km), s = r.stops.find(s => s.id === l.id && Math.abs(s.km - l.km) < 15);
@@ -1877,7 +1967,8 @@ $('#zm').onclick = () => zoomUI(-1); $('#zp').onclick = () => zoomUI(1);
 new ResizeObserver(() => map.invalidateSize({pan: false})).observe($('#map'));
 upd(); buildFilterUI(); setTheme(LS.get('theme', 'auto'));
 if (!LS.get('hilfe', 0)) hilfe();
-const da = laden(); geladen = true; if (da) merken(); else if (S.to) calc();
+const los = () => {const da = laden(); geladen = true; if (da) merken(); else if (S.to) calc()};
+if (andere().length) netzHolen().then(ok => {if (ok) {buildFam(); renderMap()} los()}); else los(); // gespeicherte Routen brauchen ihre Ladenetze
 }
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
