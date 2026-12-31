@@ -2,3 +2,7 @@ __pycache__/
 *.tmp
 .DS_Store
 config.lokal.js
+# Ladenetze: groß und jederzeit neu ladbar, Herkunft und Lizenz (quelle.json) bleiben im Repo
+queries/daten/ladenetze/orte/
+queries/daten/ladenetze/*/roh.gz
+queries/daten/ladenetze/*/stationen.json

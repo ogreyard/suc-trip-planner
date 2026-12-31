@@ -193,60 +193,65 @@ def classify(t, land):
             return k, cat
     return None, cat
 
-sites = lies('standorte.json')
-fehlt = [s['name'] for s in sites if not os.path.exists(pfad(f'umgebung/{s["id"]}.json'))]
-if fehlt: raise SystemExit(f'Für {len(fehlt)} Charger fehlt die Umgebung ({", ".join(fehlt[:3])} …). Zuerst umgebung.py starten.')
-PR = lies('preise.json') if alter_tage('preise.json') < float('inf') else {}  # Schlüssel = Charger-ID
-out, orte = [], set()
-for s in sites:
-    la, lo, land = s['gps']['latitude'], s['gps']['longitude'], s['land']
-    near = []
-    for el in lies(f'umgebung/{s["id"]}.json'):
-        t, c = el.get('tags', {}), el.get('center', el)
-        pla, plo = c['lat'], c['lon']
-        orte.add((el['type'], el['id']))
-        d = round(hav(la, lo, pla, plo))
-        if d <= 500:
-            ch, cat = classify(t, land)
-            if ch or cat: near.append((d, ch, cat, t.get('name') or t.get('brand') or ''))
-    near.sort(key=lambda x: x[0])
-    fac = s.get('facilityName') or ''
-    fk = next((k for k, rx, l in CHAINS if (not l or land in l) and rx.search(fac.lower())), None)
-    out.append((s, near, fac, fk))
-use = Counter(k for s, near, fac, fk in out for k in {x[1] for x in near} | {fk} if k)
-land_of = {k: l for k, _, l in CHAINS}
-keep = {k for k, n in use.items() if n >= (5 if land_of[k] == ('FR',) else MIN)}  # rein französische Ketten erst ab 5
-res = []
-for s, near, fac, fk in out:
-    a, pl, seen = {}, [], set()
-    for d, ch, cat, nm in near:
-        ch = ch if ch in keep else None
-        ks = [ch] if ch else []
-        # Ketten zählen auch zur Kategorie; reine Imbissketten nicht zu „Andere Imbisse“
-        if cat and not (ch and cat == 'ff'): ks.append(cat)
-        if ch in ('valk', 'camp'): ks.append('rest')
-        for k in ks: a.setdefault(k, d)
-        key = (ks[0], nm)
-        if key not in seen: seen.add(key); pl.append([ks[0], nm, d])
-    # Essen zuerst sichern, dann mit Nächstem auffüllen
-    food = [x for x in pl if GRP[x[0]] != 'sonst'][:14]; rest = [x for x in pl if GRP[x[0]] == 'sonst'][:8]
-    pl = sorted(food + rest, key=lambda x: x[2])
-    if 'tesla lounge' in fac.lower(): a['lounge'] = 0
-    if fk in keep:
-        a[fk] = min(a.get(fk, 0), 0)
-        if fk == 'valk': a['rest'] = 0
-    st, ad = s.get('stalls') or {}, s['address']
-    name = re.sub(r',\s*(Germany|Austria|Switzerland|Liechtenstein|Belgium|Netherlands|Luxembourg|France|Italy|Poland|Czech Republic|Czechia|Denmark)\b', '', s['name'])
-    res.append({'id': s['id'], 'l': s['land'], 'n': name, 'city': ad.get('city') or '', 'street': ad.get('street') or '', 'zip': ad.get('zip') or '', 'state': ad.get('state') or '',
-        'la': round(s['gps']['latitude'], 6), 'lo': round(s['gps']['longitude'], 6), 'st': s.get('stallCount') or 0, 'kw': s.get('powerKilowatt') or 0,
-        'v4': st.get('v4', 0), 'v3': st.get('v3', 0), 'v2': st.get('v2', 0), 'acc': st.get('accessible', 0), 'trl': st.get('trailerFriendly', 0),
-        'sol': bool(s.get('solarCanopy')), 'oth': bool(s.get('otherEVs')), 'h': s.get('hours') or s.get('facilityHours') or '',
-        'f': fac, 'o': s.get('dateOpened') or '', 'ps': s.get('plugshareId'), 'exp': s['status'] == 'EXPANDING', 'a': a, 'p': pl, **({'pr': PR[str(s['id'])]['p'], 'prs': PR[str(s['id'])]['s']} if str(s['id']) in PR else {})})
-AM = [list(c[:4]) for c in CH if c[4] is None or c[0] in keep]
-schreib('charger.json', {'charger': res, 'ketten': AM})
-by = defaultdict(Counter)
-for c in res:
-    for k in c['a']: by[k][c['l']] += 1
-print(len(res), 'Charger', dict(Counter(c['l'] for c in res)), len(orte), 'Orte,', sum('pr' in c for c in res), 'Preise')
-for a_ in AM: print(f'{a_[1]:24}', dict(by[a_[0]]))
-print('zu selten für einen eigenen Eintrag:', {k: n for k, n in use.items() if k not in keep}, '| nirgends gefunden:', [k for k, *_ in CHAINS if k not in use])
+def main():
+    sites = lies('standorte.json')
+    fehlt = [s['name'] for s in sites if not os.path.exists(pfad(f'umgebung/{s["id"]}.json'))]
+    if fehlt: raise SystemExit(f'Für {len(fehlt)} Charger fehlt die Umgebung ({", ".join(fehlt[:3])} …). Zuerst umgebung.py starten.')
+    PR = lies('preise.json') if alter_tage('preise.json') < float('inf') else {}  # Schlüssel = Charger-ID
+    out, orte = [], set()
+    for s in sites:
+        la, lo, land = s['gps']['latitude'], s['gps']['longitude'], s['land']
+        near = []
+        for el in lies(f'umgebung/{s["id"]}.json'):
+            t, c = el.get('tags', {}), el.get('center', el)
+            pla, plo = c['lat'], c['lon']
+            orte.add((el['type'], el['id']))
+            d = round(hav(la, lo, pla, plo))
+            if d <= 500:
+                ch, cat = classify(t, land)
+                if ch or cat: near.append((d, ch, cat, t.get('name') or t.get('brand') or ''))
+        near.sort(key=lambda x: x[0])
+        fac = s.get('facilityName') or ''
+        fk = next((k for k, rx, l in CHAINS if (not l or land in l) and rx.search(fac.lower())), None)
+        out.append((s, near, fac, fk))
+    use = Counter(k for s, near, fac, fk in out for k in {x[1] for x in near} | {fk} if k)
+    land_of = {k: l for k, _, l in CHAINS}
+    keep = {k for k, n in use.items() if n >= (5 if land_of[k] == ('FR',) else MIN)}  # rein französische Ketten erst ab 5
+    res = []
+    for s, near, fac, fk in out:
+        a, pl, seen = {}, [], set()
+        for d, ch, cat, nm in near:
+            ch = ch if ch in keep else None
+            ks = [ch] if ch else []
+            # Ketten zählen auch zur Kategorie; reine Imbissketten nicht zu „Andere Imbisse“
+            if cat and not (ch and cat == 'ff'): ks.append(cat)
+            if ch in ('valk', 'camp'): ks.append('rest')
+            for k in ks: a.setdefault(k, d)
+            key = (ks[0], nm)
+            if key not in seen: seen.add(key); pl.append([ks[0], nm, d])
+        # Essen zuerst sichern, dann mit Nächstem auffüllen
+        food = [x for x in pl if GRP[x[0]] != 'sonst'][:14]; rest = [x for x in pl if GRP[x[0]] == 'sonst'][:8]
+        pl = sorted(food + rest, key=lambda x: x[2])
+        if 'tesla lounge' in fac.lower(): a['lounge'] = 0
+        if fk in keep:
+            a[fk] = min(a.get(fk, 0), 0)
+            if fk == 'valk': a['rest'] = 0
+        st, ad = s.get('stalls') or {}, s['address']
+        name = re.sub(r',\s*(Germany|Austria|Switzerland|Liechtenstein|Belgium|Netherlands|Luxembourg|France|Italy|Poland|Czech Republic|Czechia|Denmark)\b', '', s['name'])
+        res.append({'id': s['id'], 'l': s['land'], 'n': name, 'city': ad.get('city') or '', 'street': ad.get('street') or '', 'zip': ad.get('zip') or '', 'state': ad.get('state') or '',
+            'la': round(s['gps']['latitude'], 6), 'lo': round(s['gps']['longitude'], 6), 'st': s.get('stallCount') or 0, 'kw': s.get('powerKilowatt') or 0,
+            'v4': st.get('v4', 0), 'v3': st.get('v3', 0), 'v2': st.get('v2', 0), 'acc': st.get('accessible', 0), 'trl': st.get('trailerFriendly', 0),
+            'sol': bool(s.get('solarCanopy')), 'oth': bool(s.get('otherEVs')), 'h': s.get('hours') or s.get('facilityHours') or '',
+            'f': fac, 'o': s.get('dateOpened') or '', 'ps': s.get('plugshareId'), 'exp': s['status'] == 'EXPANDING', 'a': a, 'p': pl, **({'pr': PR[str(s['id'])]['p'], 'prs': PR[str(s['id'])]['s']} if str(s['id']) in PR else {})})
+    AM = [list(c[:4]) for c in CH if c[4] is None or c[0] in keep]
+    schreib('charger.json', {'charger': res, 'ketten': AM})
+    by = defaultdict(Counter)
+    for c in res:
+        for k in c['a']: by[k][c['l']] += 1
+    print(len(res), 'Charger', dict(Counter(c['l'] for c in res)), len(orte), 'Orte,', sum('pr' in c for c in res), 'Preise')
+    for a_ in AM: print(f'{a_[1]:24}', dict(by[a_[0]]))
+    print('zu selten für einen eigenen Eintrag:', {k: n for k, n in use.items() if k not in keep}, '| nirgends gefunden:', [k for k, *_ in CHAINS if k not in use])
+
+
+if __name__ == '__main__':  # netze_umgebung.py nutzt CH, CHAINS, GRP und classify mit
+    main()

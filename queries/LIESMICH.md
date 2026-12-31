@@ -38,6 +38,44 @@ Nur bestimmte Länder neu laden:
 python3 umgebung.py --land DE,AT --max-alter 1
 ```
 
+## Andere Ladenetze
+
+Ladestationen aller Betreiber in den 27 EU-Ländern, je Land ein Ordner unter `daten/ladenetze/`. Im Planer sind sie unter Einstellungen → Ladenetz auswählbar, voreingestellt ist nur Tesla. `alles_aktualisieren.sh` erneuert nur Tesla, die anderen Netze so:
+
+```bash
+python3 netze_laden.py && python3 netze_vereinheitlichen.py && python3 netze_umgebung.py && python3 netze_planer.py && python3 planer_bauen.py
+```
+
+| Skript | Was es macht | Ergebnis in `daten/ladenetze/` |
+|---|---|---|
+| `netze_laden.py` | holt die Rohdaten, amtlich wo möglich, sonst OpenStreetMap | `<Land>/roh.gz`, `<Land>/quelle.json` |
+| `netze_vereinheitlichen.py` | überführt alles in ein Format, fasst Geräte zu Standorten zusammen | `<Land>/stationen.json` |
+| `netze_umgebung.py` | ergänzt Restaurants, Cafés, WC, Läden, Hotels im Umkreis von 500 m | Felder `a` und `p` in `<Land>/stationen.json` |
+| `netze_planer.py` | schreibt eine kleine Datei je Ladenetz für den Planer | `../netze/<Netz>.json`, `daten/netze.json` |
+
+Mit `--land DE,AT` laufen die ersten drei nur für einzelne Länder. Nach `netze_vereinheitlichen.py` muss `netze_umgebung.py` noch einmal laufen, sonst fehlt die Umgebung.
+
+**Im Planer** erscheinen nur Standorte mit mindestens zwei Ladepunkten ab 150 kW in den Ländern, die er kennt (Liste `LAENDER` und Grenzwerte oben in `netze_planer.py`). Netze mit weniger als 20 Standorten stecken in „Übrige Anbieter“. Der Planer lädt die Datei eines Netzes erst, wenn es eingeschaltet wird; der Ordner `../netze/` muss also mit veröffentlicht werden. Fehlt in der Quelle der Ortsname, steht dort der nächstgelegene Ort. Nach dem Aktualisieren in `../sw.js` die Versionsnummer erhöhen.
+
+**Quelle und Bedingungen** stehen je Land in `quelle.json` und noch einmal im Kopf von `stationen.json` unter `quelle`: Name, Adresse, Lizenz, Namensnennung, Bedingungen und bei OpenStreetMap der Grund, warum es keine amtliche Quelle ist (`warum_osm`). Die Umgebung stammt immer aus OpenStreetMap (ODbL). Preise sind bewusst nicht dabei.
+
+Aufbau von `stationen.json`: `schema`, `land`, `quelle`, `umgebung`, `erzeugt`, `anzahl` und `stationen` mit diesen Feldern. Gleiche Namen bedeuten dasselbe wie in `charger.json`.
+
+| Feld | Bedeutung |
+|---|---|
+| `id`, `ids` | eigene Kennung, Kennungen in der Quelle |
+| `l`, `n`, `city`, `street`, `zip`, `la`, `lo` | Land, Name, Adresse, Koordinaten |
+| `netz`, `betr` | Schlüssel des Ladenetzes (Liste `NETZE` in `netze_vereinheitlichen.py`, `null` = kein bekanntes Netz), Betreiber wie in der Quelle |
+| `st`, `dc`, `hpc` | Ladepunkte gesamt, davon mit Gleichstrom, davon ab 150 kW |
+| `kw` | höchste Leistung eines Ladepunkts, `null` = unbekannt |
+| `stecker` | Ladepunkte je Steckerart (`ccs`, `chademo`, `typ2`, `sonst`) |
+| `h` | Öffnungszeiten wie in der Quelle, `24/7` oder `null` = unbekannt (anders als bei Tesla, dort heißt leer rund um die Uhr) |
+| `ein` | Zugang eingeschränkt, zum Beispiel nur für Kunden |
+| `o`, `akt` | in Betrieb seit, Stand des Eintrags |
+| `a`, `p` | Umgebung wie bei Tesla: Entfernung je Kategorie und Kette, Liste der Orte |
+
+Tesla ist in den Daten enthalten (`netz` = `tesla`). Für den Planer bleiben die genaueren Daten von supercharge.info, also dort herausfiltern.
+
 ## Anpassen
 
 - **Neue Kette:** in `ketten.py` in der Liste `CH` eine Zeile ergänzen, dann `ketten.py` und `planer_bauen.py` starten. Neu laden ist nicht nötig. Ketten mit nur einem Standort (rein französische mit weniger als fünf) bekommen keinen eigenen Eintrag. Sie zählen dann nur als Restaurant, Café usw.
